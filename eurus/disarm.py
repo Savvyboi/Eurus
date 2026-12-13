@@ -12,7 +12,7 @@ TLP_WHITE = {"type": "marking-definition", "spec_version": "2.1",
              "id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9",
              "created": "2017-01-20T00:00:00.000Z", "definition_type": "tlp", "name": "TLP:WHITE",
              "definition": {"tlp": "white"}}
-EPOCH = "2026-12-13T00:00:00.000Z"
+EPOCH = "2026-12-01T00:00:00.000Z"
 NAVIGATOR = {"layer": "4.5", "navigator": "4.8.2", "attack": "1"}
 CAVEAT = ("Eurus's own reading of what its framings do, mapped to DISARM techniques; DISARM does not make this "
           "mapping. Counts are articles that matched a framing's word patterns in the Turkish state and "
@@ -101,7 +101,7 @@ def stix_bundle(t: dict, disarm: dict, week: str, first: date, last: date, page:
     ident = {"type": "identity", "spec_version": "2.1", "id": stix_id("identity", "eurus"),
              "created": EPOCH, "modified": EPOCH, "name": "Eurus", "identity_class": "system",
              "description": "A daily, searchable chronicle of the Turkish state and pro-government press since "
-                            "13 December 2026.",
+                            "1 December 2026.",
              "object_marking_refs": marking}
     if repo:
         ident["contact_information"] = repo

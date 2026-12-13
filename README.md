@@ -2,7 +2,7 @@
 
 > *«Ayar, saniyenin peşinde koşmaktır!»* — Setting the clocks is chasing after the second.
 
-Eurus reads the Turkish state, official and pro-government press every day, from **13 December 2026** onwards, in both **Turkish** and **English**, and keeps a searchable, citable record of what it published: every headline, its lead, when it appeared, and which political framings its words match. It is built for researchers, journalists and analysts, and runs on GitHub: GitHub Actions collects, the repository stores, GitHub Pages publishes.
+Eurus reads the Turkish state, official and pro-government press every day, from **1 December 2026** onwards, in both **Turkish** and **English**, and keeps a searchable, citable record of what it published: every headline, its lead, when it appeared, and which political framings its words match. It is built for researchers, journalists and analysts, and runs on GitHub: GitHub Actions collects, the repository stores, GitHub Pages publishes.
 
 Live site: **https://savvyboi.github.io/Eurus/**
 

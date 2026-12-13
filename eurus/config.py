@@ -15,7 +15,7 @@ from .net import Fetcher
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 DATA_DIR = Path(os.environ.get("EURUS_DATA", str(ROOT / "data")))
-START_DATE = date(2026, 12, 13)
+START_DATE = date(2026, 12, 1)
 GROUPS = ("state", "official", "mass", "foreign", "hardline")
 
 

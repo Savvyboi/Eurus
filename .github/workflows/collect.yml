@@ -1,6 +1,6 @@
 name: Nightly collection
 
-# Every night: collect the previous Turkey-time day (and repair any gap back to 13 December 2026),
+# Every night: collect the previous Turkey-time day (and repair any gap back to 1 December 2026),
 # commit the new articles to data/, then rebuild and publish the website.
 
 on:

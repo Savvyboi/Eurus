@@ -40,7 +40,7 @@ def card_html() -> str:
 <div class="card">
   <div class="w">Eurus</div>
   <div class="sub">A chronicle of the Turkish state &amp; pro-gov press</div>
-  <div class="what">Every day since 13 December 2026: headlines, <b>political framings</b> and a searchable,
+  <div class="what">Every day since 1 December 2026: headlines, <b>political framings</b> and a searchable,
   citable archive, in English, Turkish and Greek.</div>
 </div>
 <div class="rule"></div>

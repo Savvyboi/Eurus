@@ -46,7 +46,7 @@ def test_articles_from_other_days_are_kept_and_unwanted_ones_rejected(fake_site)
         "https://www.aa.com.tr/tr/rss/default?cat=guncel": rss,
         "https://www.aa.com.tr/tr/gundem/haber/1": ARTICLE_HTML.format(pub="2026-12-15T10:00:00+03:00"),
         "https://www.aa.com.tr/tr/gundem/haber/2": ARTICLE_HTML.format(pub="2026-12-14T10:00:00+03:00"),
-        "https://www.aa.com.tr/tr/gundem/haber/3": ARTICLE_HTML.format(pub="2026-12-11T10:00:00+03:00"),
+        "https://www.aa.com.tr/tr/gundem/haber/3": ARTICLE_HTML.format(pub="2026-11-29T10:00:00+03:00"),
     }, sources=[{"type": "rss", "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"}])
     res = collect.run_collection({"aa": (date(2026, 12, 15), date(2026, 12, 15))}, [o], translate=False)
     assert res["outlets"]["aa"]["stats"]["stored"] == 2
@@ -156,7 +156,7 @@ def test_a_day_is_complete_once_it_is_over_in_turkey():
 def test_plan_revisits_the_last_week_and_reaches_back_to_the_oldest_gap(monkeypatch):
     monkeypatch.setattr(collect, "today_trt", lambda: date(2026, 12, 25))
     o = _outlet(sources=[{"type": "sitemap", "url": "https://www.aa.com.tr/tr/SiteMap/News"}])
-    cov = {"aa": {f"2026-12-{d:02d}": {"status": "complete", "n": 40} for d in range(13, 25) if d != 15}}
+    cov = {"aa": {f"2026-12-{d:02d}": {"status": "complete", "n": 40} for d in range(1, 25) if d != 15}}
     ranges = collect.plan([o], cov, catch_up_days=30)
     assert ranges["aa"][0] == date(2026, 12, 15)
 

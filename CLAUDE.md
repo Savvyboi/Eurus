@@ -1,6 +1,6 @@
 # Eurus — notes for AI coding sessions
 
-A daily, searchable chronicle of the Turkish state, official and pro-government press (Turkish and English) since 13 December 2026, for researchers, journalists and analysts. GitHub Actions collects, the repository stores (`data/`), GitHub Pages publishes. Read `README.md` for how it works and `TODO.md` for open audit work.
+A daily, searchable chronicle of the Turkish state, official and pro-government press (Turkish and English) since 1 December 2026, for researchers, journalists and analysts. GitHub Actions collects, the repository stores (`data/`), GitHub Pages publishes. Read `README.md` for how it works and `TODO.md` for open audit work.
 
 ## Layout
 
