@@ -1,0 +1,43 @@
+name: Hourly feeds
+
+on:
+  schedule:
+    - cron: "8,23,38,53 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/poll.yml", ".github/commit-data.sh"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eurus-data
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Translation model cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/eurus/models
+          key: mt-tr-en-1.5
+
+      - run: python -m eurus poll --min-gap 40 --budget 10
+
+      - name: Commit
+        run: bash .github/commit-data.sh "Feeds $(date -u +%Y-%m-%dT%H:%M)"

@@ -1,0 +1,99 @@
+name: Nightly collection
+
+# Every night: collect the previous Turkey-time day (and repair any gap back to 13 December 2026),
+# commit the new articles to data/, then rebuild and publish the website.
+
+on:
+  schedule:
+    - cron: "17 1 * * *"   # 01:17 UTC = 04:17 Turkey time (TRT, UTC+3)
+  workflow_dispatch:
+    inputs:
+      catch_up:
+        description: "How many days back to repair gaps"
+        default: "45"
+      outlets:
+        description: "Only these outlets (comma-separated ids; empty = all)"
+        default: ""
+      budget:
+        description: "Stop fetching after this many minutes"
+        default: "270"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eurus-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Translation model cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/eurus/models
+          key: mt-tr-en-1.5
+
+      - name: Collect
+        env:
+          CATCH_UP: ${{ inputs.catch_up || '45' }}
+          OUTLETS: ${{ inputs.outlets || '' }}
+          BUDGET: ${{ inputs.budget || '270' }}
+        run: |
+          args=(--catch-up "$CATCH_UP" --budget "$BUDGET")
+          if [ -n "$OUTLETS" ]; then args+=(--outlets "$OUTLETS"); fi
+          python -m eurus collect "${args[@]}"
+
+      - name: Translate missing headlines, leads and snippets
+        run: python -m eurus translate --days 45 --budget 30
+
+      - name: Re-check last week's pages
+        continue-on-error: true
+        run: python -m eurus recheck --budget 20
+
+      - name: Commit new articles
+        run: bash .github/commit-data.sh "Collect $(date -u +%Y-%m-%d)"
+
+      - name: Check the archive
+        run: pip install -q pytest && python -m pytest -q tests/test_data.py
+
+  deploy:
+    needs: collect
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+  healthcheck:
+    needs: [collect, deploy]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Tell the health check how the run ended
+        env:
+          PING_URL: ${{ secrets.HEALTHCHECKS_PING_URL }}
+          OUTCOME: ${{ (needs.collect.result == 'success' && needs.deploy.result == 'success') && 'success' || 'fail' }}
+        run: |
+          if [ -z "$PING_URL" ]; then
+            echo "No HEALTHCHECKS_PING_URL secret: nothing to tell."
+            exit 0
+          fi
+          url="$PING_URL"
+          if [ "$OUTCOME" != success ]; then url="${PING_URL%/}/fail"; fi
+          curl -fsS -m 10 --retry 3 -o /dev/null "$url" || echo "::warning::The health check did not answer."

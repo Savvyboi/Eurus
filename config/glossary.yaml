@@ -1,0 +1,36 @@
+# Corrections to the machine translation of Turkish headlines, leads and snippets (eurus/translate.py).
+# Applied when the site is built, to the whole archive at once; the model's own output stays in data/.
+#
+#   tr:     regular expression that must match the Turkish text (case-sensitive)
+#   not:    (optional) regular expression; when it matches the Turkish text the entry is skipped
+#   wrong:  what the model writes instead (regular expressions matched against whole words)
+#   en:     the right rendering
+
+entries:
+
+  # Institutions, abbreviations and political parties
+  - {tr: '\bTBMM\b', wrong: ['TBMM', 'TGNA'], en: 'Turkish Parliament'}
+  - {tr: '\bMSB\b', wrong: ['MSB', 'MoD'], en: 'Ministry of National Defense'}
+  - {tr: '\bMİT\b', wrong: ['MİT', 'MIT'], en: 'National Intelligence Organization (MIT)'}
+  - {tr: '\bTSK\b', wrong: ['TSK', 'TAF'], en: 'Turkish Armed Forces'}
+  - {tr: '\bDMM\b', wrong: ['DMM'], en: 'Center for Combating Disinformation'}
+  - {tr: '\bTCMB\b', wrong: ['TCMB', 'CBRT'], en: 'Central Bank of Türkiye'}
+  - {tr: '\bKKTC\b', wrong: ['KKTC'], en: 'TRNC'}
+  - {tr: '\bGKRY\b', wrong: ['GKRY'], en: 'Greek Cypriot Administration'}
+  - {tr: '\bAK Parti\b', wrong: ['White Party', 'white party'], en: 'AK Party'}
+  - {tr: '\bCHP\b', wrong: ['CHP'], en: 'CHP (main opposition)'}
+  - {tr: '\bFETÖ\b', wrong: ['FETO', 'Feto', 'FETÖ'], en: 'FETO'}
+  - {tr: '\bSİHA\b', wrong: ['SİHA', 'SIHA'], en: 'armed drone'}
+  - {tr: '\bİHA\b', wrong: ['İHA', 'IHA'], en: 'UAV'}
+
+  # Political terms and idioms
+  - {tr: 'Mavi Vatan', wrong: ['Blue Country', 'Blue homeland', 'blue homeland'], en: 'Blue Homeland'}
+  - {tr: 'Türkiye Yüzyılı', wrong: ['Turkey Century', 'Century of Turkey'], en: 'Century of Türkiye'}
+  - {tr: 'İletişim Başkanlığı', wrong: ['Communication Presidency', 'Communications Presidency', 'Presidency of Communication'], en: 'Directorate of Communications'}
+
+  # Key names
+  - {tr: '\bErdoğan', wrong: ['Erdogan'], en: 'Erdoğan'}
+  - {tr: '\bKurtulmuş', wrong: ['Kurted', 'Kurtulmus'], en: 'Kurtulmuş'}
+  - {tr: '\bİmamoğlu', wrong: ['Imamoglu'], en: 'İmamoğlu'}
+  - {tr: '\bMiçotakis', wrong: ['Micotakis', 'Mitsotakis'], en: 'Mitsotakis'}
+  - {tr: '\bArakçi|\bErakçi', wrong: ['Arakchi', 'Erakchi', 'Arakci'], en: 'Araghchi'}

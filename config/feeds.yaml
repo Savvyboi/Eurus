@@ -1,0 +1,33 @@
+# Saved searches that Eurus publishes as Atom feeds (feeds/search/<id>.xml on the website).
+# `tr` phrases are stemmed with Turkish Snowball; `en` phrases with English Snowball.
+
+searches:
+  - id: aegean-east-med
+    label: {en: "Aegean & Eastern Mediterranean", tr: "Ege ve Doğu Akdeniz", el: "Αιγαίο & Ανατολική Μεσόγειος"}
+    tr: [Ege, Doğu Akdeniz, Mavi Vatan, Yunanistan, Kıbrıs]
+    en: [Aegean, Eastern Mediterranean, Blue Homeland, Greece, Cyprus]
+
+  - id: cyprus
+    label: {en: "Cyprus", tr: "Kıbrıs", el: "Κύπρος"}
+    tr: [Kıbrıs, KKTC, GKRY, Lefkoşa]
+    en: [Cyprus, TRNC, Greek Cypriot, Nicosia]
+
+  - id: syria-kurds
+    label: {en: "Syria & border security", tr: "Suriye ve sınır güvenliği", el: "Συρία & ασφάλεια συνόρων"}
+    tr: [Suriye, PKK, YPG, SDG, terör koridoru]
+    en: [Syria, PKK, YPG, SDF, terror corridor]
+
+  - id: nato-eu
+    label: {en: "NATO & EU", tr: "NATO ve AB", el: "ΝΑΤΟ & ΕΕ"}
+    tr: [NATO, Avrupa Birliği, Brüksel]
+    en: [NATO, European Union, Brussels]
+
+  - id: gaza-israel
+    label: {en: "Gaza & Israel", tr: "Gazze ve İsrail", el: "Γάζα & Ισραήλ"}
+    tr: [Gazze, İsrail, Filistin, Netanyahu]
+    en: [Gaza, Israel, Palestine, Netanyahu]
+
+  - id: economy-lira
+    label: {en: "Economy & inflation", tr: "Ekonomi ve enflasyon", el: "Οικονομία & πληθωρισμός"}
+    tr: [enflasyon, Merkez Bankası, faiz, döviz, asgari ücret]
+    en: [inflation, Central Bank, interest rate, Turkish lira]

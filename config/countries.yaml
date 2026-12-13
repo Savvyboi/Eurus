@@ -1,0 +1,201 @@
+# Eurus: the countries a headline or lead names (eurus/analysis.py).
+#
+# ISO 3166-1 alpha-2 → {tr: [...], en: [...]}.
+# Capitalisation rules: uppercase word (ABD) matches all-caps; capitalised (Mısır) requires an initial capital.
+
+AF: {tr: [Afganistan, Afgan, Kabil], en: [Afghanistan, Afghan, Kabul]}
+AL: {tr: [Arnavutluk, Arnavut, Tiran], en: [Albania, Albanian, Tirana]}
+DZ: {tr: [Cezayir, Cezayirli], en: [Algeria, Algerian, Algiers]}
+AD: {tr: [Andorra], en: [Andorra]}
+AO: {tr: [Angola], en: [Angola]}
+AG: {tr: [Antigua ve Barbuda], en: [Antigua and Barbuda]}
+AR: {tr: [Arjantin, Arjantinli, Buenos Aires], en: [Argentina, Argentine, Buenos Aires]}
+AM: {tr: [Ermenistan, Ermeni, Erivan], en: [Armenia, Armenian, Armenians, Yerevan]}
+AU: {tr: [Avustralya, Avustralyalı, Canberra], en: [Australia, Australian, Australians, Canberra]}
+AT: {tr: [Avusturya, Avusturyalı, Viyana], en: [Austria, Austrian, Vienna]}
+AZ: {tr: [Azerbaycan, Azerbaycanlı, Azeri, Bakü], en: [Azerbaijan, Azerbaijani, Baku]}
+BS: {tr: [Bahamalar], en: [Bahamas]}
+BH: {tr: [Bahreyn, Bahreynli], en: [Bahrain, Bahraini]}
+BD: {tr: [Bangladeş, Dakka], en: [Bangladesh, Bangladeshi, Dhaka]}
+BB: {tr: [Barbados], en: [Barbados]}
+BY: {tr: [Belarus, Beyaz Rusya, Minsk], en: [Belarus, Belarusian, Minsk]}
+BE: {tr: [Belçika, Belçikalı, Brüksel], en: [Belgium, Belgian, Brussels]}
+BZ: {tr: [Belize], en: [Belize]}
+BJ: {tr: [Benin], en: [Benin]}
+BT: {tr: [Butan], en: [Bhutan]}
+BO: {tr: [Bolivya, La Paz], en: [Bolivia, Bolivian]}
+BA: {tr: [Bosna Hersek, Bosna, Boşnak, Saraybosna], en: [Bosnia, Bosnia and Herzegovina, Bosnian, Sarajevo]}
+BW: {tr: [Botsvana], en: [Botswana]}
+BR: {tr: [Brezilya, Brezilyalı], en: [Brazil, Brazilian, Brasilia]}
+BN: {tr: [Brunei], en: [Brunei]}
+BG: {tr: [Bulgaristan, Bulgar, Sofya], en: [Bulgaria, Bulgarian, Sofia]}
+BF: {tr: [Burkina Faso], en: [Burkina Faso]}
+BI: {tr: [Burundi], en: [Burundi]}
+CV: {tr: [Yeşil Burun], en: [Cabo Verde, Cape Verde]}
+KH: {tr: [Kamboçya], en: [Cambodia, Cambodian]}
+CM: {tr: [Kamerun], en: [Cameroon, Cameroonian]}
+CA: {tr: [Kanada, Kanadalı, Ottawa], en: [Canada, Canadian, Canadians, Ottawa]}
+CF: {tr: [Orta Afrika Cumhuriyeti], en: [Central African Republic]}
+TD: {tr: [Çad], en: [Chad]}
+CL: {tr: [Şili, Santiago], en: [Chile, Chilean]}
+CN: {tr: [Çin, Çinli, Pekin], en: [China, Chinese, Beijing]}
+CO: {tr: [Kolombiya, Bogota], en: [Colombia, Colombian]}
+KM: {tr: [Komorlar], en: [Comoros]}
+CG: {tr: [Kongo Cumhuriyeti], en: [Republic of the Congo, Congo]}
+CD: {tr: [Kongo Demokratik Cumhuriyeti], en: [Democratic Republic of the Congo, DRC]}
+CR: {tr: [Kosta Rika], en: [Costa Rica]}
+CI: {tr: [Fildişi Sahili], en: [Ivory Coast, Cote d'Ivoire]}
+HR: {tr: [Hırvatistan, Hırvat, Zagreb], en: [Croatia, Croatian, Zagreb]}
+CU: {tr: [Küba, Kübalı, Havana], en: [Cuba, Cuban, Havana]}
+CY: {tr: [Kıbrıs, KKTC, GKRY, Lefkoşa], en: [Cyprus, Cypriot, Cypriots, TRNC, Nicosia]}
+CZ: {tr: [Çekya, Çek Cumhuriyeti, Prag], en: [Czechia, Czech Republic, Czech, Prague]}
+DK: {tr: [Danimarka, Danimarkalı, Kopenhag], en: [Denmark, Danish, Danes, Copenhagen]}
+DJ: {tr: [Cibuti], en: [Djibouti]}
+DM: {tr: [Dominika], en: [Dominica]}
+DO: {tr: [Dominik Cumhuriyeti], en: [Dominican Republic]}
+EC: {tr: [Ekvador, Quito], en: [Ecuador, Ecuadorean]}
+EG: {tr: [Mısır, Mısırlı, Kahire], en: [Egypt, Egyptian, Egyptians, Cairo]}
+SV: {tr: [El Salvador], en: [El Salvador]}
+GQ: {tr: [Ekvator Ginesi], en: [Equatorial Guinea]}
+ER: {tr: [Eritre], en: [Eritrea, Eritrean]}
+EE: {tr: [Estonya, Estonyalı, Tallinn], en: [Estonia, Estonian, Tallinn]}
+SZ: {tr: [Esvatini], en: [Eswatini]}
+ET: {tr: [Etiyopya, Addis Ababa], en: [Ethiopia, Ethiopian, Addis Ababa]}
+FJ: {tr: [Fiji], en: [Fiji]}
+FI: {tr: [Finlandiya, Fin, Helsinki], en: [Finland, Finnish, Finns, Helsinki]}
+FR: {tr: [Fransa, Fransız, Paris], en: [France, French, Paris]}
+GA: {tr: [Gabon], en: [Gabon]}
+GM: {tr: [Gambiya], en: [Gambia]}
+GE: {tr: [Gürcistan, Gürcü, Tiflis], en: [Georgia, Georgian, Tbilisi]}
+DE: {tr: [Almanya, Alman, Berlin], en: [Germany, German, Germans, Berlin]}
+GH: {tr: [Gana], en: [Ghana, Ghanaian]}
+GR: {tr: [Yunanistan, Yunan, Atina], en: [Greece, Greek, Greeks, Athens]}
+GD: {tr: [Grenada], en: [Grenada]}
+GT: {tr: [Guatemala], en: [Guatemala]}
+GN: {tr: [Gine], en: [Guinea]}
+GW: {tr: [Gine Bissau], en: [Guinea-Bissau]}
+GY: {tr: [Guyana], en: [Guyana]}
+HT: {tr: [Haiti], en: [Haiti, Haitian]}
+HN: {tr: [Honduras], en: [Honduras]}
+HU: {tr: [Macaristan, Macar, Budapeşte], en: [Hungary, Hungarian, Hungarians, Budapest]}
+IS: {tr: [İzlanda, Reykjavik], en: [Iceland, Icelandic, Reykjavik]}
+IN: {tr: [Hindistan, Hint, Yeni Delhi], en: [India, Indian, Indians, New Delhi]}
+ID: {tr: [Endonezya, Endonezyalı, Cakarta], en: [Indonesia, Indonesian, Jakarta]}
+IR: {tr: [İran, İranlı, Tahran], en: [Iran, Iranian, Iranians, Tehran]}
+IQ: {tr: [Irak, Iraklı, Bağdat, Erbil], en: [Iraq, Iraqi, Iraqis, Baghdad, Erbil]}
+IE: {tr: [İrlanda, İrlandalı, Dublin], en: [Ireland, Irish, Dublin]}
+IL: {tr: [İsrail, İsrailli, Tel Aviv, Kudüs], en: [Israel, Israeli, Israelis, Tel Aviv, Jerusalem]}
+IT: {tr: [İtalya, İtalyan, Roma], en: [Italy, Italian, Italians, Rome]}
+JM: {tr: [Jamaika], en: [Jamaica, Jamaican]}
+JP: {tr: [Japonya, Japon, Tokyo], en: [Japan, Japanese, Tokyo]}
+JO: {tr: [Ürdün, Ürdünlü, Amman], en: [Jordan, Jordanian, Amman]}
+KZ: {tr: [Kazakistan, Kazak, Astana], en: [Kazakhstan, Kazakh, Astana]}
+KE: {tr: [Kenya, Kenyalı, Nairobi], en: [Kenya, Kenyan, Nairobi]}
+KI: {tr: [Kiribati], en: [Kiribati]}
+KP: {tr: [Kuzey Kore, Pyongyang], en: [North Korea, North Korean, Pyongyang]}
+KR: {tr: [Güney Kore, Seul], en: [South Korea, South Korean, Seoul]}
+KW: {tr: [Kuveyt, Kuveytli], en: [Kuwait, Kuwaiti]}
+KG: {tr: [Kırgızistan, Kırgız, Bişkek], en: [Kyrgyzstan, Kyrgyz, Bishkek]}
+LA: {tr: [Laos], en: [Laos]}
+LV: {tr: [Letonya, Letonyalı, Riga], en: [Latvia, Latvian, Riga]}
+LB: {tr: [Lübnan, Lübnanlı, Beyrut], en: [Lebanon, Lebanese, Beirut]}
+LS: {tr: [Lesotho], en: [Lesotho]}
+LR: {tr: [Liberya], en: [Liberia, Liberian]}
+LY: {tr: [Libya, Libyalı, Trablus, Bingazi], en: [Libya, Libyan, Tripoli, Benghazi]}
+LI: {tr: [Lihtenştayn], en: [Liechtenstein]}
+LT: {tr: [Litvanya, Litvanyalı, Vilnius], en: [Lithuania, Lithuanian, Vilnius]}
+LU: {tr: [Lüksemburg], en: [Luxembourg]}
+MG: {tr: [Madagaskar], en: [Madagascar]}
+MW: {tr: [Malavi], en: [Malawi]}
+MY: {tr: [Malezya, Malezyalı, Kuala Lumpur], en: [Malaysia, Malaysian]}
+MV: {tr: [Maldivler], en: [Maldives]}
+ML: {tr: [Mali Cumhuriyeti, Bamako], en: [Mali, Malian, Bamako]}   # bare "mali" means "financial" in Turkish
+MT: {tr: [Malta, Maltalı], en: [Malta, Maltese]}
+MH: {tr: [Marshall Adaları], en: [Marshall Islands]}
+MR: {tr: [Moritanya], en: [Mauritania]}
+MU: {tr: [Mauritius], en: [Mauritius]}
+MX: {tr: [Meksika, Meksikalı], en: [Mexico, Mexican, Mexico City]}
+FM: {tr: [Mikronezya], en: [Micronesia]}
+MD: {tr: [Moldova, Moldovalı, Kişinev], en: [Moldova, Moldovan, Chisinau]}
+MC: {tr: [Monako], en: [Monaco]}
+MN: {tr: [Moğolistan, Ulan Batur], en: [Mongolia, Mongolian]}
+ME: {tr: [Karadağ, Podgorica], en: [Montenegro, Montenegrin]}
+MA: {tr: [Fas, Faslı, Rabat], en: [Morocco, Moroccan, Rabat]}
+MZ: {tr: [Mozambik], en: [Mozambique]}
+MM: {tr: [Myanmar], en: [Myanmar, Burma]}
+NA: {tr: [Namibya], en: [Namibia]}
+NR: {tr: [Nauru], en: [Nauru]}
+NP: {tr: [Nepal, Katmandu], en: [Nepal, Nepalese]}
+NL: {tr: [Hollanda, Hollandalı, Lahey, Amsterdam], en: [Netherlands, Dutch, Amsterdam, The Hague]}
+NZ: {tr: [Yeni Zelanda, Wellington], en: [New Zealand, Wellington]}
+NI: {tr: [Nikaragua], en: [Nicaragua, Nicaraguan]}
+NE: {tr: [Nijer, Niamey], en: [Niger, Nigerien, Niamey]}
+NG: {tr: [Nijerya, Nijeryalı, Abuja], en: [Nigeria, Nigerian, Abuja]}
+MK: {tr: [Kuzey Makedonya, Üsküp], en: [North Macedonia, Macedonian, Skopje]}
+"NO": {tr: [Norveç, Norveçli, Oslo], en: [Norway, Norwegian, Norwegians, Oslo]}
+OM: {tr: [Umman, Maskat], en: [Oman, Omani, Muscat]}
+PK: {tr: [Pakistan, Pakistanlı, İslamabad], en: [Pakistan, Pakistani, Islamabad]}
+PW: {tr: [Palau], en: [Palau]}
+PS: {tr: [Filistin, Filistinli, Gazze, Ramallah], en: [Palestine, Palestinian, Palestinians, Gaza, Ramallah]}
+PA: {tr: [Panama], en: [Panama, Panamanian]}
+PG: {tr: [Papua Yeni Gine], en: [Papua New Guinea]}
+PY: {tr: [Paraguay], en: [Paraguay]}
+PE: {tr: [Peru, Lima], en: [Peru, Peruvian]}
+PH: {tr: [Filipinler, Manila], en: [Philippines, Philippine, Filipino, Manila]}
+PL: {tr: [Polonya, Polonyalı, Varşova], en: [Poland, Polish, Poles, Warsaw]}
+PT: {tr: [Portekiz, Portekizli, Lizbon], en: [Portugal, Portuguese, Lisbon]}
+QA: {tr: [Katar, Katarlı, Doha], en: [Qatar, Qatari, Doha]}
+RO: {tr: [Romanya, Rumen, Bükreş], en: [Romania, Romanian, Romanians, Bucharest]}
+RU: {tr: [Rusya, Rus, Moskova, Kremlin], en: [Russia, Russian, Russians, Moscow, Kremlin]}
+RW: {tr: [Ruanda, Kigali], en: [Rwanda, Rwandan]}
+KN: {tr: [Saint Kitts ve Nevis], en: [Saint Kitts and Nevis]}
+LC: {tr: [Saint Lucia], en: [Saint Lucia]}
+VC: {tr: [Saint Vincent ve Grenadinler], en: [Saint Vincent and the Grenadines]}
+WS: {tr: [Samoa], en: [Samoa]}
+SM: {tr: [San Marino], en: [San Marino]}
+ST: {tr: [Sao Tome ve Principe], en: [Sao Tome and Principe]}
+SA: {tr: [Suudi Arabistan, Suudi, Riyad], en: [Saudi Arabia, Saudi, Riyadh]}
+SN: {tr: [Senegal, Dakar], en: [Senegal, Senegalese, Dakar]}
+RS: {tr: [Sırbistan, Sırp, Belgrad], en: [Serbia, Serbian, Serbs, Belgrade]}
+SC: {tr: [Seyşeller], en: [Seychelles]}
+SL: {tr: [Sierra Leone], en: [Sierra Leone]}
+SG: {tr: [Singapur], en: [Singapore, Singaporean]}
+SK: {tr: [Slovakya, Slovak, Bratislava], en: [Slovakia, Slovak, Bratislava]}
+SI: {tr: [Slovenya, Lübliyana], en: [Slovenia, Slovenian]}
+SB: {tr: [Solomon Adaları], en: [Solomon Islands]}
+SO: {tr: [Somali, Somalili, Mogadişu], en: [Somalia, Somali, Mogadishu]}
+ZA: {tr: [Güney Afrika, Pretoria], en: [South Africa, South African]}
+SS: {tr: [Güney Sudan, Juba], en: [South Sudan]}
+ES: {tr: [İspanya, İspanyol, Madrid], en: [Spain, Spanish, Madrid]}
+LK: {tr: [Sri Lanka], en: [Sri Lanka]}
+SD: {tr: [Sudan, Sudanlı, Hartum], en: [Sudan, Sudanese, Khartoum]}
+SR: {tr: [Surinam], en: [Suriname]}
+SE: {tr: [İsveç, İsveçli, Stokholm], en: [Sweden, Swedish, Swedes, Stockholm]}
+CH: {tr: [İsviçre, İsviçreli, Bern, Cenevre], en: [Switzerland, Swiss, Geneva]}
+SY: {tr: [Suriye, Suriyeli, Şam, Halep], en: [Syria, Syrian, Syrians, Damascus, Aleppo]}
+TW: {tr: [Tayvan, Tayvanlı, Taipei], en: [Taiwan, Taiwanese, Taipei]}
+TJ: {tr: [Tacikistan, Duşanbe], en: [Tajikistan, Tajik, Dushanbe]}
+TZ: {tr: [Tanzanya], en: [Tanzania]}
+TH: {tr: [Tayland, Bangkok], en: [Thailand, Thai]}
+TL: {tr: [Doğu Timor], en: [East Timor, Timor-Leste]}
+TG: {tr: [Togo], en: [Togo]}
+TO: {tr: [Tonga], en: [Tonga]}
+TT: {tr: [Trinidad ve Tobago], en: [Trinidad and Tobago]}
+TN: {tr: [Tunus, Tunuslu], en: [Tunisia, Tunisian, Tunis]}
+TR: {tr: [Türkiye, Türk, Ankara], en: [Turkey, Türkiye, Turkiye, Turkish, Ankara]}
+TM: {tr: [Türkmenistan, Türkmen, Aşkabat], en: [Turkmenistan, Turkmen, Ashgabat]}
+TV: {tr: [Tuvalu], en: [Tuvalu]}
+UG: {tr: [Uganda], en: [Uganda]}
+UA: {tr: [Ukrayna, Ukraynalı, Kiev], en: [Ukraine, Ukrainian, Ukrainians, Kiev, Kyiv]}
+AE: {tr: [BAE, Birleşik Arap Emirlikleri, Abu Dabi, Dubai], en: [UAE, United Arab Emirates, Emirati, Abu Dhabi, Dubai]}
+GB: {tr: [İngiltere, Birleşik Krallık, İngiliz, Britanya, Londra], en: [Britain, United Kingdom, UK, England, British, Briton, Britons, London]}
+US: {tr: [ABD, Amerika Birleşik Devletleri, Amerikalı, Vaşington, Beyaz Saray], en: [United States, US, USA, U.S., America, American, Americans, Washington, White House]}
+UY: {tr: [Uruguay], en: [Uruguay]}
+UZ: {tr: [Özbekistan, Özbek, Taşkent], en: [Uzbekistan, Uzbek, Tashkent]}
+VU: {tr: [Vanuatu], en: [Vanuatu]}
+VA: {tr: [Vatikan], en: [Vatican, Holy See]}
+VE: {tr: [Venezuela, Venezuelalı, Karakas], en: [Venezuela, Venezuelan, Caracas]}
+VN: {tr: [Vietnam, Vietnamlı, Hanoi], en: [Vietnam, Vietnamese, Hanoi]}
+YE: {tr: [Yemen, Yemenli, Husiler], en: [Yemen, Yemeni, Houthi, Houthis]}
+ZM: {tr: [Zambiya], en: [Zambia]}
+ZW: {tr: [Zimbabve], en: [Zimbabwe]}

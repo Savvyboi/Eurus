@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Eurus — Method, data and citation</title>
+<!-- include:head -->
+</head>
+<body>
+<!-- include:masthead -->
+<main id="main" class="page">
+  <section class="chapter-head" data-jump="lexicon-section" data-jump-label="jump.lexicon">
+    <p class="chapter-no">❦</p>
+    <h1 data-i18n="method.title">Epilogue</h1>
+    <p class="chapter-what" data-i18n="what.method">Methodology and data</p>
+    <span class="fleuron" aria-hidden="true">✦ 🧭 ✦</span>
+    <blockquote class="epigraph">
+      <p lang="tr">Daimî tasfiye hâlinde bulunan enstitümüzün yayınları...</p>
+      <p class="tr" data-i18n="method.epigraph">The publications of our institute, which exists in a state of perpetual liquidation...</p>
+      <cite data-i18n="epigraph.cite">— Ahmet Hamdi Tanpınar, Saatleri Ayarlama Enstitüsü</cite>
+    </blockquote>
+  </section>
+
+  <article class="prose" data-lang="en" lang="en">
+    <p class="dropcap">Eurus reads the Turkish state, official and pro-government press every day, from 13 December 2026 onwards, and keeps a record of what it published: every headline, its lead, when it appeared, and which of a documented set of political and propaganda framings it invokes. The aim is simple: to let researchers, journalists and analysts see, search and cite what Türkiye's state-aligned media are telling their audiences at home and abroad.</p>
+
+    <h2>What is collected</h2>
+    <p>The outlets are listed, with their owners and media groups, in <a href="outlets.html">Chapter IV</a>. They fall into five groups: the <em>state wire &amp; broadcaster</em> (Anadolu Agency, TRT Haber), the <em>official line</em> (the Presidency TCCB and the Directorate of Communications İletişim Başkanlığı in Turkish and English), the <em>pro-government mass press</em> (Sabah, A Haber, Takvim, Hürriyet, Milliyet, CNN Türk, Yeni Şafak, Star, Akşam, 24 TV, Türkiye, TGRT Haber, Haber7, Habertürk), the <em>foreign-facing</em> English services (AA English, TRT World, Daily Sabah, Hürriyet Daily News, Yeni Şafak English, Türkiye Today) and a <em>hardline</em> wing (Yeni Akit, Diriliş Postası, Milat, GZT).</p>
+    <p>A collection run starts every night at about 04:17 Turkey time (UTC+3). It gathers the previous day, looks again at the past few days (some outlets publish or amend listings later) and fills in missed records. Feeds that only hold a few hours of news are also read every hour. The website is rebuilt after each nightly run.</p>
+
+    <h3>How articles are found and read</h3>
+    <p>Eurus discovers articles through the outlets' own sitemaps, RSS/Atom feeds and official listing pages, which list items published on a given day. It then opens each article page to read the headline, the outlet's own summary (the "lead"; where it gives none, the article's opening paragraph), the publication time, section, tags and author. It identifies itself honestly as <code>EurusMonitor</code>, follows each site's <code>robots.txt</code>, and keeps a polite pause between requests, which it lengthens whenever a site says it is being asked too often.</p>
+    <p>Not every site can be read the same way. If an outlet refuses automated readers on its article pages or presents an anti-bot challenge, Eurus does not try to bypass such barriers: it either records only what the outlet's public feed carries (marked <em>feed only</em>) or disables collection if even the feed is closed. Where an outlet does not answer directly, Eurus can fall back to the Internet Archive's Wayback copies, and marks each such record in its details and citation. Coverage of those days may be partial; the Outlets page shows, day by day, how complete each outlet's record is.</p>
+    <p>Nothing Eurus finds is thrown away. When an article page cannot be read — the site refuses, asks Eurus to slow down, or the night's time runs out — the article is kept as the outlet's own listing or feed describes it (headline, lead if there is one, and time) and marked <em>headline only</em>; later runs try the page again and complete the record.</p>
+
+    <h3>What is stored and published</h3>
+    <p>For every article Eurus keeps the headline, the lead (at most 240 characters), metadata, and — when a framing appears only in the body of the text — a snippet of up to about 170 characters around it as evidence; for Turkish articles also English machine translations of all three. The full text is read in memory to look for framings and then discarded: Eurus does not republish articles. Every entry links to the original and to the Internet Archive, and carries a content fingerprint (the first 16 hex digits of a SHA-256 hash of the text) that lets you check later whether an article was changed.</p>
+
+    <h2 data-anchor="matching">Framings and topics</h2>
+    <p>The lexicon distinguishes <em>framings</em> — loaded narratives such as "Blue Homeland &amp; Aegean encirclement", "External powers", "Zionist regime" or "Western hypocrisy" — from neutral <em>topics</em> such as NATO, Greece, Cyprus, Syria, Iran or the economy, tracked for context. Each is defined by Turkish and English word patterns with Turkish-aware case folding (dotted <code>İ/i</code> vs. dotless <code>I/ı</code>) and apostrophe-separated suffix matching; the full list is at the bottom of this page and in <a class="repo-link" data-path="config/lexicon.yaml" href="#lexicon-section"><code>config/lexicon.yaml</code></a>. Patterns are matched in the headline and lead of every article, and — for framings — in the full text where Eurus can read it.</p>
+    <p>This is lexical matching, not understanding, and every figure is a count of <em>pattern matches</em>. An article may invoke a phrase to report a diplomatic statement or quote a critic; that is why the site says that an article <em>matched</em> a framing rather than that it endorsed one. Read the measures as trends and comparisons: every number leads back to the articles behind it, and each article's <em>Details</em> show which words matched, and whether in the headline, the lead or the text.</p>
+    <p>Some words are politically charged in one context and ordinary news in another. Such words count only together with words from a context list (about the Aegean and Cyprus, Syria and the PKK, the West, domestic opposition, Israel and Gaza, or Turkish state institutions), or not inside set phrases; each framing's page lists its conditions. Whenever an audit of random matches is performed, its precision score is recorded alongside the framing and published in <a class="repo-link" data-path="docs/lexicon-audit.md" href="#lexicon-section"><code>docs/lexicon-audit.md</code></a>.</p>
+
+    <h3 data-anchor="disarm">DISARM techniques</h3>
+    <p>Teams that track foreign information manipulation and interference (FIMI) describe it with <a href="https://www.disarm.foundation/">DISARM</a>, an open framework of the tactics and techniques used to shape narratives. Each framing's page names the DISARM techniques Eurus maps it to; a solid outline marks a <em>direct</em> reading, a dashed one a <em>partial</em> one. The mapping is Eurus's own analytical reading, not DISARM's, and is kept with the technique names in <a class="repo-link" data-path="config/disarm.yaml" href="#lexicon-section"><code>config/disarm.yaml</code></a> and <a class="repo-link" data-path="config/lexicon.yaml" href="#lexicon-section"><code>config/lexicon.yaml</code></a>. Every build also writes the matches as DISARM Navigator layers for the last <a href="exports/disarm-layer-7d.json">7</a> and <a href="exports/disarm-layer-30d.json">30</a> completed days, scored by the percentage of articles that matched a framing mapped to each technique, and as a <a href="exports/weekly-stix.json">STIX 2.1 bundle</a> for the latest completed week, for threat-intelligence tools. A framing counted in an article is a pattern match: it is not evidence of a coordinated operation, or of anyone's intent.</p>
+
+    <h3 data-anchor="measures">Measures</h3>
+    <ul>
+      <li><strong>Share</strong>: the proportion of the articles collected that day, from the outlets in view, that match a framing or topic. Shares, not counts, make days and outlets comparable. Point at or focus a day in a chart, or open its table, to see how many articles and outlets the share rests on.</li>
+      <li><strong>Change</strong>: the day's share against its average over the previous 28 days, shown with that usual share and the usual number of articles a day, so that a large percentage on a small base is seen for what it is. The day's summary names a framing as rising only when it has at least ten articles and its count lies at least three standard deviations above what its usual share predicts (a Poisson approximation).</li>
+      <li><strong>Completed days</strong>: a day is complete once the nightly collection, which starts at about 04:17 Turkey time, has gathered it after it ended. Until then it is marked <em>still being collected</em>: Today opens on the last completed day, and Narratives leaves later days out of its charts and averages unless you include them.</li>
+      <li><strong>Coverage</strong>: outlets may experience temporary feed gaps or partial days. Narratives can therefore compare <em>the same outlets every day</em> — only those collected on every day of the period — and its outlet-by-day chart shows a day on which an outlet was not collected (hatched) apart from a day on which it published nothing. The Outlets page says, for each outlet, what is known about gaps and how many of its records are still headline only.</li>
+      <li><strong>Rising words</strong>: headline words whose share of headlines is at least twice their average over the previous 14 days, with a minimum number of headlines (6 in Turkish, 5 in English), and only when a count that high would come about by chance less than once in a thousand days at the word's usual rate. Words are grouped by their Snowball stem (Turkish Snowball stemmer for Turkish headlines after stripping apostrophe suffixes; English Snowball stemmer for English headlines); words that appear in largely the same headlines, or are first used in the same one, are shown together as one event. Everyday headline boilerplate and the outlets' own names are left out, and you can hide words you do not want to see again (in your browser only).</li>
+      <li><strong>Days</strong> run from midnight to midnight Turkey time (TRT, permanent UTC+3). All times are shown in TRT, the log of collection runs included.</li>
+    </ul>
+
+    <h2 data-anchor="analysis">Analysis</h2>
+    <p>The <a href="analysis.html">Analysis</a> chapter looks at the same headlines and leads in several further ways. Each is worked out when the site is built, over the last 7 or 30 completed days or all of them; days still being collected are left out. Like the framing counts, these are word statistics, not readings: every list leads back to the articles behind it.</p>
+    <ul>
+      <li><strong>Who speaks</strong>: a headline names a speaker when it leads with a name or office followed by a colon (<em>Erdoğan: …</em>, <em>Fidan'dan tepki</em>) or a speech cue (<em>Bakan açıkladı…</em>, <em>Cumhurbaşkanı uyardı…</em>), or, in English, ends with attribution (<em>… — Erdoğan</em>). Speakers are sorted into people, institutions and places, unnamed roles (<em>uzman</em>, <em>yetkili</em>, <em>kaynak</em>, <em>expert</em>, <em>official</em>) and other news outlets; the cue verb is grouped by what it does (says, judges, warns, reveals, advises). A quotation buried mid-sentence or in the lead is not tracked.</li>
+      <li><strong>Who is cited</strong>: each headline's speaker is put in one of four buckets (<a class="repo-link" data-path="config/speakers.yaml" href="#lexicon-section"><code>config/speakers.yaml</code></a>): a named official (a listed office holder, one named after an office such as <em>Bakan Fidan</em> or an institution such as the Foreign Ministry or Presidency), someone else named, an expert or source left unnamed (<em>uzman</em>, <em>kaynak</em>, <em>yetkili</em>, <em>analyst</em>, <em>source</em>), or another outlet. An outlet's unnamed share is taken over its headlines that name a speaker, from 20 of them. A flow from a hardline outlet to a state or mass outlet is marked <em>fringe → state</em>; an outlet naming itself is its own reporting and not counted.</li>
+      <li><strong>Who goes first</strong>: each day's headlines and leads are compared in English (Turkish ones through their machine translations), as sets of word stems weighted by how rare they are that day (tf-idf); taken in order of publication, each article joins the story it resembles most on average, if closely enough, or starts a new one. A story counts once four or more outlets publish it on the same Turkey-time day. For each outlet Eurus counts the stories it published, those it published first, and how many minutes after the first outlet it followed.</li>
+      <li><strong>Countries</strong>: a word list (<a class="repo-link" data-path="config/countries.yaml" href="#lexicon-section"><code>config/countries.yaml</code></a>) with each country's name, nationality, and capital across Turkish and English inflections in the headline and lead. Türkiye is counted, but drawn apart on the map. The map is Natural Earth's (public domain), via world-atlas. Crossed with the framings, each cell is the share of the articles naming a country that are counted under a framing, with its <em>lift</em>: how many times that framing's share of all articles it is (n(c, f) · N / (n(c) · n(f))), given only where at least five articles share both. The Greece, Cyprus &amp; Levant/Balkans preset (Greece, Cyprus, Bulgaria, Israel, Syria, Iraq, Egypt, Armenia) also has its own Atom feed and OPML bundle.</li>
+      <li><strong>Outlets' own tags</strong>: the tags and sections that outlets attach to their articles themselves, counted as they give them.</li>
+      <li><strong>Rewritten headlines</strong>: the feeds, sitemaps and listing pages Eurus reads show an article's headline again for hours or days. When one of them shows it in other words than it did before (spacing, case, punctuation and quotation marks aside), the new headline is kept beside the original, which stays as first published.</li>
+      <li><strong>Removed articles</strong>: every night, after collecting, Eurus asks again for a sample of up to 100 pages per outlet filed under the last seven days, pages it once read from the site itself, one request each, with the outlet's usual pause and its robots.txt obeyed. A page that answers 404 (not found) or 410 (gone) is asked for again the next night first of all; if it answers the same again, its record is marked as taken down, with the time it was first found missing. The archive keeps the headline and lead as stored.</li>
+    </ul>
+
+    <h2 data-anchor="machine">Machine-written items</h2>
+    <p>If an outlet marks certain wire/bot digests or automated bulletins via a configured byline rule (<code>machine</code> in <a class="repo-link" data-path="config/outlets.yaml" href="#lexicon-section"><code>config/outlets.yaml</code></a>), Eurus keeps them in the archive, marked <em>machine-written</em>, but leaves them out of counts, shares and analyses so they do not dilute human editorial output.</p>
+
+    <h2 data-anchor="feeds">The weekly brief and feeds</h2>
+    <p>The <a href="brief.html">Week</a> chapter sums up each completed Monday-to-Sunday week from the same figures as the other pages: the framings and topics whose share of all articles rose or fell by a fifth or more against the four weeks before (with at least 20 articles), the words that rose most on its days, the stories the most outlets ran on one day, the speakers and countries named most, and the days not collected. Atom feeds, rebuilt after every nightly collection, hold the newest 40 articles of the last seven days for every framing and topic, outlet and country named, and for saved searches (<a class="repo-link" data-path="config/feeds.yaml" href="#lexicon-section"><code>config/feeds.yaml</code></a>), each with its English machine translation and a link to the Internet Archive's copy; the brief has a feed of its own.</p>
+    <p>Every feed link on the site opens a small <em>feed builder</em>: it shows the exact address of the feed on screen, copies it, and lets you pick any other framing, outlet, country or saved search. It also offers <a href="feeds/opml/all.opml">OPML lists</a> that subscribe to a whole group at once (every framing, the foreign-facing outlets, Greece, Cyprus &amp; Levant/Balkans…).</p>
+    <h3 data-anchor="abroad">At home and abroad</h3>
+    <p>Each week, the outlets writing in Turkish for readers at home are compared with the English-language services aimed abroad (<code>audience</code> in <a class="repo-link" data-path="config/outlets.yaml" href="#lexicon-section"><code>config/outlets.yaml</code></a>: AA English, TRT World, Daily Sabah, Hürriyet Daily News, Yeni Şafak English, Türkiye Today, İletişim English). Only outlets collected on every day of the week count. The <em>divergence</em> is the Jensen–Shannon distance (base 2) between how the two sides' framing matches are spread over the framings: 0 when the spread is the same, 1 when they have no framing in common. A framing, topic or country is listed as <em>louder</em> on one side when it has at least 5 articles there and a share at least four times the other side's (with 0.5 added to each count).</p>
+
+    <h2>Machine translation</h2>
+    <p>Turkish headlines and leads, and the snippets that show where a framing was found in a text, are translated into English offline, sentence by sentence, by the open Argos Translate model (<code>tr→en</code>); each translation is shown under its original. Political terms, institutions and names that the model translates inconsistently are corrected by a glossary (<a class="repo-link" data-path="config/glossary.yaml" href="#lexicon-section"><code>config/glossary.yaml</code></a>) when the site is built, while preserving the model's original output in the data. A corrected word is underlined with a dotted line; hovering over it, focusing it or tapping it shows what the model wrote. Quote the original Turkish where precision matters.</p>
+
+    <h2>Searching</h2>
+    <p>The archive searches headlines, leads and the English machine translations — not the full texts. Words are matched in all their inflected forms using Snowball Turkish and English stems built into sharded monthly indices. Add <code>*</code> to match any ending (<code>provokasy*</code>), put <code>-</code> before a word to exclude it, and write <code>OR</code> or <code>VEYA</code> between alternatives. English queries also find Turkish articles through their machine translations, and common Turkish/English spelling pairs (such as <code>türkiye</code>/<code>turkey</code> or <code>kıbrıs</code>/<code>cyprus</code>) expand automatically. Results can be exported as CSV.</p>
+
+    <h2>Citing</h2>
+    <p>Each article has a <em>Cite</em> button with APA, Chicago and BibTeX references, including the Internet Archive link, the UTC retrieval date, its SHA-256 content fingerprint, and the record itself as JSON. To cite Eurus itself:</p>
+    <p><code>Eurus: a chronicle of the Turkish state and pro-government press (2026–). <span class="site-url"></span>. Data retrieved [date].</code></p>
+
+    <h2>Data</h2>
+    <p>Everything Eurus collects is published in its GitHub repository under <code>data/articles/YYYY/MM/DD/&lt;outlet&gt;.jsonl</code>, one JSON object per line. Eurus's own data — the structure, translations, tagging — is released under CC BY 4.0; headlines and excerpts remain the property of their publishers. Every month is also published as a <a href="lab.html">Parquet file</a> queried directly in your browser with DuckDB-Wasm via <a href="data/parquet/manifest.json"><code>data/parquet/manifest.json</code></a>.</p>
+
+    <h2>Legal and ethical notes</h2>
+    <p>Eurus is a non-commercial research and media-monitoring project: it collects public headlines and short leads (capped at 240 characters) for linguistic, statistical and political analysis, and does not republish full articles. Machine translations are generated offline and can contain errors; always verify important quotations against the Turkish original.</p>
+  </article>
+
+  <article class="prose" data-lang="tr" lang="tr" hidden>
+    <p class="dropcap">Eurus, 13 Aralık 2026'dan itibaren Türkiye'deki devlet, resmî ve iktidara yakın basını her gün tarayarak yayımlanan her başlığı, spotu, yayın saatini ve bunların hangi siyasal ve propaganda çerçeveleriyle örtüştüğünü kayıt altına alır. Amaç açıktır: araştırmacıların, gazetecilerin ve analistlerin iktidar medyasının yurt içindeki ve yurt dışındaki okurlara ne anlattığını görmesini, aramasını ve kaynak göstermesini sağlamak.</p>
+
+    <h2>Neler toplanır?</h2>
+    <p>İzlenen yayın organları ve sahip grupları <a href="outlets.html">Bölüm IV</a>'te listelenmiştir ve beş gruba ayrılır: <em>devlet ajansı ve yayıncısı</em> (Anadolu Ajansı, TRT Haber), <em>resmî makamlar</em> (Cumhurbaşkanlığı TCCB ve İletişim Başkanlığı Türkçe/İngilizce), <em>ana akım ve iktidara yakın basın</em> (Sabah, A Haber, Takvim, Hürriyet, Milliyet, CNN Türk, Yeni Şafak, Star, Akşam, 24 TV, Türkiye, TGRT Haber, Haber7, Habertürk), <em>dış yayın servisleri</em> (AA English, TRT World, Daily Sabah, Hürriyet Daily News, Yeni Şafak English, Türkiye Today) ve <em>sert çizgideki</em> yayınlar (Yeni Akit, Diriliş Postası, Milat, GZT).</p>
+    <p>Ana toplama turu her gece Türkiye saatiyle yaklaşık 04:17'de (UTC+3) çalışır; önceki günü toplar, son birkaç günün kayıtlarını gözden geçirir ve eksikleri tamamlar. Kısa süreli akış tutan RSS kaynakları saatlik olarak da okunur. Site her gece koşusunun ardından yeniden derlenir.</p>
+
+    <h3>Haberler nasıl bulunur ve okunur?</h3>
+    <p>Eurus haberleri yayınların kendi site haritalarından, RSS/Atom akışlarından ve resmî duyuru listelerinden bulur; ardından her haber sayfasını açarak başlığı, spotu (yoksa ilk paragrafı), yayın saatini, bölümü, etiketleri ve yazarı okur. Kendini açıkça <code>EurusMonitor</code> olarak tanıtır, sitelerin <code>robots.txt</code> kurallarına uyar ve istekler arasında nazik bir bekleme süresi bırakır.</p>
+    <p>Bazı siteler otomatik okuyucuları engeller. Eurus hiçbir koruma mekanizmasını aşmaya çalışmaz: otomatik okumayı reddeden sitelerde yalnızca herkese açık RSS akışının sunduğu başlık ve spotu kaydeder (<em>yalnız akış</em> olarak işaretler) ya da doğrudan yanıt alınamadığında Internet Archive kopyalarından yararlanır. Sayfası okunamayan bir haberin başlık ve saati yine de saklanır (<em>yalnız başlık</em>); sonraki turlar sayfayı tamamlamayı dener.</p>
+
+    <h3>Neler saklanır ve yayımlanır?</h3>
+    <p>Her haber için yalnızca başlık, en fazla 240 karakterlik spot, üstveriler ve — çerçeve yalnız metin gövdesinde geçiyorsa — kanıt olarak yaklaşık 170 karakterlik kısa bir bağlam alıntısı saklanır; Türkçe haberler için bunların İngilizce makine çevirileri de üretilir. Tam metin yalnızca bellek içinde taranır ve silinir: Eurus haberleri yeniden yayımlamaz. Her kayıt özgün bağlantıya, Internet Archive arşivine ve metnin SHA-256 parmak izine (ilk 16 hane) sahiptir.</p>
+
+    <h2 data-anchor="matching">Çerçeveler ve konular</h2>
+    <p>Sözlük, yüklü anlatıları (<em>çerçeveler</em>: örneğin ”Mavi Vatan ve Ege kuşatması”, ”Dış güçler”, ”Siyonist rejim”, ”Batı'nın ikiyüzlülüğü”) bağlam amaçlı izlenen nötr <em>konular</em>dan (NATO, Yunanistan, Kıbrıs, Suriye, İran, ekonomi) ayırır. Kurallar Türkçe büyük/küçük harf duyarlılığı (<code>İ/i</code> ve <code>I/ı</code>) ile kesme işaretli ekleri tanıyacak şekilde derlenir; tam liste sayfanın altında ve <a class="repo-link" data-path="config/lexicon.yaml" href="#lexicon-section"><code>config/lexicon.yaml</code></a> dosyasında yer alır.</p>
+    <p>Bu yöntem bir anlama süreci değil sözlüksel eşleştirmedir; her sayı bir <em>kalıp eşleşmesi</em>dir. Bir haber ”dış güçler” ifadesini bir demeci aktarmak veya eleştirmek için de kullanabilir; bu nedenle site haberin bir çerçeveyi savunduğunu değil, onunla <em>eşleştiğini</em> belirtir. Her sayının arkasındaki haberlere ve eşleşen sözcüklerin tam yerine <em>Ayrıntılar</em> bölümünden ulaşabilirsiniz.</p>
+    <p>Bazı sözcükler yalnızca belirli bir bağlamda (Ege ve Kıbrıs, Suriye ve PKK, Batı, iç muhalefet, İsrail ve Gazze ya da devlet kurumları) siyasal anlam taşır ve bağlam veya dışlama koşullarına tabidir. Yapılan rastgele örneklem denetimlerinin doğruluk oranları <a class="repo-link" data-path="docs/lexicon-audit.md" href="#lexicon-section"><code>docs/lexicon-audit.md</code></a> içinde yayımlanır.</p>
+
+    <h3 data-anchor="disarm">DISARM teknikleri</h3>
+    <p>Yabancı bilgi manipülasyonu ve müdahalesini (FIMI) izleyen ekipler kullanılan taktikleri açık <a href="https://www.disarm.foundation/">DISARM</a> çerçevesiyle sınıflandırır. Eurus her çerçeveyi kendi analitik okumasıyla ilgili DISARM tekniklerine bağlar (<a class="repo-link" data-path="config/disarm.yaml" href="#lexicon-section"><code>config/disarm.yaml</code></a>); düz kenarlık doğrudan, kesik kenarlık kısmi eşleşmeyi gösterir. Her derlemede son <a href="exports/disarm-layer-7d.json">7</a> ve <a href="exports/disarm-layer-30d.json">30</a> gün için DISARM Navigator katmanları ve son hafta için <a href="exports/weekly-stix.json">STIX 2.1</a> paketi üretilir.</p>
+
+    <h3 data-anchor="measures">Ölçütler</h3>
+    <ul>
+      <li><strong>Pay</strong>: o gün toplanan haberler içinde ilgili çerçeve veya konuyla eşleşen haberlerin oranı. Günler ve yayınlar arası karşılaştırmada mutlak sayı yerine pay kullanılır.</li>
+      <li><strong>Değişim</strong>: günün payının önceki 28 gün ortalamasıyla karşılaştırılması. En az 10 habere ulaşan ve olağan hızın en az 3 standart sapma (Poisson yaklaşımı) üzerine çıkan çerçeveler yükselenler arasında listelenir.</li>
+      <li><strong>Tamamlanmış günler</strong>: gün, Türkiye saatiyle 04:17'deki gece toplamasının ardından tamamlanmış sayılır. Henüz tamamlanmamış günler <em>toplanıyor</em> olarak işaretlenir ve ortalamalara katılmaz.</li>
+      <li><strong>Kapsam</strong>: bazı günlerde bir yayın organında aksama yaşanabilir. Anlatılar sayfası istenirse yalnızca dönem boyunca her gün tam toplanmış yayınları (<em>her gün aynı yayınlar</em>) kıyaslar.</li>
+      <li><strong>Yükselen sözcükler</strong>: başlık payı önceki 14 günlük ortalamanın en az iki katına çıkan (Türkçede en az 6, İngilizcede en az 5 başlıkta ve rastlantı olasılığı binde birin altında kalan) sözcükler. Sözcükler kesme ekleri temizlendikten sonra Snowball Türkçe/İngilizce kök bulucu ile gruplanır.</li>
+      <li><strong>Günler</strong> gece yarısından gece yarısına Türkiye saatine (TRT, sabit UTC+3) göre ölçülür.</li>
+    </ul>
+
+    <h2 data-anchor="analysis">Analiz</h2>
+    <p><a href="analysis.html">Analiz</a> bölümü aynı başlık ve spotları son 7, son 30 tam gün ve tüm arşiv üzerinden inceler:</p>
+    <ul>
+      <li><strong>Kim konuşuyor?</strong>: başlığın başında iki nokta (<em>Erdoğan: …</em>) veya konuşma fiiliyle (<em>Fidan'dan tepki…</em>) belirtilen kişi, kurum, makam ve medya kaynaklarını sınıflandırır.</li>
+      <li><strong>Kim alıntılanıyor?</strong>: konuşmacıları (<a class="repo-link" data-path="config/speakers.yaml" href="#lexicon-section"><code>config/speakers.yaml</code></a>) resmî yetkililer, diğer adlandırılmış kişiler, adı verilmeyen kaynaklar (<em>uzman</em>, <em>yetkili</em>) ve diğer yayınlar olarak dört gruba ayırır; sert çizgili yayınlardan ana akıma akışı işaretler.</li>
+      <li><strong>İlk kim yayımladı?</strong>: aynı günün haberlerini İngilizce köklerin tf-idf ağırlıklı benzerliğiyle olay kümelerine ayırır; dört ve üzeri yayının girdiği olaylarda kimin ilk haberi girdiğini ve diğerlerinin kaç dakika sonra izlediğini ölçer.</li>
+      <li><strong>Ülkeler</strong>: başlık ve spotlarda geçen 196 ülkenin Türkçe ve İngilizce biçimlerini (<a class="repo-link" data-path="config/countries.yaml" href="#lexicon-section"><code>config/countries.yaml</code></a>) haritalar ve çerçevelerle çaprazlayarak <em>lift</em> değerini hesaplar. Yunanistan, Kıbrıs ve Doğu Akdeniz/Balkanlar (GR, CY, BG, IL, SY, IQ, EG, AM) için özel Atom akışı ve OPML listesi sunulur.</li>
+      <li><strong>Etiketler ve bölümler</strong>: yayınların haberlere kendi verdiği kategori ve etiketlerin dağılımı.</li>
+      <li><strong>Değiştirilen başlıklar</strong>: başlığı yayımlandıktan sonra değiştirilen haberlerin ilk ve sonraki sürümleri yan yana korunur.</li>
+      <li><strong>Kaldırılan sayfalar</strong>: son yedi güne ait daha önce okunmuş sayfalardan her gece en fazla 100 örnek yeniden yoklanır; art arda iki gece 404/410 yanıtı verenler işaretlenir, başlık ve spot arşivde kalır.</li>
+    </ul>
+
+    <h2 data-anchor="machine">Otomatik içerikler</h2>
+    <p><a class="repo-link" data-path="config/outlets.yaml" href="#lexicon-section"><code>config/outlets.yaml</code></a> içinde otomatik/bülten olarak tanımlanan imzalar arşivde saklanır ancak editöryal payları bozmamak için sayım ve analizlerden hariç tutulur.</p>
+
+    <h2 data-anchor="feeds">Haftalık bülten ve akışlar</h2>
+    <p><a href="brief.html">Hafta</a> bölümü her tamamlanmış Pazartesi–Pazar haftasını özetler. Atom akışları her gece güncellenir; çerçeve, konu, yayın, ülke ve kayıtlı aramalar için (<a class="repo-link" data-path="config/feeds.yaml" href="#lexicon-section"><code>config/feeds.yaml</code></a>) son 40 haberi sunar. Site üzerindeki akış seçiciden tek tıkla <a href="feeds/opml/all.opml">OPML paketleri</a> indirilebilir.</p>
+    <h3 data-anchor="abroad">Yurt içi ve yurt dışı</h3>
+    <p>Her hafta Türkçe yurt içi yayınlar ile İngilizce dış yayın servislerinin çerçeve dağılımları Jensen–Shannon uzaklığı (taban 2) ile karşılaştırılır; bir tarafta belirgin biçimde daha sık kullanılan anlatı ve ülkeler listelenir.</p>
+
+    <h2>Makine çevirisi</h2>
+    <p>Türkçe başlık, spot ve kanıt alıntıları açık kaynaklı Argos Translate (<code>tr→en</code>) modeliyle çevrimdışı olarak İngilizceye çevrilir; siyasal terim ve özel adlar <a class="repo-link" data-path="config/glossary.yaml" href="#lexicon-section"><code>config/glossary.yaml</code></a> sözlüğüyle düzeltilir. Düzeltilen sözcüklerin altı noktalı çizgiyle gösterilir; üzerine gelince modelin ham çıktısı görünür.</p>
+
+    <h2>Arama</h2>
+    <p>Arşiv başlıkları, spotları ve İngilizce makine çevirilerini aylara bölünmüş statik dizinlerde arar. <code>*</code> ile son ek eşleştirmesi (<code>provokasy*</code>), <code>-</code> ile dışlama, <code>OR</code> veya <code>VEYA</code> ile seçenekli arama yapılır; yaygın Türkçe/İngilizce yazım farkları (ör. <code>türkiye</code>/<code>turkey</code>) otomatik genişletilir.</p>
+
+    <h2>Kaynak gösterme</h2>
+    <p>Her haberde APA, Chicago ve BibTeX biçimlerinde atıf, Internet Archive bağlantısı ve JSON kaydı bulunur. Eurus'a atıf için:</p>
+    <p><code>Eurus: a chronicle of the Turkish state and pro-government press (2026–). <span class="site-url"></span>. Data retrieved [tarih].</code></p>
+
+    <h2>Veri ve etik notlar</h2>
+    <p>Toplanan tüm veriler <code>data/articles/YYYY/MM/DD/&lt;outlet&gt;.jsonl</code> altında ve aylık <a href="lab.html">Parquet dosyaları</a> olarak yayımlanır (<a href="data/parquet/manifest.json"><code>manifest.json</code></a>). Eurus yalnızca kamuya açık başlıkları ve en fazla 240 karakterlik özetleri araştırma amacıyla dizinler; tam metinleri yayımlamaz.</p>
+  </article>
+
+  <article class="prose" data-lang="el" lang="el" hidden>
+    <p class="dropcap">Το Eurus παρακολουθεί καθημερινά τον τουρκικό κρατικό, επίσημο και φιλοκυβερνητικό Τύπο από τις 13 Δεκεμβρίου 2026 και έπειτα, καταγράφοντας κάθε τίτλο, περίληψη, ώρα δημοσίευσης και τα πολιτικά ή προπαγανδιστικά πλαίσια στα οποία αντιστοιχεί. Στόχος του είναι να επιτρέπει σε ερευνητές, δημοσιογράφους και αναλυτές να εξετάζουν, να αναζητούν και να παραθέτουν τι μεταδίδουν τα τουρκικά κρατικά και φιλοκυβερνητικά μέσα στο εσωτερικό και στο εξωτερικό.</p>
+
+    <h2>Τι συλλέγεται</h2>
+    <p>Τα μέσα και οι ιδιοκτησιακοί τους όμιλοι παρατίθενται στο <a href="outlets.html">Κεφάλαιο IV</a> και χωρίζονται σε πέντε ομάδες: <em>κρατικό πρακτορείο &amp; ραδιοτηλεόραση</em> (Anadolu Agency, TRT Haber), <em>επίσημη γραμμή</em> (Προεδρία TCCB και Διεύθυνση Επικοινωνίας İletişim Başkanlığı στα τουρκικά και αγγλικά), <em>μαζικός φιλοκυβερνητικός Τύπος</em> (Sabah, A Haber, Takvim, Hürriyet, Milliyet, CNN Türk, Yeni Şafak, Star, Akşam, 24 TV, Türkiye, TGRT Haber, Haber7, Habertürk), <em>ξενόγλωσσες υπηρεσίες εξωτερικού</em> (AA English, TRT World, Daily Sabah, Hürriyet Daily News, Yeni Şafak English, Türkiye Today) και <em>σκληροπυρηνικά μέσα</em> (Yeni Akit, Diriliş Postası, Milat, GZT).</p>
+    <p>Η κύρια συλλογή εκτελείται κάθε νύχτα περίπου στις 04:17 ώρα Τουρκίας (UTC+3), συγκεντρώνοντας την προηγούμενη ημέρα και συμπληρώνοντας τυχόν ελλείψεις, ενώ οι ροές RSS διαβάζονται και ωριαία.</p>
+
+    <h3>Πώς εντοπίζονται και διαβάζονται τα άρθρα</h3>
+    <p>Το Eurus εντοπίζει άρθρα μέσω sitemaps, ροών RSS/Atom και επίσημων καταλόγων, και στη συνέχεια διαβάζει τη σελίδα κάθε άρθρου δηλώνοντας ειλικρινά την ταυτότητα <code>EurusMonitor</code> και τηρώντας τους κανόνες <code>robots.txt</code>. Δεν παρακάμπτει τεχνικούς φραγμούς: αν ένα μέσο απορρίπτει αυτοματοποιημένη ανάγνωση, καταγράφει μόνο όσα παρέχει η δημόσια ροή (<em>μόνο ροή</em>) ή αξιοποιεί αντίγραφα του Internet Archive. Αν μια σελίδα δεν μπορεί να αναγνωστεί, διατηρείται ο τίτλος και η ώρα (<em>μόνο τίτλος</em>).</p>
+
+    <h3>Τι αποθηκεύεται και δημοσιεύεται</h3>
+    <p>Για κάθε άρθρο αποθηκεύονται μόνο ο τίτλος, η περίληψη (έως 240 χαρακτήρες), μεταδεδομένα και — όταν ένα πλαίσιο εντοπίζεται μόνο στο σώμα του κειμένου — ένα σύντομο απόσπασμα έως 170 χαρακτήρων ως τεκμήριο, μαζί με αυτόματη μετάφραση στα αγγλικά. Το πλήρες κείμενο ελέγχεται στη μνήμη και απορρίπτεται.</p>
+
+    <h2 data-anchor="matching">Πλαίσια και θέματα</h2>
+    <p>Το λεξικό διαχωρίζει τα <em>πλαίσια</em> (φορτισμένες αφηγήσεις όπως «Γαλάζια Πατρίδα», «Εξωτερικές δυνάμεις», «Σιωνιστικό καθεστώς», «Δυτική υποκρισία») από ουδέτερα <em>θέματα</em> (ΝΑΤΟ, Ελλάδα, Κύπρος, Συρία, Ιράν, οικονομία). Οι κανόνες εφαρμόζουν τουρκική ευαισθησία πεζών/κεφαλαίων (<code>İ/i</code> έναντι <code>I/ı</code>) και ανάλυση καταλήξεων· ο πλήρης κατάλογος βρίσκεται στο <a class="repo-link" data-path="config/lexicon.yaml" href="#lexicon-section"><code>config/lexicon.yaml</code></a>.</p>
+    <p>Πρόκειται για λεξικολογική αντιστοίχιση και όχι κατανόηση: κάθε αριθμός μετρά αντιστοιχίσεις μοτίβων. Όπου υπάρχουν έλεγχοι ακρίβειας, δημοσιεύονται στο <a class="repo-link" data-path="docs/lexicon-audit.md" href="#lexicon-section"><code>docs/lexicon-audit.md</code></a>.</p>
+
+    <h3 data-anchor="disarm">Τεχνικές DISARM</h3>
+    <p>Κάθε πλαίσιο αντιστοιχίζεται αναλυτικά σε τεχνικές του ανοικτού πλαισίου <a href="https://www.disarm.foundation/">DISARM</a> (<a class="repo-link" data-path="config/disarm.yaml" href="#lexicon-section"><code>config/disarm.yaml</code></a>), με εξαγωγές επιπέδων Navigator για <a href="exports/disarm-layer-7d.json">7</a> και <a href="exports/disarm-layer-30d.json">30</a> ημέρες και δέσμη <a href="exports/weekly-stix.json">STIX 2.1</a>.</p>
+
+    <h3 data-anchor="measures">Μέτρα</h3>
+    <ul>
+      <li><strong>Μερίδιο</strong>: το ποσοστό των άρθρων της ημέρας που αντιστοιχούν σε ένα πλαίσιο ή θέμα.</li>
+      <li><strong>Μεταβολή</strong>: σύγκριση του ημερήσιου μεριδίου με τον μέσο όρο των προηγούμενων 28 ημερών (προσέγγιση Poisson με όριο 3 τυπικών αποκλίσεων και τουλάχιστον 10 άρθρα).</li>
+      <li><strong>Ολοκληρωμένες ημέρες</strong>: μια ημέρα θεωρείται πλήρης μετά τη νυχτερινή συλλογή (04:17 TRT). Μέχρι τότε σημειώνεται ως <em>υπό συλλογή</em>.</li>
+      <li><strong>Κάλυψη</strong>: η σελίδα Αφηγήσεων μπορεί να συγκρίνει μόνο <em>τα ίδια μέσα κάθε μέρα</em> και διακρίνει ημέρες χωρίς συλλογή από ημέρες χωρίς δημοσιεύσεις.</li>
+      <li><strong>Ανερχόμενες λέξεις</strong>: λέξεις τίτλων με διπλάσιο μερίδιο έναντι του μέσου όρου 14 ημερών (τουλάχιστον 6 στα τουρκικά, 5 στα αγγλικά, p &lt; 0,001), ομαδοποιημένες με Snowball stemmer.</li>
+      <li><strong>Ημέρες</strong>: μετρώνται από μεσάνυχτα έως μεσάνυχτα σε ώρα Τουρκίας (TRT, σταθερή UTC+3).</li>
+    </ul>
+
+    <h2 data-anchor="analysis">Ανάλυση</h2>
+    <p>Το κεφάλαιο <a href="analysis.html">Ανάλυση</a> εξετάζει τίτλους και περιλήψεις για τις τελευταίες 7, 30 ή όλες τις ολοκληρωμένες ημέρες:</p>
+    <ul>
+      <li><strong>Ποιος μιλά</strong>: εντοπισμός ομιλητών στην αρχή του τίτλου και κατηγοριοποίηση σε πρόσωπα, θεσμούς, ανώνυμους ρόλους και μέσα ενημέρωσης.</li>
+      <li><strong>Ποιος παρατίθεται</strong>: κατάταξη πηγών βάσει του <a class="repo-link" data-path="config/speakers.yaml" href="#lexicon-section"><code>config/speakers.yaml</code></a> σε επίσημους αξιωματούχους, λοιπά επώνυμα πρόσωπα, ανώνυμες πηγές και άλλα μέσα.</li>
+      <li><strong>Ποιος δημοσιεύει πρώτος</strong>: ομαδοποίηση ημερήσιων γεγονότων μέσω tf-idf στα αγγλικά (4+ μέσα την ίδια ημέρα) και μέτρηση καθυστέρησης σε λεπτά.</li>
+      <li><strong>Χώρες</strong>: ανίχνευση 196 χωρών (<a class="repo-link" data-path="config/countries.yaml" href="#lexicon-section"><code>config/countries.yaml</code></a>), χάρτης Natural Earth και πίνακας χωρών × πλαισίων με δείκτη lift. Περιλαμβάνει ειδική προεπιλογή &amp; ροή για <strong>Ελλάδα, Κύπρο &amp; Λεβάντε/Βαλκάνια</strong> (GR, CY, BG, IL, SY, IQ, EG, AM).</li>
+      <li><strong>Ετικέτες και ενότητες</strong>: οι κατηγορίες που αποδίδουν τα ίδια τα μέσα.</li>
+      <li><strong>Αλλαγμένοι τίτλοι</strong>: καταγραφή τροποποιήσεων τίτλων δίπλα στον αρχικό τίτλο.</li>
+      <li><strong>Αφαιρεθέντα άρθρα</strong>: επανέλεγχος δείγματος έως 100 σελίδων ανά μέσο την εβδομάδα· όσες επιστρέφουν 404/410 δύο συνεχόμενες νύχτες επισημαίνονται.</li>
+    </ul>
+
+    <h2 data-anchor="machine">Αυτοματοποιημένες δημοσιεύσεις</h2>
+    <p>Τυχόν αυτοματοποιημένα δελτία που ορίζονται στο <a class="repo-link" data-path="config/outlets.yaml" href="#lexicon-section"><code>config/outlets.yaml</code></a> φυλάσσονται στο αρχείο αλλά εξαιρούνται από τους υπολογισμούς.</p>
+
+    <h2 data-anchor="feeds">Εβδομαδιαία σύνοψη και ροές</h2>
+    <p>Το <a href="brief.html">Εβδομαδιαίο δελτίο</a> συνοψίζει κάθε ολοκληρωμένη εβδομάδα Δευτέρας–Κυριακής, ενώ οι ροές Atom και τα πακέτα <a href="feeds/opml/all.opml">OPML</a> ανανεώνονται κάθε νύχτα (<a class="repo-link" data-path="config/feeds.yaml" href="#lexicon-section"><code>config/feeds.yaml</code></a>).</p>
+    <h3 data-anchor="abroad">Εσωτερικό και εξωτερικό</h3>
+    <p>Κάθε εβδομάδα συγκρίνεται η κατανομή πλαισίων των τουρκόφωνων μέσων εσωτερικού με τα αγγλόφωνα μέσα εξωτερικού μέσω απόστασης Jensen–Shannon (βάση 2).</p>
+
+    <h2>Αυτόματη μετάφραση</h2>
+    <p>Οι τουρκικοί τίτλοι, οι περιλήψεις και τα αποσπάσματα μεταφράζονται τοπικά στα αγγλικά με το ανοικτό μοντέλο Argos Translate (<code>tr→en</code>) και διορθώνονται με το γλωσσάρι <a class="repo-link" data-path="config/glossary.yaml" href="#lexicon-section"><code>config/glossary.yaml</code></a>.</p>
+
+    <h2>Αναζήτηση</h2>
+    <p>Η αναζήτηση καλύπτει τίτλους, περιλήψεις και αγγλικές μεταφράσεις μέσω μηνιαίων δεικτών με υποστήριξη <code>*</code>, <code>-</code>, <code>OR</code>/<code>VEYA</code> και ορθογραφικών παραλλαγών (π.χ. <code>türkiye</code>/<code>turkey</code>).</p>
+
+    <h2>Παραπομπή</h2>
+    <p>Κάθε άρθρο διαθέτει κουμπί παράθεσης (APA, Chicago, BibTeX, JSON). Για το ίδιο το Eurus:</p>
+    <p><code>Eurus: a chronicle of the Turkish state and pro-government press (2026–). <span class="site-url"></span>. Data retrieved [ημερομηνία].</code></p>
+
+    <h2>Δεδομένα και δεοντολογία</h2>
+    <p>Όλα τα δεδομένα δημοσιεύονται στο αποθετήριο (<code>data/articles/</code>) με άδεια CC BY 4.0 και ως μηνιαία <a href="lab.html">αρχεία Parquet</a> (<a href="data/parquet/manifest.json"><code>manifest.json</code></a>). Παρατίθενται μόνο τίτλοι και σύντομες περιλήψεις έως 240 χαρακτήρες για ερευνητικούς σκοπούς.</p>
+  </article>
+
+  <section class="section prose" id="lexicon-section">
+    <div class="section-head"><h2 id="lexicon-h">Lexicon</h2></div>
+    <div id="lexicon"></div>
+  </section>
+</main>
+<!-- include:footer -->
+<script type="module" src="assets/js/method.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+{
+  "about": "Texts that eurus/lexicon.py and site/assets/js/lexicon.js must match identically (tests/test_lexicon_parity.py). `has`/`lacks`: framings both must (not) find, so that both runtimes breaking the same way is caught too.",
+  "cases": [
+    {
+      "lang": "tr",
+      "text": "Erdoğan: Dış güçler Türkiye'nin yükselişini durduramayacak",
+      "has": ["external-powers", "erdogan"]
+    },
+    {
+      "lang": "tr",
+      "text": "Suriye'nin kuzeyinde terör koridoru oluşturulmasına asla izin vermeyeceğiz",
+      "has": ["terror-corridor", "syria"]
+    },
+    {
+      "lang": "tr",
+      "text": "MSB: Pençe-Kilit bölgesinde 6 terörist etkisiz hale getirildi",
+      "has": ["neutralize-euphemism"]
+    },
+    {
+      "lang": "tr",
+      "text": "Güvenlik güçleri FETÖ'nün kripto yapılanmasına operasyon düzenledi",
+      "has": ["feto-parallel"]
+    },
+    {
+      "lang": "tr",
+      "text": "Muhalefete sert sözler: Terörle kol kola yürüyen işbirlikçiler hesap verecek",
+      "extra": "CHP",
+      "has": ["opposition-treason", "opposition"]
+    },
+    {
+      "lang": "tr",
+      "text": "İletişim Başkanlığı: Bu haber Türkiye'ye yönelik açık bir algı operasyonudur",
+      "has": ["perception-operation"]
+    },
+    {
+      "lang": "tr",
+      "text": "MSB kaynakları: Mavi Vatan'daki haklarımızı sonuna kadar koruyacağız",
+      "has": ["blue-homeland"]
+    },
+    {
+      "lang": "tr",
+      "text": "Dışişleri Bakanlığı, GKRY'nin tek taraflı adımına tepki gösterdi",
+      "has": ["cyprus-framing", "cyprus"]
+    },
+    {
+      "lang": "tr",
+      "text": "Bakan Fidan: Batı'nın ikiyüzlülüğü Gazze'de bir kez daha ortaya çıktı",
+      "has": ["western-hypocrisy", "israel-palestine"]
+    },
+    {
+      "lang": "tr",
+      "text": "Avrupa ekonomisi resesyon ve enerji krizi çıkmazında",
+      "has": ["western-decline"]
+    },
+    {
+      "lang": "tr",
+      "text": "İslamofobi ve Türk düşmanlığı Avrupa başkentlerinde tırmanıyor",
+      "has": ["islamophobia-turkophobia"]
+    },
+    {
+      "lang": "tr",
+      "text": "Yunanistan'ın Ege'deki provokasyonu cevapsız kalmayacak",
+      "has": ["provocation", "greece"]
+    },
+    {
+      "lang": "tr",
+      "text": "Yeni yıl festivalinde müzik provokasyon gibi yorumlandı",
+      "lacks": ["provocation"]
+    },
+    {
+      "lang": "tr",
+      "text": "Türkiye Yüzyılı vizyonuyla savunma sanayiinde tam bağımsızlık",
+      "has": ["century-of-turkiye", "defense-industry"]
+    },
+    {
+      "lang": "tr",
+      "text": "Meclis'ten sözde soykırım tasarısına sert kınama",
+      "has": ["so-called-denial"]
+    },
+    {
+      "lang": "tr",
+      "text": "Sözde doğa dostu bu karar ticari çıkar içeriyor",
+      "lacks": ["so-called-denial"]
+    },
+    {
+      "lang": "tr",
+      "text": "Katil İsrail ve Siyonist rejim Gazze'de katliamlarını sürdürüyor",
+      "has": ["zionist-regime", "israel-palestine"]
+    },
+    {
+      "lang": "tr",
+      "text": "Aileyi hedef alan LGBT lobisinin dayatmalarına karşı duracağız",
+      "has": ["family-morality"]
+    },
+    {
+      "lang": "tr",
+      "text": "Hazine Bakanı: Ekonomik sabotaj ve fırsatçı stokçularla mücadele sürecek",
+      "has": ["economic-sabotage", "economy"]
+    },
+    {
+      "lang": "tr",
+      "text": "Türk Dünyası ve gönül coğrafyamız ile bağlarımız güçleniyor",
+      "has": ["turkic-neo-ottoman"]
+    },
+    {
+      "lang": "tr",
+      "text": "DIŞİŞLERİ: YUNANİSTAN VE IRAK SINIRINDAKİ PROVOKASYON KABUL EDİLEMEZ",
+      "has": ["provocation", "greece", "iraq"]
+    },
+    {
+      "lang": "tr",
+      "text": "KIBRIS VE İRAN GÜNDEMİ: İKİ DEVLETLİ ÇÖZÜM VURGUSU",
+      "has": ["cyprus-framing", "cyprus", "iran"]
+    },
+    {
+      "lang": "tr",
+      "text": "İSRAİL'İN GAZZE SALDIRILARI VE İSLAMOFOBİ ARTIYOR",
+      "has": ["islamophobia-turkophobia", "israel-palestine"]
+    },
+    {
+      "lang": "tr",
+      "text": "Dı\u00adş güç\u00adler ve üs\u00adt ak\u200bıl\ufeff oyunu\u00a0bozuldu",
+      "extra": "Türkiye",
+      "has": ["external-powers"]
+    },
+    {
+      "lang": "tr",
+      "text": "İ\u0307slamofobi ve Batı'nın\u00a0«çifte\u200b standardı»\u00ad tartışıldı",
+      "has": ["islamophobia-turkophobia", "western-hypocrisy"]
+    },
+    {
+      "lang": "tr",
+      "text": "🔥 Siyonist rejim — Gazze'de ateşkesi ihlal etti",
+      "has": ["zionist-regime", "israel-palestine"]
+    },
+    {
+      "lang": "tr",
+      "text": "Millî hâkimiyet ve istiklâl mücadelesi dâhilinde Mavi Vatan savunması",
+      "has": ["blue-homeland"]
+    },
+    {
+      "lang": "tr",
+      "text": "Ankara'da güvenilir eller — Terörden arındırılan bölge YPG'den temizlendi",
+      "has": ["terror-corridor", "kurdish-issue"]
+    },
+    {
+      "lang": "tr",
+      "text": "Ormanlar zararlı haşereden arındırıldı",
+      "lacks": ["terror-corridor"]
+    },
+    {
+      "lang": "tr",
+      "text": "Lozan Antlaşması kapsamındaki gayri askeri statü ihlali",
+      "has": ["blue-homeland"]
+    },
+    {
+      "lang": "tr",
+      "text": "Yunanistan ile ilişkilerde Lozan'ın üç maddesinin açık ihlali tartışıldı",
+      "has": ["blue-homeland", "greece"]
+    },
+    {
+      "lang": "tr",
+      "text": "Batı'nın bu konudaki utanç verici ve derin ikiyüzlülüğü",
+      "has": ["western-hypocrisy"]
+    },
+    {
+      "lang": "tr",
+      "text": "Kirli kumpas bozuldu",
+      "extra": "Türkiye açıklaması",
+      "has": ["external-powers"]
+    },
+    {
+      "lang": "en",
+      "text": "Erdogan slams external powers plotting against Türkiye",
+      "has": ["external-powers", "erdogan"]
+    },
+    {
+      "lang": "en",
+      "text": "Turkish forces neutralised seven PKK terrorists in northern Iraq",
+      "has": ["neutralize-euphemism", "iraq", "kurdish-issue"]
+    },
+    {
+      "lang": "en",
+      "text": "Ankara warns Athens over Aegean provocations and Greek islands militarisation",
+      "has": ["provocation", "greece"]
+    },
+    {
+      "lang": "en",
+      "text": "Blue Homeland doctrine shapes eastern Mediterranean policy",
+      "has": ["blue-homeland"]
+    },
+    {
+      "lang": "en",
+      "text": "Turkish Cypriots demand two-state solution as Greek Cypriot administration stalls talks",
+      "has": ["cyprus-framing", "cyprus"]
+    },
+    {
+      "lang": "en",
+      "text": "Western hypocrisy and double standards exposed over Gaza war",
+      "has": ["western-hypocrisy", "israel-palestine"]
+    },
+    {
+      "lang": "en",
+      "text": "Opportunists target Turkish economy with price gouging",
+      "has": ["economic-sabotage", "economy"]
+    },
+    {
+      "lang": "en",
+      "text": "Opportunists seek bargains at weekend antique market",
+      "lacks": ["economic-sabotage"]
+    },
+    {
+      "lang": "en",
+      "text": "Genocidal Israel intensifies strikes while disinformation campaign targets Ankara",
+      "has": ["zionist-regime", "perception-operation", "israel-palestine"]
+    },
+    {
+      "lang": "en",
+      "text": "Century of Türkiye: domestic and national drones lead export surge",
+      "has": ["century-of-turkiye", "defense-industry"]
+    }
+  ]
+}

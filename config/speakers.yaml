@@ -1,0 +1,30 @@
+# Eurus: who a headline's speaker is, for the "Who is cited" ledger (eurus/sources.py, Analysis page).
+
+officials:
+  # Türkiye: presidency, cabinet, parliament, diplomacy, security, judiciary, central bank, party leadership
+  [erdoğan, erdogan, fidan, güler, guler, yerlikaya, şimşek, simsek, tunç, tunc, bakırhan, bahçeli, bahceli,
+   kurtulmuş, kurtulmus, yılmaz, yilmaz, altun, kalın, kalin, kılıç, kilic, bayraktar, kacır, kacir, bolat,
+   tekin, memişoğlu, memisoglu, uraloğlu, uraloglu, yumaklı, yumakli, ersoy, kurum, göktaş, goktas, ışıkhan,
+   isikhan, karahan, akar, çiçek, cicek, ömer çelik, çelik, celik, akbaşoğlu, bozdağ,
+   # Opposition figures
+   özel, ozel, imamoğlu, imamoglu, yavaş, yavas, dervişoğlu, dervisoglu, erbakan, babacan, davutoğlu, davutoglu,
+   # Greece & Cyprus
+   miçotakis, mitsotakis, dendias, gerapetritis, hristodulidis, christodoulides, tatar, ünal üstel, erhurman,
+   # Middle East, US, Europe, Russia & others
+   netanyahu, katz, herzog, ben-gvir, smotrich, abbas, şara, sharaa, al-sharaa, esad, assad, sudani, barzani,
+   sisi, bin selman, pezeşkiyan, pezeshkian, erakçi, arakçi, araghchi, hameney, khamenei, aliyev, paşinyan,
+   pashinyan, trump, vance, rubio, hegseth, witkoff, kushner, putin, lavrov, peskov, macron, starmer, merz,
+   meloni, von der leyen, leyen, kallas, rutte, orban, radev, zhelyazkov, zelensky, zelenski, guterres]
+
+offices:
+  [cumhurbaşkanı, başbakan, bakan, bakanı, başkanı, başkan yardımcısı, sözcü, sözcüsü, büyükelçi,
+   komutan, komutanı, general, amiral, vali, valisi, kaymakam, milletvekili, vekil, senatör,
+   genel başkanı, genel sekreteri, rektör, başsavcı,
+   president, prime, premier, minister, ambassador, envoy, secretary, spokesman, spokeswoman, spokesperson,
+   senator, governor, mayor, chancellor, general, admiral, commander, speaker, chief, lawmaker, mp, mep, aide]
+
+telegram:
+  [gdh, bpt, pusholder, haber report, conflict, clash report, savunma sanayi st]
+
+fringe:
+  [yeniakit, dirilisp, milat, gzt, yeni akit, diriliş postası, milat gazetesi]

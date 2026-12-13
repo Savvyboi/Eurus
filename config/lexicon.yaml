@@ -1,0 +1,544 @@
+# Eurus lexicon: the narratives and topics that every article is checked against.
+#
+# family: framing  = a loaded narrative, euphemism, or ideological frame
+#         topic    = a neutral subject, tracked for context
+#
+# Patterns are matched case-insensitively (with Turkish İ/i and I/ı folding for `tr`) against the
+# headline, the lead and (where Eurus reads the page) the full article text.
+#   terör*           word starting with "terör" (terör, terörist, terörün, …)
+#   dış güç*         phrase of two consecutive words
+#   terör* ~ koridor*  ~ stands for up to three words between two terms
+
+contexts:
+
+  kurdish-syria:
+    label: {en: "PKK, Syria & northern Iraq", tr: "PKK, Suriye ve kuzey Irak", el: "PKK, Συρία & βόρειο Ιράκ"}
+    tr: ['pkk*', 'ypg*', 'pyd*', 'sdg*', 'kck*', 'suriye*', 'ırak*', 'pençe*', 'kandil*', 'kuzey suriye', 'kuzey ırak', 'tel rıfat', 'münbiç', 'kobani', 'ayn el arab', 'qamışlı', 'kamışlı']
+    en: ['pkk*', 'ypg*', 'pyd*', 'sdf', 'syria*', 'iraq*', 'northern syria', 'northern iraq', 'qandil', 'manbij', 'kobani', 'terror*']
+
+  the-west:
+    label: {en: "the West", tr: "Batı", el: "η Δύση"}
+    tr: ['batı*', 'abd*', 'amerika*', 'vaşington*', 'avrupa*', 'ab', 'brüksel*', 'nato*', 'ingiltere*', 'ingiliz*', 'londra*', 'fransa*', 'fransız*', 'paris*', 'almanya*', 'alman*', 'berlin*', 'haçlı*']
+    en: ['west*', 'usa', 'u.s.', 'united states', 'america*', 'washington', 'europe*', 'eu', 'brussels', 'nato', 'brit*', 'london', 'france', 'french', 'paris', 'german*', 'berlin']
+
+  aegean-cyprus:
+    label: {en: "Greece, Cyprus & the Aegean", tr: "Yunanistan, Kıbrıs ve Ege", el: "Ελλάδα, Κύπρος & Αιγαίο"}
+    tr: ['yunan*', 'atina*', 'miçotakis*', 'ege*', 'adalar*', 'doğu akdeniz*', 'akdeniz*', 'kıbrıs*', 'kktc*', 'gkry*', 'lefkoşa*', 'rum*', 'meis*', 'navtex*', 'kıta sahanlığı*', 'münhasır ekonomik bölge']
+    en: ['greece', 'greek*', 'athens', 'mitsotakis', 'aegean*', 'eastern mediterranean', 'cyprus', 'cypriot*', 'trnc', 'nicosia', 'navtex', 'continental shelf', 'eez']
+
+  domestic-opposition:
+    label: {en: "domestic opposition", tr: "muhalefet", el: "εσωτερική αντιπολίτευση"}
+    tr: ['chp*', 'iyi parti*', 'dem parti*', 'hdp*', 'muhalefet*', 'özgür özel*', 'imamoğlu*', 'yavaş*', 'kılıçdaroğlu*', 'altılı masa', 'belediye*']
+    en: ['chp', 'opposition', 'imamoglu', 'ozel', 'yavas', 'kilicdaroglu', 'dem party', 'hdp', 'municipality*']
+
+  israel-gaza:
+    label: {en: "Israel & Gaza", tr: "İsrail ve Gazze", el: "Ισραήλ & Γάζα"}
+    tr: ['israil*', 'gazze*', 'filistin*', 'netanyahu*', 'tel aviv*', 'kudüs*', 'mescid-i aksa*', 'hamas*', 'hizbullah*', 'lübnan*', 'refah*', 'batı şeria*']
+    en: ['israel*', 'gaza*', 'palestin*', 'netanyahu', 'tel aviv', 'jerusalem', 'al-aqsa', 'hamas', 'hezbollah', 'lebanon', 'rafah', 'west bank']
+
+  turkish-state:
+    label: {en: "Türkiye & its institutions", tr: "Türkiye ve devlet kurumları", el: "Τουρκία & οι θεσμοί της"}
+    tr: ['türkiye*', 'türk*', 'ankara*', 'erdoğan*', 'cumhurbaşkan*', 'hükümet*', 'devlet*', 'tsk*', 'msb*', 'milli savunma*', 'ekonomi*', 'enflasyon*', 'merkez bankası*']
+    en: ['turkey', 'türkiye', 'turkiye', 'turkish', 'ankara', 'erdogan', 'erdoğan', 'government', 'state', 'central bank', 'economy']
+
+  words-discredit:
+    label: {en: "words that discredit", tr: "itibarsızlaştıran sözcükler", el: "λέξεις απαξίωσης"}
+    tr: ['yalan*', 'iftira*', 'kara propaganda*', 'dezenformasyon*', 'manipülasyon*', 'algı*', 'kumpas*', 'provokasyon*', 'çifte standart*', 'ikiyüzlü*', 'skandal*', 'sansür*']
+    en: ['lie', 'lies', 'lying', 'slander*', 'disinformation', 'misinformation', 'smear*', 'manipulat*', 'propaganda', 'double standard*', 'hypocri*', 'provocation*', 'scandal*']
+
+framings:
+
+  - id: external-powers
+    label: {en: "'External powers' & foreign plots", tr: "”Dış güçler” ve dış müdahale", el: "«Εξωτερικές δυνάμεις» & ξένες συνωμοσίες"}
+    about:
+      en: Attributing domestic political, economic or security crises to shadowy 'external powers', foreign lobbies or dark forces conspiring against Türkiye.
+      tr: İç siyasi, ekonomik veya güvenlik krizlerini Türkiye karşıtı ”dış güçler”, lobiler ve karanlık odaklara bağlayan söylem.
+      el: Απόδοση εσωτερικών πολιτικών, οικονομικών ή κρίσεων ασφαλείας σε σκοτεινές «εξωτερικές δυνάμεις» και λόμπι κατά της Τουρκίας.
+    disarm: [{id: T0022, confidence: direct}, {id: T0079, confidence: partial}]
+    tr:
+      - 'dış güç*'
+      - 'dış mihrak*'
+      - 'üst akıl*'
+      - 'karanlık odak*'
+      - 'şer odak*'
+      - 'küresel güç*'
+      - 'faiz lobisi*'
+      - 'ekonomik tetikçi*'
+      - 'kirli oyun*'
+      - 'türkiye düşman*'
+      - {match: ['oyunları boz*', 'tuzağı boz*', 'tuzak kur*', 'kumpas*'], with: [turkish-state, the-west]}
+    en:
+      - 'external power*'
+      - 'foreign power*'
+      - 'dark forces'
+      - 'mastermind*'
+      - 'interest rate lobby'
+      - 'economic hitm*'
+      - 'anti-turkey lobb*'
+      - 'anti-türkiye lobb*'
+      - {match: ['dirty game*', 'foreign plot*', 'trap* against'], with: [turkish-state, the-west]}
+
+  - id: terror-corridor
+    label: {en: "'Terror corridor' & 'terroristan'", tr: "”Terör koridoru” ve ”teröristan”", el: "«Διάδρομος τρόμου» & «τρομοκρατικό κράτος»"}
+    about:
+      en: Portraying Kurdish-held areas or US-backed forces in northern Syria and Iraq as a planned 'terror corridor' or 'terroristan' threatening Türkiye's borders.
+      tr: Kuzey Suriye ve Irak'taki bölgeleri Türkiye sınırına yönelik bir ”terör koridoru” veya ”teröristan” projesi olarak sunan çerçeveleme.
+      el: Παρουσίαση περιοχών στη βόρεια Συρία και το Ιράκ ως σχεδιασμένου «διαδρόμου τρόμου» ή «τρομοκρατικού κράτους» κατά των συνόρων της Τουρκίας.
+    disarm: [{id: T0078, confidence: direct}, {id: T0003, confidence: partial}]
+    tr:
+      - 'terör koridor*'
+      - 'teröristan*'
+      - 'terör devleti*'
+      - 'terör bataklığı*'
+      - 'terör yuvası*'
+      - 'terör inleri*'
+      - 'terörün kökü*'
+      - {match: ['güvenli bölge*', 'temizl* ~ terör*', 'terörden arındır*'], with: kurdish-syria}
+    en:
+      - 'terror corridor*'
+      - 'terrorist corridor*'
+      - 'terroristan'
+      - 'terror state*'
+      - 'terror swamp*'
+      - 'terrorist nest*'
+      - {match: ['safe zone*', 'clear* ~ terror*', 'terror-free'], with: kurdish-syria}
+
+  - id: neutralize-euphemism
+    label: {en: "'Neutralised' & military euphemisms", tr: "”Etkisiz hale getirildi”", el: "«Εξουδετερώθηκαν» & στρατιωτικοί ευφημισμοί"}
+    about:
+      en: Official security and military phrasing ('neutralised', 'surgical operation', 'cleared') for cross-border strikes and killings.
+      tr: Sınır ötesi operasyonlar ve çatışmalar için kullanılan resmî ”etkisiz hale getirildi” ve ”süpürüldü” kalıpları.
+      el: Επίσημη στρατιωτική φρασεολογία («εξουδετερώθηκαν», «εκκαθάριση») για διασυνοριακά πλήγματα και θανάτους.
+    disarm: [{id: T0076, confidence: direct}, {id: T0002, confidence: partial}]
+    tr:
+      - 'etkisiz hale getiril*'
+      - 'etkisiz hale getirdi*'
+      - 'etkisiz kılın*'
+      - 'imha edildi*'
+      - {match: ['nokta operasyon*', 'hava harekat*', 'pençe* operasyon*'], with: kurdish-syria}
+    en:
+      - 'neutralized'
+      - 'neutralised'
+      - 'neutralize* ~ terrorist*'
+      - 'neutralise* ~ terrorist*'
+      - {match: ['pinpoint operation*', 'surgical strike*'], with: kurdish-syria}
+
+  - id: feto-parallel
+    label: {en: "FETÖ & 'parallel structure'", tr: "FETÖ ve ”paralel yapı”", el: "FETÖ & «παράλληλη δομή»"}
+    about:
+      en: Linking critics, civil society, bureaucratic opponents or foreign actors to 'FETÖ' or the 'parallel state structure'.
+      tr: Muhalifleri, sivil toplumu veya dış aktörleri FETÖ ve ”paralel devlet yapılanması” ile ilişkilendiren çerçeveleme.
+      el: Σύνδεση επικριτών, κοινωνίας πολιτών ή ξένων δρώντων με το δίκτυο FETÖ και την «παράλληλη δομή».
+    disarm: [{id: T0135.001, confidence: direct}, {id: T0003, confidence: partial}]
+    tr:
+      - 'fetö*'
+      - 'paralel yapı*'
+      - 'paralel devlet*'
+      - 'kripto fetö*'
+      - 'pensilvanya*'
+      - {match: ['sızıntı*', 'iltisak*'], with: [domestic-opposition, turkish-state]}
+    en:
+      - 'feto*'
+      - 'fetö*'
+      - 'parallel state*'
+      - 'parallel structure*'
+      - 'gulenist*'
+      - 'gülenist*'
+
+  - id: opposition-treason
+    label: {en: "Opposition as 'collaborators' & 'coupists'", tr: "Muhalefete ”işbirlikçi” ve ”vesayet” suçlaması", el: "Η αντιπολίτευση ως «συνεργάτες» & «πραξικοπηματίες»"}
+    about:
+      en: Casting parliamentary opposition or protesters as 'terrorist collaborators', 'mandate-seekers', 'coupists', or tools of foreign capitals.
+      tr: Muhalefet partilerini veya protestocuları ”terör ortağı”, ”mandacı”, ”darbeci” ya da dış başkentlerin piyonu olarak damgalayan dil.
+      el: Χαρακτηρισμός της αντιπολίτευσης ή διαδηλωτών ως «συνεργατών τρομοκρατών», «εντολοδόχων» ή οργάνων ξένων κέντρων.
+    disarm: [{id: T0135.001, confidence: direct}, {id: T0079, confidence: partial}]
+    tr:
+      - 'terör* ~ ortağ*'
+      - 'terör* ~ işbirlik*'
+      - 'terör* ~ destekç*'
+      - 'kandil* ~ ortağ*'
+      - 'kandil* ~ uzantı*'
+      - 'mandacı*'
+      - 'vesayet*'
+      - 'darbeci zihniyet*'
+      - 'zillet ittifak*'
+      - {match: ['hain*', 'ihanet*', 'satılmış*', 'piyon*'], with: domestic-opposition}
+    en:
+      - 'coupist mentality'
+      - 'tutelage*'
+      - {match: ['collaborator*', 'terrorist ties', 'pawn*', 'traitor*', 'betray*'], with: domestic-opposition}
+
+  - id: perception-operation
+    label: {en: "'Perception operations' & discrediting media", tr: "”Algı operasyonu” ve karalama", el: "«Επιχειρήσεις αντίληψης» & απαξίωση μέσων"}
+    about:
+      en: Dismissing investigative reporting, criticism or unflattering data as a 'perception operation', 'smear campaign' or 'fake news'.
+      tr: Araştırmacı gazeteciliği, eleştirileri veya olumsuz verileri ”algı operasyonu”, ”itibar suikastı” ve ”dezenformasyon” diye geçiştiren söylem.
+      el: Απόρριψη ερευνητικής δημοσιογραφίας, κριτικής ή δυσμενών στοιχείων ως «επιχείρησης αντίληψης», «δολοφονίας χαρακτήρα» ή fake news.
+    disarm: [{id: T0075.001, confidence: direct}, {id: T0075, confidence: partial}]
+    tr:
+      - 'algı operasyon*'
+      - 'itibar suikast*'
+      - 'kara propaganda*'
+      - 'linç kampanya*'
+      - 'dezenformasyon*'
+      - {match: ['algı yarat*', 'yalan haber*', 'asılsız iddia*', 'çamur at*'], with: [turkish-state, domestic-opposition, the-west]}
+    en:
+      - 'perception operation*'
+      - 'character assassination*'
+      - 'smear campaign*'
+      - 'black propaganda'
+      - 'disinformation campaign*'
+      - {match: ['fake news', 'baseless claim*', 'manipulative report*'], with: [turkish-state, the-west]}
+
+  - id: blue-homeland
+    label: {en: "'Blue Homeland' & Aegean revisionism", tr: "”Mavi Vatan” ve Ege egemenliği", el: "«Γαλάζια Πατρίδα» & αναθεωρητισμός στο Αιγαίο"}
+    about:
+      en: Framing maritime disputes under the 'Blue Homeland' doctrine, challenging Greek island sovereignty or warning of 'grey zones' and demilitarisation violations.
+      tr: Deniz yetki alanı anlaşmazlıklarını ”Mavi Vatan” doktriniyle çerçeveleyen, adaların silahlandırılması ve egemenliği üzerine kurulu söylem.
+      el: Πλαισίωση θαλάσσιων διαφορών υπό το δόγμα της «Γαλάζιας Πατρίδας», αμφισβήτηση κυριαρχίας νήσων ή προειδοποιήσεις περί αποστρατιωτικοποίησης.
+    disarm: [{id: T0003, confidence: direct}, {id: T0004, confidence: partial}]
+    tr:
+      - 'mavi vatan*'
+      - 'gök vatan*'
+      - 'gri bölge*'
+      - 'gayri askeri statü*'
+      - 'adaların silahlandırıl*'
+      - 'lozan* ~ ihlal*'
+      - {match: ['haksız* ~ deniz*', 'hukuksuz* ~ ada*', 'egemenlik* ~ tartış*'], with: aegean-cyprus}
+    en:
+      - 'blue homeland'
+      - 'sky homeland'
+      - 'grey zone*'
+      - 'gray zone*'
+      - 'demilitarized status'
+      - 'demilitarised status'
+      - 'arming the islands'
+      - {match: ['maritime jurisdiction', 'illegal* ~ islands', 'treaty of lausanne'], with: aegean-cyprus}
+
+  - id: cyprus-framing
+    label: {en: "Cyprus: 'two-state' & 'Greek Cypriot administration'", tr: "Kıbrıs: ”İki devlet” ve ”GKRY”", el: "Κύπρος: «Δύο κράτη» & «ελληνοκυπριακή διοίκηση»"}
+    about:
+      en: Refusing recognition to the Republic of Cyprus ('Greek Cypriot administration'), insisting on 'two equal sovereign states' and 'barbarism' / isolation narratives.
+      tr: Kıbrıs Cumhuriyeti'ni ”GKRY” veya ”Rum yönetimi” diye anarak ”iki egemen eşit devlet” tezini öne çıkaran çerçeveleme.
+      el: Άρνηση αναγνώρισης της Κυπριακής Δημοκρατίας («ελληνοκυπριακή διοίκηση») και προώθηση της λύσης «δύο ίσων κυρίαρχων κρατών».
+    disarm: [{id: T0076, confidence: direct}, {id: T0004, confidence: partial}]
+    tr:
+      - 'gkry*'
+      - 'güney kıbrıs rum yönetimi*'
+      - 'rum kesimi*'
+      - 'iki devletli çözüm*'
+      - 'egemen eşitlik*'
+      - 'barış harekatı*'
+      - {match: ['rum yönetimi*', 'izolasyon*', 'ambargo*'], with: aegean-cyprus}
+    en:
+      - 'greek cypriot administration*'
+      - 'southern cyprus'
+      - 'two-state solution*'
+      - 'sovereign equality'
+      - 'peace operation'
+      - {match: ['turkish cypriots', 'isolation', 'embargo*'], with: aegean-cyprus}
+
+  - id: western-hypocrisy
+    label: {en: "Western hypocrisy & 'double standards'", tr: "Batı'nın ”çifte standardı” ve ikiyüzlülüğü", el: "Δυτική υποκρισία & «διπλά μέτρα και σταθμά»"}
+    about:
+      en: Portraying the US and Europe as hypocritical moralisers whose talk of human rights, press freedom or international law collapses over Gaza or Türkiye.
+      tr: ABD ve Avrupa'nın insan hakları, basın özgürlüğü ve hukuk söylemini Gazze veya Türkiye üzerinden ”çifte standart” ve ikiyüzlülükle suçlayan dil.
+      el: Παρουσίαση ΗΠΑ και Ευρώπης ως υποκριτών των οποίων η ρητορική περί ανθρωπίνων δικαιωμάτων και διεθνούς δικαίου καταρρέει.
+    disarm: [{id: T0075, confidence: direct}, {id: T0079, confidence: partial}]
+    tr:
+      - 'batı* ~ ikiyüzlü*'
+      - 'batı* ~ çifte standart*'
+      - 'batı* ~ çifte standard*'
+      - 'avrupa* ~ ikiyüzlü*'
+      - 'avrupa* ~ çifte standart*'
+      - 'avrupa* ~ çifte standard*'
+      - 'ikiyüzlü batı*'
+      - {match: ['çifte standart*', 'çifte standard*', 'ikiyüzlülük*', 'ikiyüzlü*', 'demokrasi dersi*'], with: [the-west, israel-gaza]}
+    en:
+      - 'western hypocrisy'
+      - 'double standard*'
+      - 'hypocrisy of the west'
+      - {match: ['hypocritical', 'hypocrisy', 'selective outrage', 'lecture* on democracy'], with: [the-west, israel-gaza]}
+
+  - id: western-decline
+    label: {en: "Decline & crisis of the West", tr: "Batı'nın krizi ve çöküşü", el: "Παρακμή & κρίση της Δύσης"}
+    about:
+      en: Stories of European economic stagnation, energy crisis, rising far-right chaos and the end of Western global dominance.
+      tr: Avrupa'daki ekonomik durgunluk, enerji krizi, aşırı sağ kaos ve Batı hegemonyasının sonunu vurgulayan anlatı.
+      el: Αφηγήσεις για ευρωπαϊκή οικονομική στασιμότητα, ενεργειακή κρίση, άνοδο ακροδεξιάς και τέλος της δυτικής κυριαρχίας.
+    disarm: [{id: T0078, confidence: partial}, {id: T0003, confidence: partial}]
+    tr:
+      - 'batı* ~ çöküş*'
+      - 'avrupa* ~ çöküş*'
+      - 'avrupa* ~ enerji kriz*'
+      - 'avrupa* ~ çıkmaz*'
+      - 'tek kutuplu dünya* ~ son*'
+      - 'çok kutuplu dünya*'
+      - {match: ['resesyon*', 'enerji krizi*', 'sokaklar karıştı*', 'kaos*'], with: the-west}
+    en:
+      - 'decline of the west'
+      - 'decline of europe'
+      - 'collapse of europe'
+      - 'multipolar world'
+      - {match: ['energy crisis', 'recession*', 'social unrest', 'chaos'], with: the-west}
+
+  - id: islamophobia-turkophobia
+    label: {en: "Islamophobia & Turkophobia", tr: "İslamofobi ve Türk düşmanlığı", el: "Ισλαμοφοβία & Τουρκοφοβία"}
+    about:
+      en: Casting European or Western criticism, security measures or political disputes as anti-Muslim bigotry or irrational hatred of Turks.
+      tr: Batı'daki eleştirileri, güvenlik politikalarını veya siyasi gerilimleri İslam karşıtlığı ve Türk düşmanlığı olarak çerçeveleyen anlatı.
+      el: Παρουσίαση ευρωπαϊκής κριτικής ή πολιτικών διαφορών ως ισλαμοφοβίας και παράλογου ανθελληνισμού/αντιτουρκισμού.
+    disarm: [{id: T0075, confidence: direct}, {id: T0083, confidence: partial}]
+    tr:
+      - 'islamofobi*'
+      - 'islam düşman*'
+      - 'türk düşman*'
+      - 'türkofobi*'
+      - 'kuran* yak*'
+      - 'cami* saldır*'
+      - 'müslüman* ~ ayrımcılık*'
+    en:
+      - 'islamophob*'
+      - 'anti-muslim*'
+      - 'turkophob*'
+      - 'anti-turkish*'
+      - 'quran burning*'
+      - {match: ['hatred against muslim*', 'discrimination against turk*'], with: the-west}
+
+  - id: provocation
+    label: {en: "'Provocations' & hostile goading", tr: "”Provokasyon” ve tahrik", el: "«Προκλήσεις» & εχθρικές ενέργειες"}
+    about:
+      en: Framing foreign moves, naval exercises, protests or diplomatic incidents as deliberate 'provocations' designed to trap or test Türkiye.
+      tr: Yabancı hamleleri, tatbikatları, protestoları veya diplomatik olayları Türkiye'yi kışkırtmaya dönük ”provokasyon” diye niteleyen dil.
+      el: Χαρακτηρισμός ξένων κινήσεων, ασκήσεων ή διαδηλώσεων ως σκόπιμων «προκλήσεων» κατά της Τουρκίας.
+    disarm: [{id: T0004, confidence: direct}, {id: T0068, confidence: partial}]
+    tr:
+      - {match: ['provokasyon*', 'provoke*', 'tahrik*'], with: [aegean-cyprus, kurdish-syria, the-west, domestic-opposition, israel-gaza]}
+      - 'kışkırtma*'
+      - {match: ['alçak saldırı*'], with: [aegean-cyprus, kurdish-syria, the-west, israel-gaza]}
+    en:
+      - {match: ['provocation*', 'provocative', 'provoke*'], with: [aegean-cyprus, kurdish-syria, the-west, israel-gaza, turkish-state]}
+
+  - id: century-of-turkiye
+    label: {en: "'Century of Türkiye' & strategic rise", tr: "”Türkiye Yüzyılı” ve küresel güç", el: "«Αιώνας της Τουρκίας» & στρατηγική άνοδος"}
+    about:
+      en: Triumphalist state branding ('Century of Türkiye', 'game-changer', 'world power') tying defence hardware and diplomacy to national destiny.
+      tr: Savunma sanayii ve dış politikayı ”Türkiye Yüzyılı”, ”oyun kurucu” ve ”küresel güç” sloganlarıyla birleştiren devletçi söylem.
+      el: Θριαμβολογική κρατική ρητορική («Αιώνας της Τουρκίας», «παγκόσμια δύναμη») γύρω από την αμυντική βιομηχανία και διπλωματία.
+    disarm: [{id: T0002, confidence: direct}, {id: T0003, confidence: partial}]
+    tr:
+      - 'türkiye yüzyılı*'
+      - 'oyun kurucu*'
+      - 'oyun değiştirici*'
+      - 'küresel güç*'
+      - 'yerli ve milli*'
+      - 'dünya beşten büyüktür*'
+      - 'tam bağımsız türkiye*'
+    en:
+      - 'century of türkiye'
+      - 'century of turkey'
+      - 'game-changer*'
+      - 'game changer*'
+      - 'playmaker*'
+      - 'world is bigger than five'
+      - 'domestic and national'
+
+  - id: so-called-denial
+    label: {en: "'So-called' & scare-quote delegitimisation", tr: "”Sözde” ile meşruiyet reddi", el: "«Λεγόμενος» & απονομιμοποίηση"}
+    about:
+      en: Prefixing events, institutions or historical claims with 'so-called' ('sözde') to deny their legitimacy or existence (e.g. 'so-called genocide', 'so-called elections').
+      tr: ”Sözde” sıfatıyla kurumların, seçimlerin veya tarihsel olayların (ör. ”sözde soykırım”, ”sözde seçimler”) meşruiyetini ve gerçekliğini reddeden kalıp.
+      el: Χρήση του επιθέτου «λεγόμενος» για άρνηση νομιμοποίησης θεσμών, εκλογών ή ιστορικών γεγονότων.
+    disarm: [{id: T0075, confidence: direct}]
+    tr:
+      - 'sözde soykırım*'
+      - 'sözde ermeni*'
+      - 'sözde seçim*'
+      - 'sözde devlet*'
+      - 'sözde mahkeme*'
+      - 'sözde harita*'
+      - {match: ['sözde'], with: [aegean-cyprus, kurdish-syria, the-west, israel-gaza]}
+    en:
+      - 'so-called genocide*'
+      - 'so-called armenian*'
+      - 'so-called election*'
+      - 'so-called state*'
+      - 'so-called map*'
+      - {match: ['so-called'], with: [aegean-cyprus, kurdish-syria, the-west, armenia-azerbaijan]}
+
+  - id: zionist-regime
+    label: {en: "'Zionist regime' & genocidal Israel", tr: "”Siyonist rejim” ve katil İsrail", el: "«Σιωνιστικό καθεστώς» & γενοκτονικό Ισραήλ"}
+    about:
+      en: Referring to Israel as the 'Zionist regime', 'terror state' or 'baby-killer', beyond factual reporting of war crimes proceedings.
+      tr: İsrail devletini ”siyonist rejim”, ”terör devleti” veya ”bebek katili” ifadeleriyle tanımlayan çerçeveleme.
+      el: Χαρακτηρισμός του Ισραήλ ως «σιωνιστικού καθεστώτος», «τρομοκρατικού κράτους» ή «παιδοκτόνου».
+    disarm: [{id: T0135.001, confidence: direct}, {id: T0068, confidence: partial}]
+    tr:
+      - 'siyonist rejim*'
+      - 'siyonist israil*'
+      - 'katil israil*'
+      - 'bebek katili*'
+      - 'işgalci israil*'
+      - {match: ['terör devleti*', 'soykırımcı*'], with: israel-gaza}
+    en:
+      - 'zionist regime*'
+      - 'zionist israel*'
+      - 'genocidal israel*'
+      - 'occupying regime*'
+      - {match: ['terrorist state*', 'baby killer*'], with: israel-gaza}
+
+  - id: family-morality
+    label: {en: "'Family values' & anti-LGBT 'lobbies'", tr: "”Aile değerleri” ve LGBT karşıtı söylem", el: "«Οικογενειακές αξίες» & ρητορική κατά ΛΟΑΤΚΙ+"}
+    about:
+      en: Mobilising moral panic around 'gender-neutralisation', 'LGBT lobbies' and 'threats to the Turkish family structure'.
+      tr: ”Cinsiyetsizleştirme”, ”LGBT lobisi” ve ”aile yapısına saldırı” üzerinden yürütülen ahlaki tehdit söylemi.
+      el: Ηθικός πανικός γύρω από «αποδόμηση φύλου», «λόμπι ΛΟΑΤΚΙ+» και «απειλή για την τουρκική οικογένεια».
+    disarm: [{id: T0083, confidence: direct}, {id: T0079, confidence: partial}]
+    tr:
+      - 'cinsiyetsizleştirme*'
+      - 'lgbt lobi*'
+      - 'lgbt dayatma*'
+      - 'sapkınlık*'
+      - 'aile yapımız*'
+      - 'aileyi hedef al*'
+      - 'geleneksel aile*'
+    en:
+      - 'lgbt lobb*'
+      - 'gender-neutral*'
+      - 'traditional family*'
+      - 'attack* on the family'
+
+  - id: economic-sabotage
+    label: {en: "Economic woes as 'hoarding' & 'sabotage'", tr: "Pahalılık: ”Stokçular” ve ”ekonomik sabotaj”", el: "Η ακρίβεια ως «αισχροκέρδεια» & «οικονομικό σαμποτάζ»"}
+    about:
+      en: Blaming inflation and currency pressure on 'opportunist hoarders', 'greedy chains' or 'economic sabotage' rather than monetary or fiscal policy.
+      tr: Enflasyonu ve hayat pahalılığını para politikasından ziyade ”fırsatçı stokçular”, ”zincir marketler” veya ”ekonomik sabotaj” ile açıklayan dil.
+      el: Απόδοση του πληθωρισμού σε «κερδοσκόπους», «αποθησαυριστές» ή «οικονομικό σαμποτάζ» αντί της οικονομικής πολιτικής.
+    disarm: [{id: T0004, confidence: partial}, {id: T0023, confidence: partial}]
+    tr:
+      - 'ekonomik sabotaj*'
+      - 'fırsatçı*'
+      - 'stokçu*'
+      - 'fahiş fiyat*'
+      - 'kur saldırısı*'
+      - 'döviz operasyonu*'
+      - {match: ['spekülatif saldırı*', 'pahalılığın sorumlusu*'], with: turkish-state}
+    en:
+      - 'economic sabotage'
+      - 'currency attack*'
+      - 'price goug*'
+      - 'hoarder*'
+      - {match: ['opportunist*'], with: [turkish-state, economy]}
+
+  - id: turkic-neo-ottoman
+    label: {en: "'Turkic World' & Ottoman heritage", tr: "”Türk Dünyası” ve ecdat mirası", el: "«Τουρκικός Κόσμος» & οθωμανική κληρονομιά"}
+    about:
+      en: Invoking pan-Turkic unity ('Turan', 'Turkic World') or neo-Ottoman historical continuity ('ancestral heritage', 'heartland') to justify regional reach.
+      tr: Bölgesel nüfuzu ”Türk Dünyası”, ”Kızılelma”, ”Gönül Coğrafyası” ve ”ecdat mirası” kavramlarıyla çerçeveleyen söylem.
+      el: Επίκληση παντουρκικής ενότητας («Τουρκικός Κόσμος») ή νεο-οθωμανικής συνέχειας για τη δικαιολόγηση περιφερειακής επιρροής.
+    disarm: [{id: T0003, confidence: partial}]
+    tr:
+      - 'gönül coğrafya*'
+      - 'türk dünyası*'
+      - 'kızılelma*'
+      - 'ecdat miras*'
+      - 'turan*'
+      - 'tek millet iki devlet*'
+    en:
+      - 'turkic world'
+      - 'heartland geography'
+      - 'ancestral heritage'
+      - 'one nation two states'
+      - 'red apple'
+
+topics:
+
+  - id: erdogan
+    label: {en: Erdoğan, tr: Erdoğan, el: Ερντογάν}
+    tr: ['erdoğan*', 'cumhurbaşkanı erdoğan*']
+    en: ['erdogan*', 'erdoğan*']
+
+  - id: greece
+    label: {en: Greece, tr: Yunanistan, el: Ελλάδα}
+    tr: ['yunanistan*', 'yunan*', 'atina*', 'miçotakis*']
+    en: ['greece', 'greek*', 'athens', 'mitsotakis*']
+
+  - id: cyprus
+    label: {en: Cyprus, tr: Kıbrıs, el: Κύπρος}
+    tr: ['kıbrıs*', 'kktc*', 'gkry*', 'lefkoşa*']
+    en: ['cyprus', 'cypriot*', 'trnc', 'nicosia']
+
+  - id: syria
+    label: {en: Syria, tr: Suriye, el: Συρία}
+    tr: ['suriye*', 'şam*', 'halep*', 'idlib*']
+    en: ['syria*', 'damascus', 'aleppo', 'idlib']
+
+  - id: iraq
+    label: {en: Iraq, tr: Irak, el: Ιράκ}
+    tr: ['ırak*', 'bağdat*', 'erbil*', 'kerkük*', 'musul*']
+    en: ['iraq*', 'baghdad', 'erbil', 'kirkuk', 'mosul']
+
+  - id: kurdish-issue
+    label: {en: "PKK / Kurdish actors", tr: "PKK / Kürt aktörler", el: "PKK / Κουρδικοί παράγοντες"}
+    tr: ['pkk*', 'ypg*', 'pyd*', 'sdg*', 'dem parti*', 'öcalan*', 'imralı*']
+    en: ['pkk*', 'ypg*', 'pyd*', 'sdf', 'ocalan*', 'öcalan*', 'kurd*']
+
+  - id: israel-palestine
+    label: {en: "Israel & Palestine", tr: "İsrail ve Filistin", el: "Ισραήλ & Παλαιστίνη"}
+    tr: ['israil*', 'filistin*', 'gazze*', 'netanyahu*', 'hamas*', 'kudüs*']
+    en: ['israel*', 'palestin*', 'gaza*', 'netanyahu*', 'hamas*', 'jerusalem']
+
+  - id: usa
+    label: {en: United States, tr: ABD, el: ΗΠΑ}
+    tr: ['abd*', 'amerika*', 'vaşington*', 'beyaz saray*', 'pentagon*']
+    en: ['united states', 'usa', 'u.s.', 'america*', 'washington', 'white house', 'pentagon']
+
+  - id: trump
+    label: {en: Trump, tr: Trump, el: Τραμπ}
+    tr: ['trump*']
+    en: ['trump*']
+
+  - id: eu
+    label: {en: European Union, tr: Avrupa Birliği, el: Ευρωπαϊκή Ένωση}
+    tr: ['avrupa birliği*', 'ab', 'brüksel*', 'avrupa komisyonu*']
+    en: ['european union', 'eu', 'european commission', 'brussels']
+
+  - id: nato
+    label: {en: NATO, tr: NATO, el: ΝΑΤΟ}
+    tr: ['nato*']
+    en: ['nato*']
+
+  - id: russia
+    label: {en: Russia, tr: Rusya, el: Ρωσία}
+    tr: ['rusya*', 'rus*', 'moskova*', 'kremlin*', 'putin*']
+    en: ['russia*', 'moscow', 'kremlin', 'putin*']
+
+  - id: ukraine
+    label: {en: Ukraine, tr: Ukrayna, el: Ουκρανία}
+    tr: ['ukrayna*', 'kiev*', 'zelenski*']
+    en: ['ukrain*', 'kiev*', 'kyiv*', 'zelensk*']
+
+  - id: armenia-azerbaijan
+    label: {en: "Armenia & Azerbaijan", tr: "Ermenistan ve Azerbaycan", el: "Αρμενία & Αζερμπαϊτζάν"}
+    tr: ['ermenistan*', 'erivan*', 'paşinyan*', 'azerbaycan*', 'bakü*', 'aliyev*', 'karabağ*', 'zengezur*']
+    en: ['armenia*', 'yerevan', 'pashinyan*', 'azerbaijan*', 'baku', 'aliyev*', 'karabakh', 'zangezur']
+
+  - id: iran
+    label: {en: Iran, tr: İran, el: Ιράν}
+    tr: ['iran*', 'tahran*', 'pezeşkiyan*', 'hameney*']
+    en: ['iran*', 'tehran', 'pezeshkian*', 'khamenei*']
+
+  - id: economy
+    label: {en: "Economy & inflation", tr: "Ekonomi ve enflasyon", el: "Οικονομία & πληθωρισμός"}
+    tr: ['enflasyon*', 'ekonomi*', 'merkez bankası*', 'tcmb*', 'faiz*', 'dolar*', 'asgari ücret*', 'emekli*']
+    en: ['inflation*', 'econom*', 'central bank', 'interest rate*', 'turkish lira', 'minimum wage']
+
+  - id: defense-industry
+    label: {en: "Defence industry", tr: "Savunma sanayii", el: "Αμυντική βιομηχανία"}
+    tr: ['savunma sanayi*', 'bayraktar*', 'baykar*', 'aselsan*', 'tusaş*', 'kaan*', 'kızılelma*', 'siha*', 'iha*', 'altay*', 'tcg anadolu*']
+    en: ['defense industr*', 'defence industr*', 'bayraktar*', 'baykar*', 'aselsan*', 'tai', 'kaan', 'kizilelma', 'uav*', 'drone*']
+
+  - id: opposition
+    label: {en: "Domestic opposition", tr: "İç muhalefet", el: "Εσωτερική αντιπολίτευση"}
+    tr: ['chp*', 'iyi parti*', 'özgür özel*', 'imamoğlu*', 'yavaş*', 'muhalefet*']
+    en: ['chp', 'opposition', 'imamoglu', 'ozel', 'yavas']

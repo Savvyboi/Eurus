@@ -1,0 +1,544 @@
+# Eurus: the Turkish state, official, pro-government and government-leaning outlets under observation.
+#
+# Every outlet has:
+#   id          short stable identifier (used in file names; never change it once data exists)
+#   name        English display name
+#   name_tr     Turkish display name
+#   lang        language of the content: tr | en
+#   group       state | official | mass | foreign | hardline
+#   audience    domestic | foreign: whom the outlet writes for (readers in Turkey, or readers abroad),
+#               for the weekly comparison of the two (Week page, "At home and abroad")
+#   owner       media conglomerate or state institution owning/controlling the outlet
+#   home        homepage
+#   about       one-sentence description in en / tr / el
+#   note        (optional) what readers should know about its coverage, in en / tr / el (Outlets page)
+#   fetch       true  = open every article page (headline, lead, full text for narrative tagging)
+#               false = feed-only (only the outlet's own feed is used)
+#   rate        minimum seconds between two requests to this outlet (politeness)
+#   article     regular expression an article URL must match
+#   sources     where article URLs are discovered (sitemap, sitemap_index, rss, html_list, wayback)
+#   poll        true = also polled hourly by the light "poll" workflow
+#   tz_fix      the site writes Turkey wall-clock time (UTC+3) but declares another offset
+#   video       pattern for video item URLs, labelled "video" on the site
+
+outlets:
+
+  # ── State news agency and public broadcaster ───────────────────────────────
+  - id: aa
+    name: Anadolu Agency
+    name_tr: Anadolu Ajansı
+    lang: tr
+    group: state
+    audience: domestic
+    owner: Republic of Türkiye (state agency)
+    home: https://www.aa.com.tr
+    poll: true
+    about:
+      en: Turkey's official state news agency, the primary wire feeding domestic and pro-government media.
+      tr: Türkiye'nin resmî haber ajansı; yurt içi ve hükümet yanlısı medyanın ana haber kaynağı.
+      el: Το επίσημο κρατικό πρακτορείο ειδήσεων της Τουρκίας, κύρια πηγή για τα εγχώρια και φιλοκυβερνητικά μέσα.
+    article: '^https://www\.aa\.com\.tr/tr/[^/]+/[^/]+/\d+$'
+    sources:
+      - {type: rss, url: ['https://www.aa.com.tr/tr/rss/default?cat=guncel',
+                          'https://www.aa.com.tr/tr/rss/default?cat=dunya',
+                          'https://www.aa.com.tr/tr/rss/default?cat=politika',
+                          'https://www.aa.com.tr/tr/rss/default?cat=ekonomi']}
+      - {type: sitemap, per: once, url: 'https://www.aa.com.tr/tr/SiteMap/News'}
+
+  - id: trt-haber
+    name: TRT Haber
+    name_tr: TRT Haber
+    lang: tr
+    group: state
+    audience: domestic
+    owner: TRT (state broadcaster)
+    home: https://www.trthaber.com
+    about:
+      en: Turkish-language news channel of the state broadcaster Turkish Radio and Television Corporation (TRT).
+      tr: Kamu yayıncısı Türkiye Radyo Televizyon Kurumunun (TRT) Türkçe haber kanalı.
+      el: Το τουρκόφωνο ειδησεογραφικό κανάλι της κρατικής ραδιοτηλεόρασης της Τουρκίας (TRT).
+    article: '^https://www\.trthaber\.com/haber/[^/]+/[^?#]+\.html$'
+    sources:
+      - {type: sitemap_index, url: 'https://www.trthaber.com/sitemaps/news.xml', child: 'news-{y}-\d{2}\.xml$', order: desc, max_children: 3}
+
+  # ── Official state institutions ────────────────────────────────────────────
+  - id: tccb
+    name: Presidency (TCCB)
+    name_tr: Cumhurbaşkanlığı
+    lang: tr
+    group: official
+    audience: domestic
+    owner: Presidency of the Republic of Türkiye
+    home: https://www.tccb.gov.tr
+    poll: true
+    about:
+      en: Official news, speeches and press releases of the Presidency of the Republic of Türkiye.
+      tr: Türkiye Cumhuriyeti Cumhurbaşkanlığının resmî haberleri, konuşmaları ve açıklamaları.
+      el: Επίσημες ειδήσεις, ομιλίες και ανακοινώσεις της Προεδρίας της Δημοκρατίας της Τουρκίας.
+    article: '^https://www\.tccb\.gov\.tr/haberler/\d+/\d+/[^?#]+$'
+    sources:
+      - {type: html_list, url: 'https://www.tccb.gov.tr/haberler/', poll: true,
+         item: '<dt class="date">(?P<date>\d{2}\.\d{2}\.\d{4})</dt>\s*<dd><a href="(?P<url>/haberler/\d+/\d+/[^"]+)">(?P<title>[^<]+)</a>'}
+
+  - id: iletisim
+    name: Directorate of Communications
+    name_tr: İletişim Başkanlığı
+    lang: tr
+    group: official
+    audience: domestic
+    owner: Presidency of the Republic of Türkiye
+    home: https://www.iletisim.gov.tr
+    poll: true
+    about:
+      en: Official Turkish-language bulletins of the Presidential Directorate of Communications.
+      tr: Cumhurbaşkanlığı İletişim Başkanlığının Türkçe resmî duyuruları ve haberleri.
+      el: Επίσημα τουρκόφωνα δελτία της Προεδρικής Διεύθυνσης Επικοινωνίας.
+    article: '^https://www\.iletisim\.gov\.tr/turkce/haberler/detay/[^?#]+$'
+    sources:
+      - {type: html_list, url: 'https://www.iletisim.gov.tr/turkce/haberler', poll: true, link: '^/turkce/haberler/detay/[^?#]+$'}
+
+  - id: iletisim-en
+    name: Directorate of Communications (EN)
+    name_tr: İletişim Başkanlığı (İng.)
+    lang: en
+    group: official
+    audience: foreign
+    owner: Presidency of the Republic of Türkiye
+    home: https://www.iletisim.gov.tr
+    poll: true
+    about:
+      en: Official English-language bulletins of the Presidential Directorate of Communications.
+      tr: Cumhurbaşkanlığı İletişim Başkanlığının İngilizce resmî duyuruları ve haberleri.
+      el: Επίσημα αγγλόφωνα δελτία της Προεδρικής Διεύθυνσης Επικοινωνίας.
+    article: '^https://www\.iletisim\.gov\.tr/english/haberler/detay/[^?#]+$'
+    sources:
+      - {type: html_list, url: 'https://www.iletisim.gov.tr/english/haberler', poll: true, link: '^/english/haberler/detay/[^?#]+$'}
+
+  # ── Pro-government and government-leaning mass press ───────────────────────
+  - id: sabah
+    name: Sabah
+    name_tr: Sabah
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: Turkuvaz Media Group
+    home: https://www.sabah.com.tr
+    about:
+      en: Flagship pro-government daily newspaper owned by Turkuvaz Media Group.
+      tr: Turkuvaz Medya Grubu bünyesindeki önde gelen hükümet yanlısı günlük gazete.
+      el: Κύρια φιλοκυβερνητική ημερήσια εφημερίδα του ομίλου Turkuvaz Media Group.
+    article: '^https://www\.sabah\.com\.tr/[^?#]+-\d+$|^https://www\.sabah\.com\.tr/[^/]+/\d{4}/\d{2}/\d{2}/[^?#]+$'
+    video: '^https://www\.sabah\.com\.tr/video/'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.sabah.com.tr/sitemap/news.xml'}
+      - {type: sitemap_index, url: 'https://www.sabah.com.tr/sitemap/post.xml', child: 'post/{y}-\d{1,2}(?:-\d+)?\.xml$', order: desc, max_children: 3, backfill_only: true}
+
+  - id: ahaber
+    name: A Haber
+    name_tr: A Haber
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: Turkuvaz Media Group
+    home: https://www.ahaber.com.tr
+    about:
+      en: Pro-government 24-hour news television channel and website owned by Turkuvaz Media Group.
+      tr: Turkuvaz Medya Grubuna ait hükümet yanlısı 24 saat haber kanalı ve internet sitesi.
+      el: Φιλοκυβερνητικός 24ωρος ειδησεογραφικός τηλεοπτικός σταθμός και ιστότοπος του ομίλου Turkuvaz.
+    article: '^https://www\.ahaber\.com\.tr/(?:[^/]+/\d{4}/\d{2}/\d{2}/[^?#]+|video/[^/]+/[^?#]+)$'
+    video: '^https://www\.ahaber\.com\.tr/video/'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.ahaber.com.tr/sitemap/news.xml'}
+      - {type: sitemap_index, url: 'https://www.ahaber.com.tr/sitemap/post.xml', child: 'post/{y}-\d{1,2}\.xml$', order: desc, max_children: 3, backfill_only: true}
+
+  - id: takvim
+    name: Takvim
+    name_tr: Takvim
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: Turkuvaz Media Group
+    home: https://www.takvim.com.tr
+    about:
+      en: Popular pro-government tabloid daily owned by Turkuvaz Media Group.
+      tr: Turkuvaz Medya Grubu bünyesindeki hükümet yanlısı popüler günlük gazete.
+      el: Λαϊκή φιλοκυβερνητική ημερήσια εφημερίδα του ομίλου Turkuvaz Media Group.
+    article: '^https://www\.takvim\.com\.tr/(?:[^/]+/\d{4}/\d{2}/\d{2}/[^?#]+|[^?#]+-\d+)$'
+    video: '^https://www\.takvim\.com\.tr/video/'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.takvim.com.tr/sitemap/news.xml'}
+      - {type: sitemap_index, url: 'https://www.takvim.com.tr/sitemap/post.xml', child: 'post/{y}-\d{1,2}\.xml$', order: desc, max_children: 3, backfill_only: true}
+
+  - id: hurriyet
+    name: Hürriyet
+    name_tr: Hürriyet
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: Demirören Holding
+    home: https://www.hurriyet.com.tr
+    poll: true
+    about:
+      en: Major mainstream daily acquired by pro-government Demirören Holding in 2018.
+      tr: 2018'de Demirören Holding tarafından satın alınan büyük ana akım günlük gazete.
+      el: Μεγάλη εφημερίδα ευρείας κυκλοφορίας που εξαγοράστηκε το 2018 από τον φιλοκυβερνητικό όμιλο Demirören.
+    article: '^https://www\.hurriyet\.com\.tr/[^/]+/[^?#]+-\d+$'
+    sources:
+      - {type: rss, url: ['https://www.hurriyet.com.tr/rss/gundem',
+                          'https://www.hurriyet.com.tr/rss/dunya',
+                          'https://www.hurriyet.com.tr/rss/ekonomi',
+                          'https://www.hurriyet.com.tr/rss/anasayfa']}
+
+  - id: milliyet
+    name: Milliyet
+    name_tr: Milliyet
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: Demirören Holding
+    home: https://www.milliyet.com.tr
+    poll: true
+    about:
+      en: Long-established daily newspaper owned by Demirören Holding.
+      tr: Demirören Holding bünyesindeki köklü günlük gazete.
+      el: Ιστορική ημερήσια εφημερίδα υπό την ιδιοκτησία του ομίλου Demirören.
+    article: '^https://www\.milliyet\.com\.tr/[^/]+/[^?#]+-\d+$'
+    sources:
+      - {type: rss, url: ['https://www.milliyet.com.tr/rss/rssnew/gundemrss.xml',
+                          'https://www.milliyet.com.tr/rss/rssnew/dunyarss.xml',
+                          'https://www.milliyet.com.tr/rss/rssnew/siyasetrss.xml',
+                          'https://www.milliyet.com.tr/rss/rssnew/ekonomirss.xml',
+                          'https://www.milliyet.com.tr/rss/rssnew/sondakikarss.xml']}
+
+  - id: cnnturk
+    name: CNN Türk
+    name_tr: CNN Türk
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: Demirören Holding
+    home: https://www.cnnturk.com
+    poll: true
+    tz_fix: true
+    about:
+      en: Pro-government news television channel and portal owned by Demirören Holding.
+      tr: Demirören Holding bünyesindeki haber televizyonu ve haber portalı.
+      el: Ειδησεογραφικός τηλεοπτικός σταθμός και πύλη υπό την ιδιοκτησία του ομίλου Demirören.
+    article: '^https://www\.cnnturk\.com/(?:[^/]+/)*[^?#]+-\d+$'
+    sources:
+      - {type: rss, url: ['https://www.cnnturk.com/feed/rss/all/news',
+                          'https://www.cnnturk.com/feed/rss/turkiye/news',
+                          'https://www.cnnturk.com/feed/rss/dunya/news',
+                          'https://www.cnnturk.com/feed/rss/ekonomi/news']}
+
+  - id: yenisafak
+    name: Yeni Şafak
+    name_tr: Yeni Şafak
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: Albayrak Holding
+    home: https://www.yenisafak.com
+    about:
+      en: Strongly pro-government conservative daily newspaper owned by Albayrak Holding.
+      tr: Albayrak Holding bünyesindeki hükümet yanlısı muhafazakâr günlük gazete.
+      el: Έντονα φιλοκυβερνητική συντηρητική ημερήσια εφημερίδα υπό την ιδιοκτησία του ομίλου Albayrak.
+    article: '^https://www\.yenisafak\.com/(?:[^/]+/)*[^?#]+-\d+$'
+    video: '^https://www\.yenisafak\.com/video/'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.yenisafak.com/sitemap/news-sitemap'}
+
+  - id: star
+    name: Star
+    name_tr: Star
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: TürkMedya
+    home: https://www.star.com.tr
+    about:
+      en: Pro-government daily newspaper published by TürkMedya.
+      tr: TürkMedya grubunun yayımladığı hükümet yanlısı günlük gazete.
+      el: Φιλοκυβερνητική ημερήσια εφημερίδα που εκδίδεται από τον όμιλο TürkMedya.
+    article: '^https://www\.star\.com\.tr/[^/]+/[^?#]+-haber-\d+/?$'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.star.com.tr/sitemap-news.asp'}
+      - {type: sitemap_index, url: 'https://www.star.com.tr/sitemaps/posts.xml', child: 'posts-{y}-\d{2}\.xml$', order: desc, max_children: 3, backfill_only: true}
+
+  - id: aksam
+    name: Akşam
+    name_tr: Akşam
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: TürkMedya
+    home: https://www.aksam.com.tr
+    about:
+      en: Pro-government daily newspaper published by TürkMedya.
+      tr: TürkMedya grubunun yayımladığı hükümet yanlısı günlük gazete.
+      el: Φιλοκυβερνητική ημερήσια εφημερίδα που εκδίδεται από τον όμιλο TürkMedya.
+    article: '^https://www\.aksam\.com\.tr/[^/]+/[^?#]+/haber-\d+$'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.aksam.com.tr/xml/HaberSiteMap.xml'}
+
+  - id: yirmidort
+    name: 24 TV
+    name_tr: 24 TV
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: TürkMedya
+    home: https://www.yirmidort.tv
+    about:
+      en: Pro-government 24-hour news television channel and website owned by TürkMedya.
+      tr: TürkMedya grubuna ait hükümet yanlısı 24 saat haber televizyonu ve internet sitesi.
+      el: Φιλοκυβερνητικός 24ωρος ειδησεογραφικός τηλεοπτικός σταθμός και ιστότοπος του ομίλου TürkMedya.
+    article: '^https://www\.yirmidort\.tv/[^/]+/[^?#]+-\d+$'
+    sources:
+      - {type: sitemap_index, url: 'https://www.yirmidort.tv/sitemaps/posts/posts.xml', child: 'posts-{y}-\d{2}\.xml$', order: desc, max_children: 3}
+
+  - id: turkiye
+    name: Türkiye
+    name_tr: Türkiye Gazetesi
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: İhlas Holding
+    home: https://www.turkiyegazetesi.com.tr
+    about:
+      en: Pro-government conservative national daily published by İhlas Holding.
+      tr: İhlas Holding bünyesinde yayımlanan hükümet yanlısı ulusal günlük gazete.
+      el: Φιλοκυβερνητική συντηρητική εθνική εφημερίδα που εκδίδεται από τον όμιλο İhlas.
+    article: '^https://www\.turkiyegazetesi\.com\.tr/[^/]+/[^?#]+-\d+$'
+    video: '^https://www\.turkiyegazetesi\.com\.tr/video/'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.turkiyegazetesi.com.tr/sitemap/google-news-sitemap'}
+      - {type: sitemap, per: once, url: 'https://www.turkiyegazetesi.com.tr/sitemap/latest-news', backfill_only: true}
+
+  - id: tgrthaber
+    name: TGRT Haber
+    name_tr: TGRT Haber
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: İhlas Holding
+    home: https://www.tgrthaber.com
+    about:
+      en: News television channel and digital portal owned by İhlas Holding.
+      tr: İhlas Holding bünyesindeki haber televizyonu ve dijital haber portalı.
+      el: Ειδησεογραφικός τηλεοπτικός σταθμός και ψηφιακή πύλη του ομίλου İhlas.
+    article: '^https://www\.tgrthaber\.com/[^/]+/[^?#]+-\d+$'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.tgrthaber.com/sitemap/google-news-sitemap'}
+
+  - id: haber7
+    name: Haber7
+    name_tr: Haber7
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: Kanal 7 Media Group
+    home: https://www.haber7.com
+    poll: true
+    fetch: false
+    note:
+      en: Feed only — Haber7 rate-limits automated article-page requests (HTTP 429), so Eurus records its headlines and summaries from the RSS feed.
+      tr: Yalnızca yayın akışı — Haber7 otomatik sayfa isteklerini sınırlandırdığı (HTTP 429) için Eurus başlık ve özetleri RSS akışından kaydeder.
+      el: Μόνο ροή RSS — το Haber7 περιορίζει τα αυτοματοποιημένα αιτήματα σελίδων (HTTP 429), οπότε το Eurus καταγράφει τίτλους και περιλήψεις από το RSS.
+    about:
+      en: Pro-government conservative online news portal of the Kanal 7 Media Group.
+      tr: Kanal 7 Medya Grubu bünyesindeki hükümet yanlısı çevrimiçi haber portalı.
+      el: Φιλοκυβερνητική συντηρητική διαδικτυακή πύλη ειδήσεων του ομίλου Kanal 7.
+    article: '^https://(?:www|[a-z]+)\.haber7\.com/(?:[^/]+/)*haber/\d+-[^?#]+$'
+    sources:
+      - {type: rss, url: 'https://i12.haber7.net/sondakika/newsstand/latest.xml'}
+
+  - id: haberturk
+    name: Habertürk
+    name_tr: Habertürk
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: Ciner Media Group
+    home: https://www.haberturk.com
+    about:
+      en: Mainstream government-leaning national news portal and television outlet.
+      tr: Ana akım, hükümete yakın ulusal haber portalı ve televizyon kanalı.
+      el: Μεγάλη εθνική ειδησεογραφική πύλη και τηλεοπτικό δίκτυο με φιλοκυβερνητική γραμμή.
+    article: '^https://www\.haberturk\.com/(?:[^/]+/)*[^?#]+-\d+$'
+    video: '^https://www\.haberturk\.com/video/'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.haberturk.com/sitemap_google_news.xml'}
+
+  # ── Foreign-facing English-language services ───────────────────────────────
+  - id: aa-en
+    name: Anadolu Agency (EN)
+    name_tr: Anadolu Ajansı (İng.)
+    lang: en
+    group: foreign
+    audience: foreign
+    owner: Republic of Türkiye (state agency)
+    home: https://www.aa.com.tr
+    poll: true
+    about:
+      en: English-language international wire of the state-run Anadolu Agency.
+      tr: Devlet haber ajansı Anadolu Ajansının uluslararası İngilizce yayın servisi.
+      el: Η αγγλόφωνη διεθνής υπηρεσία του κρατικού πρακτορείου ειδήσεων Anadolu.
+    article: '^https://www\.aa\.com\.tr/en/[^/]+/[^/]+/\d+$'
+    sources:
+      - {type: rss, url: ['https://www.aa.com.tr/en/rss/default?cat=live',
+                          'https://www.aa.com.tr/en/rss/default?cat=turkiye',
+                          'https://www.aa.com.tr/en/rss/default?cat=world']}
+      - {type: sitemap, per: once, url: 'https://www.aa.com.tr/en/SiteMap/News'}
+
+  - id: trtworld
+    name: TRT World
+    name_tr: TRT World
+    lang: en
+    group: foreign
+    audience: foreign
+    owner: TRT (state broadcaster)
+    home: https://www.trtworld.com
+    poll: true
+    about:
+      en: English-language international news network of Turkey's state broadcaster TRT.
+      tr: Kamu yayıncısı TRT'nin İngilizce uluslararası haber ağı.
+      el: Το αγγλόφωνο διεθνές ειδησεογραφικό δίκτυο της κρατικής τουρκικής ραδιοτηλεόρασης TRT.
+    article: '^https://www\.trtworld\.com/article/[0-9a-f]+$'
+    sources:
+      - {type: rss, url: 'https://www.trtworld.com/feed/rss.xml'}
+      - {type: sitemap_index, url: 'https://www.trtworld.com/sitemap_index.xml', child: 'article/sitemap-{y}-\d{2}\.gz$', order: desc, max_children: 3}
+
+  - id: dailysabah
+    name: Daily Sabah
+    name_tr: Daily Sabah
+    lang: en
+    group: foreign
+    audience: foreign
+    owner: Turkuvaz Media Group
+    home: https://www.dailysabah.com
+    poll: true
+    about:
+      en: Pro-government English-language daily published by Turkuvaz Media Group.
+      tr: Turkuvaz Medya Grubu tarafından yayımlanan hükümet yanlısı İngilizce günlük gazete.
+      el: Φιλοκυβερνητική αγγλόφωνη ημερήσια εφημερίδα του ομίλου Turkuvaz.
+    article: '^https://www\.dailysabah\.com/(?!sitemaps/|rssfeed/)[^/]+(?:/[^/]+)+$'
+    sources:
+      - {type: rss, url: 'https://www.dailysabah.com/rssFeed/1/4'}
+      - {type: sitemap, per: once, url: 'https://www.dailysabah.com/sitemaps/sitemap_latest.xml'}
+
+  - id: hdn
+    name: Hürriyet Daily News
+    name_tr: Hürriyet Daily News
+    lang: en
+    group: foreign
+    audience: foreign
+    owner: Demirören Holding
+    home: https://www.hurriyetdailynews.com
+    about:
+      en: English-language daily newspaper owned by Demirören Holding.
+      tr: Demirören Holding bünyesindeki İngilizce günlük gazete.
+      el: Αγγλόφωνη ημερήσια εφημερίδα υπό την ιδιοκτησία του ομίλου Demirören.
+    article: '^https://www\.hurriyetdailynews\.com/[^/]+-\d+$'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.hurriyetdailynews.com/sitemaps/newssitemap.xml'}
+      - {type: sitemap_index, url: 'https://www.hurriyetdailynews.com/sitemaps/posts.xml', child: 'posts-{y}-\d{2}\.xml$', order: desc, max_children: 3, backfill_only: true}
+
+  - id: yenisafak-en
+    name: Yeni Şafak (EN)
+    name_tr: Yeni Şafak (İng.)
+    lang: en
+    group: foreign
+    audience: foreign
+    owner: Albayrak Holding
+    home: https://en.yenisafak.com
+    about:
+      en: English-language edition of the pro-government conservative daily Yeni Şafak.
+      tr: Hükümet yanlısı Yeni Şafak gazetesinin İngilizce yayın servisi.
+      el: Η αγγλόφωνη έκδοση της φιλοκυβερνητικής εφημερίδας Yeni Şafak.
+    article: '^https://en\.yenisafak\.com/[^/]+/[^?#]+-\d+$'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.yenisafak.com/en/sitemap/news-sitemap'}
+
+  - id: turkiyetoday
+    name: Türkiye Today
+    name_tr: Türkiye Today
+    lang: en
+    group: foreign
+    audience: foreign
+    owner: İhlas Holding
+    home: https://www.turkiyetoday.com
+    about:
+      en: English-language international news platform launched by İhlas Holding.
+      tr: İhlas Holding tarafından kurulan İngilizce uluslararası haber platformu.
+      el: Αγγλόφωνη διεθνής ειδησεογραφική πλατφόρμα του ομίλου İhlas.
+    article: '^https://www\.turkiyetoday\.com/[^/]+/[^?#]+-\d+/?$'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.turkiyetoday.com/sitemap/google-news-sitemap'}
+      - {type: sitemap, per: once, url: 'https://www.turkiyetoday.com/sitemap/latest-news', backfill_only: true}
+
+  # ── Hardline nationalist / Islamist pro-government press ───────────────────
+  - id: yeniakit
+    name: Yeni Akit
+    name_tr: Yeni Akit
+    lang: tr
+    group: hardline
+    audience: domestic
+    owner: Akit Media Group
+    home: https://www.yeniakit.com.tr
+    about:
+      en: Hardline Islamist and fiercely pro-government daily newspaper.
+      tr: Sert çizgide İslamcı ve hükümet yanlısı günlük gazete.
+      el: Σκληροπυρηνική ισλαμιστική και έντονα φιλοκυβερνητική ημερήσια εφημερίδα.
+    article: '^https://www\.yeniakit\.com\.tr/haber/[^?#]+-\d+\.html$'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.yeniakit.com.tr/sitemap_google_news.php'}
+      - {type: sitemap, per: once, url: 'https://www.yeniakit.com.tr/sitemap.xml', backfill_only: true}
+
+  - id: dirilisp
+    name: Diriliş Postası
+    name_tr: Diriliş Postası
+    lang: tr
+    group: hardline
+    audience: domestic
+    owner: Independent pro-gov conservative
+    home: https://www.dirilispostasi.com
+    about:
+      en: Hardline conservative and Islamist pro-government daily newspaper.
+      tr: Sert muhafazakâr ve hükümet yanlısı günlük gazete.
+      el: Σκληροπυρηνική συντηρητική και φιλοκυβερνητική ημερήσια εφημερίδα.
+    article: '^https://www\.dirilispostasi\.com/(?!sitemap)[^/]+$'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.dirilispostasi.com/sitemap-news.xml'}
+
+  - id: milat
+    name: Milat
+    name_tr: Milat Gazetesi
+    lang: tr
+    group: hardline
+    audience: domestic
+    owner: Milat Media
+    home: https://www.milatgazetesi.com
+    about:
+      en: Conservative nationalist and pro-government daily newspaper.
+      tr: Muhafazakâr milliyetçi ve hükümet yanlısı günlük gazete.
+      el: Συντηρητική εθνικιστική και φιλοκυβερνητική ημερήσια εφημερίδα.
+    article: '^https://www\.milatgazetesi\.com/(?!sitemap)[^/]+$'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.milatgazetesi.com/sitemap-news.xml'}
+
+  - id: gzt
+    name: GZT
+    name_tr: GZT
+    lang: tr
+    group: hardline
+    audience: domestic
+    owner: Albayrak Holding
+    home: https://www.gzt.com
+    about:
+      en: Youth-oriented conservative digital media platform of Albayrak Holding.
+      tr: Albayrak Holding'in gençlik odaklı muhafazakâr dijital medya platformu.
+      el: Συντηρητική ψηφιακή πλατφόρμα ειδήσεων του ομίλου Albayrak.
+    article: '^https://www\.gzt\.com/[^/]+/[^?#]+-\d+$'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.gzt.com/sitemap/news-sitemap'}

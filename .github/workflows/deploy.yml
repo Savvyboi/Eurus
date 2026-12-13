@@ -1,0 +1,62 @@
+name: Build and publish the site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "eurus/**", "config/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build cache (months that have not changed are not rebuilt)
+        uses: actions/cache@v6
+        with:
+          path: .cache/build
+          key: build-${{ github.run_id }}
+          restore-keys: build-
+
+      - run: python -m eurus build --out _site --base-url "${{ steps.pages.outputs.base_url }}"
+
+      - name: Site size
+        run: python -m eurus budget _site
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

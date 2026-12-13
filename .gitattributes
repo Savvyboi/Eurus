@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.gz binary
+
+# Runs that write data at the same time merge record by record when they push (eurus/merge.py). The driver
+# is defined in each clone's own config: git config merge.eurus.driver "python -m eurus merge %O %A %B %P"
+# (without it, git merges these files line by line as usual).
+data/articles/**/*.jsonl merge=eurus
+data/state/*.json merge=eurus
+data/state/urls/*.txt merge=eurus

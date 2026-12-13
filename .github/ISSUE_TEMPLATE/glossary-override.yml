@@ -1,0 +1,46 @@
+# Field ids are kept stable: the site opens this form with them filled in
+# (…/issues/new?template=glossary-override.yml&turkish=…&machine=…&url=…).
+name: Translation correction
+description: The machine translation gets a name, title or term wrong; suggest a correction for config/glossary.yaml.
+title: "[glossary] "
+labels: ["glossary"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Eurus stores the machine translation as it was made and corrects names and terms when the site is
+        built, wherever the Turkish has them (`config/glossary.yaml`). A correction should hold in every
+        headline where the Turkish phrase appears, not only in this one.
+  - type: input
+    id: turkish
+    attributes:
+      label: Turkish phrase
+      placeholder: Mavi Vatan
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Machine translation now
+      placeholder: Blue Homeland (or mistranslation)
+    validations:
+      required: true
+  - type: input
+    id: suggested
+    attributes:
+      label: Suggested English
+      placeholder: Blue Homeland
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Example
+      description: An article where it occurs (its address, or its Eurus record id).
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Optional. Where the correction would be wrong (another sense of the word, an ordinary phrase …), and any source for the spelling.
