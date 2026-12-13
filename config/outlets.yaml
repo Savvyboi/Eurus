@@ -114,6 +114,96 @@ outlets:
     sources:
       - {type: html_list, url: 'https://www.iletisim.gov.tr/english/haberler', poll: true, link: '^/english/haberler/detay/[^?#]+$'}
 
+  - id: tccb-en
+    name: Presidency (TCCB EN)
+    name_tr: Cumhurbaşkanlığı (İng.)
+    lang: en
+    group: official
+    audience: foreign
+    owner: Presidency of the Republic of Türkiye
+    home: https://www.tccb.gov.tr
+    poll: true
+    about:
+      en: Official English-language news and statements of the Presidency of the Republic of Türkiye.
+      tr: Türkiye Cumhuriyeti Cumhurbaşkanlığının İngilizce resmî haber ve açıklamaları.
+      el: Επίσημες αγγλόφονες ειδήσεις και δηλώσεις της Προεδρίας της Δημοκρατίας της Τουρκίας.
+    article: '^https://www\.tccb\.gov\.tr/en/news/\d+/\d+/[^?#]+$'
+    sources:
+      - {type: html_list, url: 'https://www.tccb.gov.tr/en/news/', poll: true,
+         item: '<dt class="date">(?P<date>\d{2}\.\d{2}\.\d{4})</dt>\s*<dd><a href="(?P<url>/en/news/\d+/\d+/[^"]+)">(?P<title>[^<]+)</a>'}
+
+  - id: mfa
+    name: Foreign Ministry (MFA)
+    name_tr: Dışişleri Bakanlığı
+    lang: tr
+    group: official
+    audience: domestic
+    owner: Ministry of Foreign Affairs of the Republic of Türkiye
+    home: https://www.mfa.gov.tr
+    poll: true
+    about:
+      en: Official Turkish-language press releases and diplomatic statements of the Ministry of Foreign Affairs.
+      tr: T.C. Dışişleri Bakanlığının Türkçe resmî basın açıklamaları ve diplomatik duyuruları.
+      el: Επίσημα τουρκόφωνα δελτία Τύπου και δηλώσεις του Υπουργείου Εξωτερικών της Τουρκίας.
+    article: '^https://www\.mfa\.gov\.tr/no_-\d+_-[^?#]+\.tr\.mfa$'
+    sources:
+      - {type: html_list, url: 'https://www.mfa.gov.tr/sub.tr.mfa?3fc6582e-a37b-40d1-847a-6914dc12fb60', poll: true,
+         item: "<a[^>]+href=['\"](?P<url>/no_-\\d+_-[^'\"]+\\.tr\\.mfa)['\"][^>]*>\\s*No:\\s*\\d+,\\s*(?P<date>\\d{1,2}\\s+\\S+\\s+\\d{4}),\\s*(?P<title>[^<]+)</a>"}
+
+  - id: mfa-en
+    name: Foreign Ministry (MFA EN)
+    name_tr: Dışişleri Bakanlığı (İng.)
+    lang: en
+    group: official
+    audience: foreign
+    owner: Ministry of Foreign Affairs of the Republic of Türkiye
+    home: https://www.mfa.gov.tr
+    poll: true
+    about:
+      en: Official English-language press releases and statements of the Ministry of Foreign Affairs.
+      tr: T.C. Dışişleri Bakanlığının İngilizce resmî basın açıklamaları ve diplomatik duyuruları.
+      el: Επίσημα αγγλόφωνα δελτία Τύπου και δηλώσεις του Υπουργείου Εξωτερικών της Τουρκίας.
+    article: '^https://www\.mfa\.gov\.tr/no_-\d+_-[^?#]+\.en\.mfa$'
+    sources:
+      - {type: html_list, url: 'https://www.mfa.gov.tr/sub.en.mfa?ad9093da-8e71-4678-a1b6-05f297baadc4', poll: true,
+         item: "<a[^>]+href=['\"](?P<url>/no_-\\d+_-[^'\"]+\\.en\\.mfa)['\"][^>]*>\\s*No:\\s*\\d+,\\s*(?P<date>\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4}),\\s*(?P<title>[^<]+)</a>"}
+
+  - id: msb
+    name: Defense Ministry (MSB)
+    name_tr: Millî Savunma Bakanlığı
+    lang: tr
+    group: official
+    audience: domestic
+    owner: Ministry of National Defense of the Republic of Türkiye
+    home: https://www.msb.gov.tr
+    poll: true
+    about:
+      en: Official news and operational announcements of the Ministry of National Defense (MSB).
+      tr: T.C. Millî Savunma Bakanlığının resmî haberleri ve harekât açıklamaları.
+      el: Επίσημες ειδήσεις και επιχειρησιακές ανακοινώσεις του Υπουργείου Εθνικής Άμυνας (MSB).
+    article: '^https://www\.msb\.gov\.tr/SlaytHaber/[0-9a-f]+$'
+    sources:
+      - {type: html_list, url: 'https://www.msb.gov.tr/Basin-ve-Yayin/Haberler', poll: true,
+         item: '<a href="(?P<url>/SlaytHaber/[0-9a-f]+)">(?P<title>[^<]+)</a>\s*</p>\s*<small>(?P<date>\d{2}\.\d{2}\.\d{4})</small>'}
+
+  - id: icisleri
+    name: Interior Ministry
+    name_tr: İçişleri Bakanlığı
+    lang: tr
+    group: official
+    audience: domestic
+    owner: Ministry of Interior of the Republic of Türkiye
+    home: https://www.icisleri.gov.tr
+    poll: true
+    about:
+      en: Official security, counter-terrorism and administrative bulletins of the Ministry of Interior.
+      tr: T.C. İçişleri Bakanlığının resmî güvenlik, terörle mücadele ve idari duyuruları.
+      el: Επίσημα δελτία ασφάλειας, αντιτρομοκρατίας και διοίκησης του Υπουργείου Εσωτερικών της Τουρκίας.
+    article: '^https://www\.icisleri\.gov\.tr/(?!haberler-yeni$|duyurular$|basin$|kurumlar/)[a-z0-9-]+$'
+    sources:
+      - {type: html_list, url: 'https://www.icisleri.gov.tr/haberler-yeni', poll: true,
+         item: '<a class="card news-card-horizontal" href="(?P<url>//www\.icisleri\.gov\.tr/[^"]+)">[\s\S]*?<span class="cardDate">(?P<date>\d{2}\.\d{2}\.\d{4})</span>[\s\S]*?<h5 class="card-title">(?P<title>[^<]+)</h5>'}
+
   # ── Pro-government and government-leaning mass press ───────────────────────
   - id: sabah
     name: Sabah
@@ -371,6 +461,111 @@ outlets:
     sources:
       - {type: sitemap, per: once, url: 'https://www.haberturk.com/sitemap_google_news.xml'}
 
+  - id: ensonhaber
+    name: Ensonhaber
+    name_tr: Ensonhaber
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: Ensonhaber Medya
+    home: https://www.ensonhaber.com
+    poll: true
+    about:
+      en: High-volume populist pro-government Turkish news portal.
+      tr: Yüksek trafikli, popülist ve hükümet yanlısı Türkçe haber portalı.
+      el: Μεγάλης επισκεψιμότητας λαϊκιστική φιλοκυβερνητική τουρκική ειδησεογραφική πύλη.
+    article: '^https://www\.ensonhaber\.com/[^?#]+-h\d+$'
+    sources:
+      - {type: rss, url: 'https://www.ensonhaber.com/rss/ensonhaber.xml'}
+      - {type: sitemap, per: once, url: 'https://www.ensonhaber.com/sitemaps/google-news.xml'}
+
+  - id: ulketv
+    name: Ülke TV
+    name_tr: Ülke TV
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: Kanal 7 Media Group
+    home: https://www.ulketv.com
+    poll: true
+    about:
+      en: Pro-government news channel and portal owned by Kanal 7 Media Group.
+      tr: Kanal 7 Medya Grubu bünyesindeki hükümet yanlısı televizyon ve haber portalı.
+      el: Φιλοκυβερνητικό ειδησεογραφικό κανάλι και πύλη του ομίλου Kanal 7.
+    article: '^https://www\.ulketv\.com/(?!sitemap|rss|canli-yayin|yayin-akisi)[a-z0-9-]+(?:-[a-z0-9]+)+$'
+    sources:
+      - {type: rss, url: 'https://www.ulketv.com/rss'}
+      - {type: sitemap_index, url: 'https://www.ulketv.com/sitemap.xml', child: 'sitemap-{y}-\d{2}\.xml$', order: desc, max_children: 2}
+
+  - id: tvnet
+    name: TVNET
+    name_tr: TVNET
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: Albayrak Holding
+    home: https://www.tvnet.com.tr
+    about:
+      en: Pro-government television news network owned by Albayrak Holding.
+      tr: Albayrak Holding bünyesindeki hükümet yanlısı televizyon haber kanalı.
+      el: Φιλοκυβερνητικό ειδησεογραφικό τηλεοπτικό δίκτυο του ομίλου Albayrak.
+    article: '^https?://www\.tvnet\.com\.tr/[^/]+/[^?#]+-\d+$'
+    sources:
+      - {type: html_list, url: 'https://www.tvnet.com.tr/', link: '^/[^/]+/[^?#]+-\d+$'}
+      - {type: sitemap, per: once, url: 'https://www.tvnet.com.tr/sitemap.xml'}
+
+  - id: yeniasir
+    name: Yeni Asır
+    name_tr: Yeni Asır
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: Turkuvaz Media Group
+    home: https://www.yeniasir.com.tr
+    poll: true
+    about:
+      en: Aegean regional daily owned by Turkuvaz Media Group covering national and Western Anatolian politics.
+      tr: Turkuvaz Medya Grubu bünyesindeki Ege bölge gazetesi.
+      el: Περιφερειακή εφημερίδα Αιγαίου του ομίλου Turkuvaz Media Group.
+    article: '^https://www\.yeniasir\.com\.tr/(?!sitemap|rss)[^/]+/(?:[^/]+/)*\d{4}/\d{2}/\d{2}/[^?#]+$'
+    sources:
+      - {type: rss, url: 'https://www.yeniasir.com.tr/rss/anasayfa.xml'}
+      - {type: sitemap, per: once, url: 'https://www.yeniasir.com.tr/sitemap/news.xml'}
+      - {type: sitemap_index, url: 'https://www.yeniasir.com.tr/sitemap/post.xml', child: 'post/{y}-\d{2}\.xml$', order: desc, max_children: 2, backfill_only: true}
+
+  - id: iha
+    name: İhlas News Agency (İHA)
+    name_tr: İhlas Haber Ajansı (İHA)
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: İhlas Holding
+    home: https://www.iha.com.tr
+    poll: true
+    about:
+      en: Major Turkish private news wire owned by İhlas Holding.
+      tr: İhlas Holding bünyesindeki yaygın özel haber ajansı.
+      el: Μεγάλο τουρκικό ιδιωτικό πρακτορείο ειδήσεων του ομίλου İhlas.
+    article: '^https://www\.iha\.com\.tr/(?:haber-[^/?#]+|[^/?#]+-haberleri/[^/?#]+)-\d+$'
+    sources:
+      - {type: html_list, url: 'https://www.iha.com.tr/tum-haberler', poll: true, link: '^/(?:haber-[^/?#]+|[^/?#]+-haberleri/[^/?#]+)-\d+$'}
+
+  - id: seta
+    name: SETA
+    name_tr: SETA
+    lang: tr
+    group: mass
+    audience: domestic
+    owner: SETA Foundation
+    home: https://www.setav.org
+    about:
+      en: Pro-government political, economic and social research foundation (SETA) Turkish-language analyses.
+      tr: Siyaset, Ekonomi ve Toplum Araştırmaları Vakfının (SETA) Türkçe analiz ve yayınları.
+      el: Τουρκόφωνες αναλύσεις και δημοσιεύσεις του φιλοκυβερνητικού ιδρύματος SETA.
+    article: '^https://www\.setav\.org/(?!en/|sitemap/|arama|hakkimizda|iletisim|yazarlar|kategoriler|etiketler)[a-z0-9-]+(?:-[a-z0-9]+)+$'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.setav.org/sitemap/yayinlar'}
+
   # ── Foreign-facing English-language services ───────────────────────────────
   - id: aa-en
     name: Anadolu Agency (EN)
@@ -477,6 +672,38 @@ outlets:
     sources:
       - {type: sitemap, per: once, url: 'https://www.turkiyetoday.com/sitemap/google-news-sitemap'}
       - {type: sitemap, per: once, url: 'https://www.turkiyetoday.com/sitemap/latest-news', backfill_only: true}
+
+  - id: seta-en
+    name: SETA (EN)
+    name_tr: SETA (İng.)
+    lang: en
+    group: foreign
+    audience: foreign
+    owner: SETA Foundation
+    home: https://www.setav.org
+    about:
+      en: English-language foreign policy and security commentaries from the pro-government SETA Foundation.
+      tr: Hükümete yakın SETA Vakfının İngilizce dış politika ve güvenlik analizleri.
+      el: Αγγλόφωνες αναλύσεις εξωτερικής πολιτικής και ασφάλειας του φιλοκυβερνητικού ιδρύματος SETA.
+    article: '^https://www\.setav\.org/en/(?!sitemap/|search|about|contact|authors|categories|tags)[a-z0-9-]+(?:-[a-z0-9]+)+$'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.setav.org/en/sitemap/yayinlar'}
+
+  - id: politicstoday
+    name: Politics Today
+    name_tr: Politics Today
+    lang: en
+    group: foreign
+    audience: foreign
+    owner: SETA Foundation
+    home: https://www.politicstoday.org
+    about:
+      en: English-language opinion and commentary platform published by the SETA Foundation.
+      tr: SETA Vakfı tarafından yayımlanan İngilizce yorum ve analiz platformu.
+      el: Αγγλόφωνη πλατφόρμα σχολιασμού και ανάλυσης που εκδίδει το ίδρυμα SETA.
+    article: '^https://www\.politicstoday\.org/(?!author/|category/|tag/|topics/|search|news$|opinion$|interview$|video$|about-us$|contact-us$|most-popular$|privacy-policy$|terms-of-use$|comment-policy$|editorial-guidelines$|gaza-genocide-what-is-next$|rubio-warns-ukraine-wars-spread-poses-unimaginable-dangers$|saudi-kingdom-tower-damaged-13-injured-in-latest-houthi-attack-on-riyadh-landmark$|who-will-account-for-libyas-missing-wealth$)[a-z0-9-]+(?:-[a-z0-9]+){2,}$'
+    sources:
+      - {type: sitemap, per: once, url: 'https://www.politicstoday.org/sitemap'}
 
   # ── Hardline nationalist / Islamist pro-government press ───────────────────
   - id: yeniakit

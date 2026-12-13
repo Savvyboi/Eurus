@@ -23,12 +23,12 @@ The website has six chapters, Query Lab, and Methodology (with an interface in *
 
 ## Monitored outlets (`config/outlets.yaml`)
 
-29 Turkish and English-language outlets across five groups:
+42 Turkish and English-language outlets across five groups:
 
 - **State agency & broadcaster (`state`)**: Anadolu Agency (`aa`), TRT Haber (`trt-haber`)
-- **Official line (`official`)**: Presidency of Türkiye (`tccb`), Directorate of Communications (`iletisim`), Directorate of Communications EN (`iletisim-en`)
-- **Pro-government mass press (`mass`)**: Sabah (`sabah`), A Haber (`ahaber`), Takvim (`takvim`), Hürriyet (`hurriyet`), Milliyet (`milliyet`), CNN Türk (`cnnturk`), Yeni Şafak (`yenisafak`), Star (`star`), Akşam (`aksam`), 24 TV (`yirmidort`), Türkiye (`turkiye`), TGRT Haber (`tgrthaber`), Haber7 (`haber7`), Habertürk (`haberturk`)
-- **Foreign-facing English (`foreign`)**: AA English (`aa-en`), TRT World (`trtworld`), Daily Sabah (`dailysabah`), Hürriyet Daily News (`hdn`), Yeni Şafak English (`yenisafak-en`), Türkiye Today (`turkiyetoday`)
+- **Official line (`official`)**: Presidency of Türkiye (`tccb`, `tccb-en`), Directorate of Communications (`iletisim`, `iletisim-en`), Ministry of Foreign Affairs (`mfa`, `mfa-en`), Ministry of National Defense (`msb`), Ministry of Interior (`icisleri`)
+- **Pro-government mass press (`mass`)**: Sabah (`sabah`), A Haber (`ahaber`), Takvim (`takvim`), Hürriyet (`hurriyet`), Milliyet (`milliyet`), CNN Türk (`cnnturk`), Yeni Şafak (`yenisafak`), Star (`star`), Akşam (`aksam`), 24 TV (`yirmidort`), Türkiye (`turkiye`), TGRT Haber (`tgrthaber`), Haber7 (`haber7`), Habertürk (`haberturk`), Ensonhaber (`ensonhaber`), Ülke TV (`ulketv`), TVNET (`tvnet`), Yeni Asır (`yeniasir`), İHA (`iha`), SETA (`seta`)
+- **Foreign-facing English (`foreign`)**: AA English (`aa-en`), TRT World (`trtworld`), Daily Sabah (`dailysabah`), Hürriyet Daily News (`hdn`), Yeni Şafak English (`yenisafak-en`), Türkiye Today (`turkiyetoday`), SETA English (`seta-en`), Politics Today (`politicstoday`)
 - **Hardline wing (`hardline`)**: Yeni Akit (`yeniakit`), Diriliş Postası (`dirilisp`), Milat (`milat`), GZT (`gzt`)
 
 ---

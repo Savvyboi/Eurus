@@ -27,18 +27,22 @@ ARTICLE_TYPES = {"newsarticle", "article", "reportagenewsarticle", "blogposting"
 # Suffixes that sites glue onto titles and descriptions.
 SITE_NAMES = [
     "Anadolu Ajansı", "AA", "TRT Haber", "TRT World", "T.C. Cumhurbaşkanlığı", "İletişim Başkanlığı",
-    "Directorate of Communications", "Sabah", "Sabah.com.tr", "A Haber", "Takvim", "Hürriyet Daily News",
+    "Directorate of Communications", "T.C. Dışişleri Bakanlığı", "Republic of Türkiye Ministry of Foreign Affairs",
+    "T.C. İçişleri Bakanlığı", "Millî Savunma Bakanlığı", "İhlas Haber Ajansı", "Ensonhaber", "ensonhaber.com",
+    "Ülke TV", "TVNET",
+    "Yeni Asır", "SETA", "Politics Today", "Sabah", "Sabah.com.tr", "A Haber", "Takvim", "Hürriyet Daily News",
     "Hürriyet", "Milliyet", "CNN Türk", "CNNTÜRK", "Yeni Şafak English", "Yeni Şafak", "Star", "Star.com.tr",
     "Akşam", "Türkiye Gazetesi", "Türkiye Today", "TGRT Haber", "Haber7", "Habertürk", "Daily Sabah",
     "Yeni Akit", "Diriliş Postası", "Milat", "GZT",
 ]
 _names = "|".join(re.escape(n) for n in sorted(SITE_NAMES, key=len, reverse=True))
-_TITLE_HEAD = re.compile(rf"^(?:{_names})\s+[-—–|]\s+", re.I)
-_TITLE_SUFFIX = re.compile(rf"\s+[|—–-]\s+(?:{_names})(?:\s+[\w.]+)?(?:,?\s*\d{{2}}\.\d{{2}}\.\d{{4}})?(?:\s*[|—–-].*)?$", re.I)
+_TITLE_HEAD = re.compile(rf"^(?:{_names})\s+[-—–|/]\s+", re.I)
+_TITLE_SUFFIX = re.compile(rf"\s+[|/—–-]\s+(?:{_names})(?:\s+[\w.]+)?(?:,?\s*\d{{2}}\.\d{{2}}\.\d{{4}})?(?:\s*[|/—–-].*)?$", re.I)
 _LEAD_SUFFIX = re.compile(rf"\s*(?:{_names})(?:\s+[\w.]+){{0,2}},\s*\d{{2}}\.\d{{2}}\.\d{{4}}\.?\s*|\s*\|\s*(?:Anadolu(?:\s+Ajansı)?|AA)(?:…|\.{3})?\s*$", re.I)
 _AUTHOR_IS_SITE = re.compile(rf"^(?:(?:{_names})(?:\s+[\w.]+){{0,2}}|[\w.-]+\.(?:com\.tr|gov\.tr|com|tv|net|org))$", re.I)
 _TITLE_TAIL = re.compile(
     r"\s*(?:\|\s*(?:Video|WATCH VIDEO)"
+    r"|\s+İhlas Haber Ajansı"
     r"|\s+[-—–|]\s+(?:Son Dakika(?:\s+\S+){0,2}\s+Haberler[i]?(?:\s+Bugün)?(?:\s+CNN\s*T[üu]rk)?"
     r"|Günün Haberleri(?:\s+CNN\s*T[üu]rk)?"
     r"|(?:Dünya|Dünyadan|Türkiye|Gündem|Ekonomi|Avrupa|Spor)\s+Haberler[i]?(?:\s+CNN\s*T[üu]rk)?"
