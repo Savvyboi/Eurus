@@ -17,7 +17,7 @@ entries:
   - {tr: '\bTCMB\b', wrong: ['TCMB', 'CBRT'], en: 'Central Bank of Türkiye'}
   - {tr: '\bKKTC\b', wrong: ['KKTC'], en: 'TRNC'}
   - {tr: '\bGKRY\b', wrong: ['GKRY'], en: 'Greek Cypriot Administration'}
-  - {tr: '\bAK Parti\b', wrong: ['White Party', 'white party'], en: 'AK Party'}
+  - {tr: '\bAK Parti\b', wrong: ['White Party', 'white party', 'EC Party'], en: 'AK Party'}
   - {tr: '\bCHP\b', wrong: ['CHP'], en: 'CHP (main opposition)'}
   - {tr: '\bFETÖ\b', wrong: ['FETO', 'Feto', 'FETÖ'], en: 'FETO'}
   - {tr: '\bSİHA\b', wrong: ['SİHA', 'SIHA'], en: 'armed drone'}
@@ -31,6 +31,18 @@ entries:
   # Key names
   - {tr: '\bErdoğan', wrong: ['Erdogan'], en: 'Erdoğan'}
   - {tr: '\bKurtulmuş', wrong: ['Kurted', 'Kurtulmus'], en: 'Kurtulmuş'}
+  - {tr: '\bHakan Fidan', wrong: ['Hakan Sapling'], en: 'Hakan Fidan'}
+  - {tr: '\bÖzgür Özel', wrong: ['Free Private', 'free private'], en: 'Özgür Özel'}
+  - {tr: '\bDevlet Bahçeli', wrong: ['State Bahçeli', 'State Bahceli'], en: 'Devlet Bahçeli'}
+  - {tr: '\bBakan Çiftçi', wrong: ['Minister Farmer'], en: 'Minister Çiftçi'}
+  - {tr: '\bMustafa Çiftçi', wrong: ['Mustafa Farmer'], en: 'Mustafa Çiftçi'}
   - {tr: '\bİmamoğlu', wrong: ['Imamoglu'], en: 'İmamoğlu'}
   - {tr: '\bMiçotakis', wrong: ['Micotakis', 'Mitsotakis'], en: 'Mitsotakis'}
-  - {tr: '\bArakçi|\bErakçi', wrong: ['Arakchi', 'Erakchi', 'Arakci'], en: 'Araghchi'}
+  - {tr: '\bArakçi|\bErakçi', wrong: ['Arakchi', 'Erakchi', 'Arakci', 'Erakçi', 'Arakçi'], en: 'Araghchi'}
+
+  # Places and regional actors
+  - {tr: '\bGazze', wrong: ['Gazze'], en: 'Gaza'}
+  - {tr: '\bHusiler', wrong: ['Husiler'], en: 'Houthis'}
+  - {tr: '\bCidde', wrong: ['Cidde'], en: 'Jeddah'}
+  - {tr: 'Hürmüz Boğazı', wrong: ['Bosphorus of our Hürmiz', 'Bosphorus of Hürmiz', 'Bosphorus of Hormuz'], en: 'Strait of Hormuz'}
+  - {tr: '\bHürmüz', wrong: ['Hürmiz', 'Hürmizmiz', 'Hürmüz'], en: 'Hormuz'}

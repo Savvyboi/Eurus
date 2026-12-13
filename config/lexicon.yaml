@@ -114,8 +114,7 @@ framings:
       - 'etkisiz hale getiril*'
       - 'etkisiz hale getirdi*'
       - 'etkisiz kılın*'
-      - 'imha edildi*'
-      - {match: ['nokta operasyon*', 'hava harekat*', 'pençe* operasyon*'], with: kurdish-syria}
+      - {match: ['imha edildi*', 'nokta operasyon*', 'hava harekat*', 'pençe* operasyon*'], with: kurdish-syria}
     en:
       - 'neutralized'
       - 'neutralised'
@@ -440,7 +439,9 @@ framings:
     tr:
       - 'gönül coğrafya*'
       - 'türk dünyası*'
-      - 'kızılelma*'
+      - 'kızılelma* ~ ülkü*'
+      - 'kızılelma* ~ hedef*'
+      - 'kızılelma* ~ yürüyüş*'
       - 'ecdat miras*'
       - 'turan*'
       - 'tek millet iki devlet*'

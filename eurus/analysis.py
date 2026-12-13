@@ -117,9 +117,10 @@ Takvim Akşam Star Habertürk Haber7 TGRT AlJazeera Xinhua
 
 COLON_STOP = {normalize(w, "tr") for w in """
 video foto galeri canlı analiz yorum anket özet dikkat flaş özel güncel takvim hava durumu piyasa borsa
-ekonomi spor magazin kültür sanat yaşam tarih portre röportaj dosya
-live update updates watch video photos poll exclusive breaking analysis opinion op-ed explainer quiz factbox
-""".split()} | {"son dakika", "sıcak gelişme", "özel haber", "son gelişme", "in brief", "in-brief"}
+ekonomi spor magazin kültür sanat yaşam tarih portre röportaj dosya araştırma rapor
+live update updates watch video photos poll exclusive breaking analysis opinion op-ed explainer quiz factbox briefing
+""".split()} | {"son dakika", "sıcak gelişme", "özel haber", "son gelişme", "in brief", "in-brief",
+                  "morning briefing", "daily briefing"}
 
 INST_TR = {normalize(x, "tr") for x in """
 külliye beştepe saray tbmm meclis msb mit tsk yök rtük tcmb dmm akp chp mhp bbp iyip dem
@@ -161,7 +162,10 @@ forces fund agency commission presidency directorate""".split())
 INST_EN = set("""kremlin moscow kiev kyiv washington pentagon nato eu brussels un beijing london paris berlin
 tehran tokyo warsaw helsinki stockholm ankara istanbul athens nicosia damascus baghdad cairo baku yerevan
 tbilisi budapest belgrade rome madrid mod russia ukraine china us usa uk iran israel greece cyprus
-syria iraq germany france poland finland sweden japan india turkey türkiye trnc hamas hezbollah iaea who""".split())
+syria iraq germany france poland finland sweden japan india turkey türkiye trnc hamas hezbollah iaea who
+australia canada spain italy egypt jordan lebanon yemen qatar uae pakistan brazil mexico norway denmark
+netherlands belgium austria switzerland romania bulgaria serbia croatia armenia azerbaijan georgia libya
+morocco algeria tunisia somalia sudan ethiopia cuba colombia""".split()) | {"saudi arabia"}
 
 _NAME_EN = r"[A-ZÇĞİÖŞÜ][\w.'’-]*"
 _SUFFIX_EN = re.compile(rf"\s[–—-]\s*({_NAME_EN}(?:\s+{_NAME_EN}){{0,3}})\s*$")
@@ -335,6 +339,19 @@ def voice_key(name: str, kind: str) -> str:
 
 
 # ── countries ─────────────────────────────────────────────────────────────────
+_TR_CTRY_SUF = (
+    "liler", "lılar", "lular", "lüler",
+    "ların", "lerin", "larda", "lerde", "lardan", "lerden",
+    "lara", "lere", "ları", "leri",
+    "lar", "ler", "lı", "li", "lu", "lü",
+    "nın", "nin", "nun", "nün",
+    "dan", "den", "tan", "ten",
+    "da", "de", "ta", "te",
+    "ın", "in", "un", "ün",
+)
+_TR_SHORT_ROOT_SUF = frozenset({"ların", "lerin", "larda", "lerde", "lardan", "lerden", "lara", "lere", "ları", "leri", "lar", "ler"})
+
+
 class Gazetteer:
     """config/countries.yaml, ready for matching."""
 
@@ -355,10 +372,6 @@ class Gazetteer:
                 self.tr.setdefault(exact_key, []).append((code, rules))
                 self.longest = max(self.longest, len(exact_key))
                 self.tr_prefixes.update(exact_key[:i] for i in range(1, len(exact_key) + 1))
-                stem_key = tuple(self._tr_stem(w) for w in words)
-                if stem_key != exact_key:
-                    self.tr.setdefault(stem_key, []).append((code, rules))
-                    self.tr_prefixes.update(stem_key[:i] for i in range(1, len(stem_key) + 1))
             for name in names.get("en") or []:
                 words = re.findall(r"[^\W_]+", name)
                 key = tuple(normalize(w) for w in words)
@@ -371,12 +384,6 @@ class Gazetteer:
         return "upper" if len(w) > 1 and w.isupper() else "cap" if w[:1].isupper() else "any"
 
     @staticmethod
-    def _tr_stem(w: str) -> str:
-        if len(w) >= 4 and not w.isupper():
-            return stem(search_norm(w), "tr")
-        return normalize(w, "tr")
-
-    @staticmethod
     def _fits(word: str, rule: str) -> bool:
         return rule == "any" or (rule == "cap" and word[:1].isupper()) or (rule == "upper" and word.isupper())
 
@@ -385,10 +392,16 @@ class Gazetteer:
         base_words = [_strip_apos(w) for w in raw_words]
         if lang == "tr":
             keys = []
-            for w in base_words:
-                k = {normalize(w, "tr")}
-                if len(w) >= 4 and not w.isupper():
-                    k.add(stem(search_norm(w), "tr"))
+            for raw, w in zip(raw_words, base_words):
+                nw = normalize(w, "tr")
+                k = {nw}
+                if "'" not in raw and "’" not in raw and not w.isupper() and len(w) >= 5:
+                    for suf in _TR_CTRY_SUF:
+                        if nw.endswith(suf):
+                            root = nw[:-len(suf)]
+                            min_len = 3 if suf in _TR_SHORT_ROOT_SUF else 4
+                            if len(root) >= min_len:
+                                k.add(root)
                 keys.append(k)
             table, prefixes = self.tr, self.tr_prefixes
         else:

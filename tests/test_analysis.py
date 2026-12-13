@@ -25,10 +25,17 @@ def test_voices_found_in_headlines(title, lang, expected):
 @pytest.mark.parametrize("title,lang", [
     ("Son dakika: İstanbul'da trafik yoğunluğu artıyor", "tr"),
     ("Video: Anadolu'da bahar görüntüleri", "tr"),
+    ("Araştırma: Gazze'de gazeteciler zor durumda", "tr"),
     ("Breaking: Heavy rain hits western coast", "en"),
+    ("Morning Briefing: Global markets open mixed", "en"),
 ])
 def test_headlines_without_a_speaker(title, lang):
     assert analysis.voice(title, lang) is None
+
+
+def test_country_voice_is_institution():
+    v = analysis.voice("Australia warns citizens against travel", "en")
+    assert v is not None and v[1] == "inst" and v[3] == "warns"
 
 
 def test_one_speaker_however_named():
@@ -42,6 +49,11 @@ def test_countries_in_every_form_and_case_rules():
     assert "US" in gaz.find("ABD ve Washington yönetiminden yeni karar", "tr")
     assert "US" not in gaz.find("abd küçük harfle geçerse sayılmaz", "tr")
     assert {"GR", "SY", "IL"} <= gaz.find("Greece, Syria and Israel discussed in Ankara", "en")
+    assert "CU" not in gaz.find("Türk Hava Kuvvetleri, Türk Hava Yolları ve Hava Durumu", "tr")
+    assert "SD" in gaz.find("Sudan'da barış görüşmeleri sürdü", "tr")
+    assert "SD" not in gaz.find("Su kesintisi devam ediyor", "tr")
+    assert "CM" not in gaz.find("Kamerada patlama anı kaydedildi", "tr")
+    assert "IL" in gaz.find("İsrailin yeni başbakanı açıklandı", "tr")
 
 
 def test_stories_group_the_same_event_across_languages_and_keep_others_apart():

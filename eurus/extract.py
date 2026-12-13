@@ -33,11 +33,23 @@ SITE_NAMES = [
     "Yeni Akit", "Diriliş Postası", "Milat", "GZT",
 ]
 _names = "|".join(re.escape(n) for n in sorted(SITE_NAMES, key=len, reverse=True))
+_TITLE_HEAD = re.compile(rf"^(?:{_names})\s+[-—–|]\s+", re.I)
 _TITLE_SUFFIX = re.compile(rf"\s+[|—–-]\s+(?:{_names})(?:\s+[\w.]+)?(?:,?\s*\d{{2}}\.\d{{2}}\.\d{{4}})?(?:\s*[|—–-].*)?$", re.I)
-_LEAD_SUFFIX = re.compile(rf"\s*(?:{_names})(?:\s+[\w.]+){{0,2}},\s*\d{{2}}\.\d{{2}}\.\d{{4}}\.?\s*$", re.I)
+_LEAD_SUFFIX = re.compile(rf"\s*(?:{_names})(?:\s+[\w.]+){{0,2}},\s*\d{{2}}\.\d{{2}}\.\d{{4}}\.?\s*|\s*\|\s*(?:Anadolu(?:\s+Ajansı)?|AA)(?:…|\.{3})?\s*$", re.I)
 _AUTHOR_IS_SITE = re.compile(rf"^(?:(?:{_names})(?:\s+[\w.]+){{0,2}}|[\w.-]+\.(?:com\.tr|gov\.tr|com|tv|net|org))$", re.I)
-_TITLE_TAIL = re.compile(r"\s+[-—–|]\s+(?:Son Dakika(?: Haberler[i]?)?|Gündem Haberleri|Haberler|Breaking News)\.?$", re.I)
-_LEAD_HEAD = re.compile(r"^(?:Son dakika haberleri:\s*|Anadolu Ajansı:\s*)", re.I)
+_TITLE_TAIL = re.compile(
+    r"\s*(?:\|\s*(?:Video|WATCH VIDEO)"
+    r"|\s+[-—–|]\s+(?:Son Dakika(?:\s+\S+){0,2}\s+Haberler[i]?(?:\s+Bugün)?(?:\s+CNN\s*T[üu]rk)?"
+    r"|Günün Haberleri(?:\s+CNN\s*T[üu]rk)?"
+    r"|(?:Dünya|Dünyadan|Türkiye|Gündem|Ekonomi|Avrupa|Spor)\s+Haberler[i]?(?:\s+CNN\s*T[üu]rk)?"
+    r"|(?:Türkiye|World)\s+News|Haberler|Breaking News)\.?)\s*$",
+    re.I,
+)
+_LEAD_HEAD = re.compile(
+    r"^(?:Son Dakika(?:\s+\S+){0,3}\s+Haberleri|Dünya Haberleri|Dünyadan Haberler|Ekonomi Haberleri"
+    r"|Futbol ve Spor Haberleri|Spor Haberleri|Gündem Haberleri|Anadolu Ajansı)\s*[-—–:]\s*",
+    re.I,
+)
 _LEAD_TAIL = re.compile(r"\s*(?:Haberin devamı.*|Devamı için tıklayınız\.?|Yayınlanma tarihi:\s*\d\d\.\d\d\.\d{4}\.?)$", re.I)
 _LEAD_STUB = re.compile(r"^(?:Haberin devamı|Devamı|Tıklayınız|Read more)(?:\s+için)?[\s.…:!]*$", re.I)
 
@@ -103,9 +115,10 @@ def _author(ld: dict, meta: dict) -> str:
 
 
 def clean_title(t: str) -> str:
-    t = clean(t)
-    t = _TITLE_TAIL.sub("", t)
-    t = _TITLE_SUFFIX.sub("", t)
+    t = _TITLE_HEAD.sub("", clean(t))
+    for _ in range(2):
+        t = _TITLE_TAIL.sub("", t)
+        t = _TITLE_SUFFIX.sub("", t)
     return t.strip(" |—–-")
 
 

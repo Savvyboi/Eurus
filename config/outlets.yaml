@@ -225,6 +225,7 @@ outlets:
       tr: Demirören Holding bünyesindeki haber televizyonu ve haber portalı.
       el: Ειδησεογραφικός τηλεοπτικός σταθμός και πύλη υπό την ιδιοκτησία του ομίλου Demirören.
     article: '^https://www\.cnnturk\.com/(?:[^/]+/)*[^?#]+-\d+$'
+    video: '^https://www\.cnnturk\.com/video/'
     sources:
       - {type: rss, url: ['https://www.cnnturk.com/feed/rss/all/news',
                           'https://www.cnnturk.com/feed/rss/turkiye/news',
@@ -424,7 +425,7 @@ outlets:
       el: Φιλοκυβερνητική αγγλόφωνη ημερήσια εφημερίδα του ομίλου Turkuvaz.
     article: '^https://www\.dailysabah\.com/(?!sitemaps/|rssfeed/)[^/]+(?:/[^/]+)+$'
     sources:
-      - {type: rss, url: 'https://www.dailysabah.com/rssFeed/1/4'}
+      - {type: rss, url: 'https://www.dailysabah.com/rssFeed/1'}
       - {type: sitemap, per: once, url: 'https://www.dailysabah.com/sitemaps/sitemap_latest.xml'}
 
   - id: hdn

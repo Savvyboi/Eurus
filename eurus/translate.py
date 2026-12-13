@@ -99,7 +99,7 @@ class Translator:
 
     def translate(self, texts: list[str], batch_size: int = 32) -> list[str]:
         """Translate a batch of Turkish strings to English. Returns "" for strings that were empty."""
-        clean = [(t or "").strip() for t in texts]
+        clean = [re.sub(r"\s*\|\s*", " — ", (t or "").strip()) for t in texts]
         jobs = []   # (index in texts, sentence text, cut off?)
         for i, t in enumerate(clean):
             if not t:

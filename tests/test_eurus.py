@@ -115,6 +115,9 @@ def test_the_glossary_corrects_names_only_where_the_turkish_has_them():
     assert gl.fix("Mavi Vatan tatbikatı", "Blue Country exercise") == "Blue Country exercise".replace("Blue Country", "Blue Homeland")
     # Erdoğan / Miçotakis
     assert gl.fix("Erdoğan ve Miçotakis görüştü", "Erdogan and Micotakis met") == "Erdoğan and Mitsotakis met"
+    # Live MT overrides
+    assert gl.fix("Hakan Fidan ve Özgür Özel", "Hakan Sapling met Free Private") == "Hakan Fidan met Özgür Özel"
+    assert gl.fix("AK Parti ve Husiler Gazze'de", "The EC Party spoke on Husiler in Gazze") == "The AK Party spoke on Houthis in Gaza"
 
 
 def test_the_glossary_says_which_words_it_corrected():
@@ -206,8 +209,12 @@ def test_sabah_video_items_are_recognised():
 
 def test_cleaners():
     assert extract.clean_title("Büyük buluşma | TRT Haber - Son Dakika") == "Büyük buluşma"
+    assert extract.clean_title("TRT World - Headline") == "Headline"
+    assert extract.clean_title("Başlık | Video") == "Başlık"
+    assert extract.clean_title("Başlık - Son Dakika Dünya Haberleri CNN Türk") == "Başlık"
     assert extract.clean_lead("Devamı için tıklayınız.") == ""
     assert extract.clean_lead("Son dakika haberleri: Önemli açıklama.. Devamı için tıklayınız.") == "Önemli açıklama."
+    assert extract.clean_lead("Son Dakika Türkiye Gündem Haberleri - Özet | Anadolu Ajansı") == "Özet"
 
 
 def test_fill_keeps_regex_braces():
