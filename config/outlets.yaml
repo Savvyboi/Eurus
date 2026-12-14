@@ -169,6 +169,7 @@ outlets:
          item: "<a[^>]+href=['\"](?P<url>/no_-\\d+_-[^'\"]+\\.en\\.mfa)['\"][^>]*>\\s*No:\\s*\\d+,\\s*(?P<date>\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4}),\\s*(?P<title>[^<]+)</a>"}
 
   - id: msb
+    disabled: true
     name: Defense Ministry (MSB)
     name_tr: Millî Savunma Bakanlığı
     lang: tr
@@ -176,7 +177,10 @@ outlets:
     audience: domestic
     owner: Ministry of National Defense of the Republic of Türkiye
     home: https://www.msb.gov.tr
-    poll: true
+    note:
+      en: Disabled — msb.gov.tr returns HTTP 404 to automated collection requests from GitHub Actions runners.
+      tr: Devre dışı — msb.gov.tr, GitHub Actions sunucularından gelen otomatik toplama isteklerine HTTP 404 yanıtı veriyor.
+      el: Ανενεργό — το msb.gov.tr επιστρέφει HTTP 404 σε αυτοματοποιημένα αιτήματα συλλογής από διακομιστές του GitHub Actions.
     about:
       en: Official news and operational announcements of the Ministry of National Defense (MSB).
       tr: T.C. Millî Savunma Bakanlığının resmî haberleri ve harekât açıklamaları.
@@ -213,11 +217,13 @@ outlets:
     audience: domestic
     owner: Turkuvaz Media Group
     home: https://www.sabah.com.tr
+    rate: 2.0
+    parallel: 1
     about:
       en: Flagship pro-government daily newspaper owned by Turkuvaz Media Group.
       tr: Turkuvaz Medya Grubu bünyesindeki önde gelen hükümet yanlısı günlük gazete.
       el: Κύρια φιλοκυβερνητική ημερήσια εφημερίδα του ομίλου Turkuvaz Media Group.
-    article: '^https://www\.sabah\.com\.tr/[^?#]+-\d+$|^https://www\.sabah\.com\.tr/[^/]+/\d{4}/\d{2}/\d{2}/[^?#]+$'
+    article: '^https://www\.sabah\.com\.tr/(?:(?:[^/]+/){1,3}\d{4}/\d{2}/\d{2}/[^?#]+|video/[^/]+/[^?#]+|[^?#]+-\d+)$'
     video: '^https://www\.sabah\.com\.tr/video/'
     sources:
       - {type: sitemap, per: once, url: 'https://www.sabah.com.tr/sitemap/news.xml'}
@@ -231,11 +237,13 @@ outlets:
     audience: domestic
     owner: Turkuvaz Media Group
     home: https://www.ahaber.com.tr
+    rate: 2.0
+    parallel: 1
     about:
       en: Pro-government 24-hour news television channel and website owned by Turkuvaz Media Group.
       tr: Turkuvaz Medya Grubuna ait hükümet yanlısı 24 saat haber kanalı ve internet sitesi.
       el: Φιλοκυβερνητικός 24ωρος ειδησεογραφικός τηλεοπτικός σταθμός και ιστότοπος του ομίλου Turkuvaz.
-    article: '^https://www\.ahaber\.com\.tr/(?:[^/]+/\d{4}/\d{2}/\d{2}/[^?#]+|video/[^/]+/[^?#]+)$'
+    article: '^https://www\.ahaber\.com\.tr/(?:(?:[^/]+/){1,2}\d{4}/\d{2}/\d{2}/[^?#]+|video/[^/]+/[^?#]+)$'
     video: '^https://www\.ahaber\.com\.tr/video/'
     sources:
       - {type: sitemap, per: once, url: 'https://www.ahaber.com.tr/sitemap/news.xml'}
@@ -249,11 +257,13 @@ outlets:
     audience: domestic
     owner: Turkuvaz Media Group
     home: https://www.takvim.com.tr
+    rate: 2.0
+    parallel: 1
     about:
       en: Popular pro-government tabloid daily owned by Turkuvaz Media Group.
       tr: Turkuvaz Medya Grubu bünyesindeki hükümet yanlısı popüler günlük gazete.
       el: Λαϊκή φιλοκυβερνητική ημερήσια εφημερίδα του ομίλου Turkuvaz Media Group.
-    article: '^https://www\.takvim\.com\.tr/(?:[^/]+/\d{4}/\d{2}/\d{2}/[^?#]+|[^?#]+-\d+)$'
+    article: '^https://www\.takvim\.com\.tr/(?:(?:[^/]+/){1,2}\d{4}/\d{2}/\d{2}/[^?#]+|video/[^/]+/[^?#]+|[^?#]+-\d+)$'
     video: '^https://www\.takvim\.com\.tr/video/'
     sources:
       - {type: sitemap, per: once, url: 'https://www.takvim.com.tr/sitemap/news.xml'}
@@ -470,6 +480,8 @@ outlets:
     owner: Ensonhaber Medya
     home: https://www.ensonhaber.com
     poll: true
+    rate: 1.5
+    parallel: 1
     about:
       en: High-volume populist pro-government Turkish news portal.
       tr: Yüksek trafikli, popülist ve hükümet yanlısı Türkçe haber portalı.
@@ -523,6 +535,8 @@ outlets:
     owner: Turkuvaz Media Group
     home: https://www.yeniasir.com.tr
     poll: true
+    rate: 2.0
+    parallel: 1
     about:
       en: Aegean regional daily owned by Turkuvaz Media Group covering national and Western Anatolian politics.
       tr: Turkuvaz Medya Grubu bünyesindeki Ege bölge gazetesi.
@@ -542,6 +556,8 @@ outlets:
     owner: İhlas Holding
     home: https://www.iha.com.tr
     poll: true
+    rate: 1.5
+    parallel: 1
     about:
       en: Major Turkish private news wire owned by İhlas Holding.
       tr: İhlas Holding bünyesindeki yaygın özel haber ajansı.
@@ -614,6 +630,8 @@ outlets:
     owner: Turkuvaz Media Group
     home: https://www.dailysabah.com
     poll: true
+    rate: 2.0
+    parallel: 1
     about:
       en: Pro-government English-language daily published by Turkuvaz Media Group.
       tr: Turkuvaz Medya Grubu tarafından yayımlanan hükümet yanlısı İngilizce günlük gazete.

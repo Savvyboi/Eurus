@@ -61,14 +61,13 @@ framings:
       - 'üst akıl*'
       - 'karanlık odak*'
       - 'şer odak*'
-      - 'küresel güç*'
       - 'faiz lobisi*'
       - 'ekonomik tetikçi*'
       - 'kirli oyun*'
       - 'türkiye düşman*'
       - {match: ['oyunları boz*', 'tuzağı boz*', 'tuzak kur*', 'kumpas*'], with: [turkish-state, the-west]}
     en:
-      - 'external power*'
+      - 'external powers'
       - 'foreign power*'
       - 'dark forces'
       - 'mastermind*'
@@ -135,7 +134,7 @@ framings:
       - 'paralel devlet*'
       - 'kripto fetö*'
       - 'pensilvanya*'
-      - {match: ['sızıntı*', 'iltisak*'], with: [domestic-opposition, turkish-state]}
+      - {match: ['sızıntı*', 'iltisak*'], with: [domestic-opposition, turkish-state], not: ['iltisak hatt*', 'iltisak hat*']}
     en:
       - 'feto*'
       - 'fetö*'
@@ -179,7 +178,7 @@ framings:
       - 'itibar suikast*'
       - 'kara propaganda*'
       - 'linç kampanya*'
-      - 'dezenformasyon*'
+      - {match: ['dezenformasyon*'], not: ['dezenformasyonla mücadele*']}
       - {match: ['algı yarat*', 'yalan haber*', 'asılsız iddia*', 'çamur at*'], with: [turkish-state, domestic-opposition, the-west]}
     en:
       - 'perception operation*'
@@ -329,7 +328,7 @@ framings:
       - 'türkiye yüzyılı*'
       - 'oyun kurucu*'
       - 'oyun değiştirici*'
-      - 'küresel güç*'
+      - {match: ['küresel güç*'], with: turkish-state}
       - 'yerli ve milli*'
       - 'dünya beşten büyüktür*'
       - 'tam bağımsız türkiye*'
@@ -443,7 +442,12 @@ framings:
       - 'kızılelma* ~ hedef*'
       - 'kızılelma* ~ yürüyüş*'
       - 'ecdat miras*'
-      - 'turan*'
+      - 'turan birliği*'
+      - 'turan ordusu*'
+      - 'büyük turan*'
+      - 'turan devleti*'
+      - 'turan yolu*'
+      - 'turan koridoru*'
       - 'tek millet iki devlet*'
     en:
       - 'turkic world'

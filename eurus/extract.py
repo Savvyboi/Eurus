@@ -31,26 +31,26 @@ SITE_NAMES = [
     "T.C. İçişleri Bakanlığı", "Millî Savunma Bakanlığı", "İhlas Haber Ajansı", "Ensonhaber", "ensonhaber.com",
     "Ülke TV", "TVNET",
     "Yeni Asır", "SETA", "Politics Today", "Sabah", "Sabah.com.tr", "A Haber", "Takvim", "Hürriyet Daily News",
-    "Hürriyet", "Milliyet", "CNN Türk", "CNNTÜRK", "Yeni Şafak English", "Yeni Şafak", "Star", "Star.com.tr",
+    "Hürriyet", "Milliyet", "CNN Türk", "CNNTÜRK", "Yeni Şafak English", "Yeni Safak English", "Yeni Şafak", "Star", "Star.com.tr",
     "Akşam", "Türkiye Gazetesi", "Türkiye Today", "TGRT Haber", "Haber7", "Habertürk", "Daily Sabah",
     "Yeni Akit", "Diriliş Postası", "Milat", "GZT",
 ]
 _names = "|".join(re.escape(n) for n in sorted(SITE_NAMES, key=len, reverse=True))
 _TITLE_HEAD = re.compile(rf"^(?:{_names})\s+[-—–|/]\s+", re.I)
 _TITLE_SUFFIX = re.compile(rf"\s+[|/—–-]\s+(?:{_names})(?:\s+[\w.]+)?(?:,?\s*\d{{2}}\.\d{{2}}\.\d{{4}})?(?:\s*[|/—–-].*)?$", re.I)
-_LEAD_SUFFIX = re.compile(rf"\s*(?:{_names})(?:\s+[\w.]+){{0,2}},\s*\d{{2}}\.\d{{2}}\.\d{{4}}\.?\s*|\s*\|\s*(?:Anadolu(?:\s+Ajansı)?|AA)(?:…|\.{3})?\s*$", re.I)
+_LEAD_SUFFIX = re.compile(rf"\s*(?:{_names})(?:\s+[\w.]+){{0,2}},\s*\d{{2}}\.\d{{2}}\.\d{{4}}\.?\s*|\s*\|\s*(?:Anadolu(?:\s+Ajansı)?|AA)(?:…|\.{3})?\s*|\s+[-—–|]\s+(?:{_names})\s*$", re.I)
 _AUTHOR_IS_SITE = re.compile(rf"^(?:(?:{_names})(?:\s+[\w.]+){{0,2}}|[\w.-]+\.(?:com\.tr|gov\.tr|com|tv|net|org))$", re.I)
 _TITLE_TAIL = re.compile(
-    r"\s*(?:\|\s*(?:Video|WATCH VIDEO)"
+    r"\s*(?:\|\s*(?:Video|WATCH VIDEO|VİDEO İZLE|VIDEO IZLE|Foto Galeri)"
     r"|\s+İhlas Haber Ajansı"
     r"|\s+[-—–|]\s+(?:Son Dakika(?:\s+\S+){0,2}\s+Haberler[i]?(?:\s+Bugün)?(?:\s+CNN\s*T[üu]rk)?"
     r"|Günün Haberleri(?:\s+CNN\s*T[üu]rk)?"
-    r"|(?:Dünya|Dünyadan|Türkiye|Gündem|Ekonomi|Avrupa|Spor)\s+Haberler[i]?(?:\s+CNN\s*T[üu]rk)?"
-    r"|(?:Türkiye|World)\s+News|Haberler|Breaking News)\.?)\s*$",
+    r"|(?:Futbol|Yerel|Avrupa|Dünya|Dünyadan|Türkiye|Gündem|Ekonomi|Spor|Magazin|Yaşam|Teknoloji|Kültür|Sağlık|Otomobil|Eğitim|Siyaset|Hayat|Özgün)\s+Haberler[i]?(?:\s+CNN\s*T[üu]rk)?"
+    r"|(?:Middle East|America|World|Europe|Asia|Africa|Türkiye|Turkey|Turkish|News|Sports|Economy|Life|Technology)\s+News|Haberler|Breaking News|Latest News)\.?)\s*$",
     re.I,
 )
 _LEAD_HEAD = re.compile(
-    r"^(?:Son Dakika(?:\s+\S+){0,3}\s+Haberleri|Dünya Haberleri|Dünyadan Haberler|Ekonomi Haberleri"
+    r"^(?:\|?\s*WATCH VIDEO|Son Dakika(?:\s+\S+){0,3}\s+Haberleri|Dünya Haberleri|Dünyadan Haberler|Ekonomi Haberleri"
     r"|Futbol ve Spor Haberleri|Spor Haberleri|Gündem Haberleri|Anadolu Ajansı)\s*[-—–:]\s*",
     re.I,
 )

@@ -54,6 +54,13 @@ def test_lexicon_file_compiles_and_tags():
     assert "external-powers" in hits and "blue-homeland" in hits
     hits_en = lex.find("Greek Cypriot administration rejects two-state solution", "en")
     assert "cyprus-framing" in hits_en
+    # Regression checks for false positives fixed after live archive sweep
+    assert "turkic-neo-ottoman" not in lex.find("Eczacıbaşı'nın rakibi Turan Tovuz oldu", "tr")
+    assert "turkic-neo-ottoman" in lex.find("Turan Birliği hedefiyle yeni dönem", "tr")
+    assert "feto-parallel" not in lex.find("Sanayi bölgesine yeni iltisak hattı kuruluyor", "tr")
+    assert "external-powers" not in lex.find("Plant lost external power overnight due to shelling", "en")
+    assert "perception-operation" not in lex.find("Dezenformasyonla Mücadele Merkezi açıklama yaptı", "tr")
+    assert "perception-operation" in lex.find("Sosyal medyada dezenformasyon kampanyası yürütüldü", "tr")
 
 
 def test_a_group_needs_its_context_and_skips_excluded_phrases():
@@ -118,6 +125,18 @@ def test_the_glossary_corrects_names_only_where_the_turkish_has_them():
     # Live MT overrides
     assert gl.fix("Hakan Fidan ve Özgür Özel", "Hakan Sapling met Free Private") == "Hakan Fidan met Özgür Özel"
     assert gl.fix("AK Parti ve Husiler Gazze'de", "The EC Party spoke on Husiler in Gazze") == "The AK Party spoke on Houthis in Gaza"
+    assert gl.fix("AK Parti Sözcüsü Ömer Çelik konuştu", "AK Party Dictionary Steel spoke") == "AK Party Spokesperson Çelik spoke"
+    assert gl.fix("Bakan Fidan açıklama yaptı", "Minister Sapling made a statement") == "Minister Fidan made a statement"
+    assert gl.fix("Fidan dikimi kampanyası", "Sapling planting campaign") == "Sapling planting campaign"
+    assert gl.fix("Çelik Kubbe projesi tanıtıldı", "Steel Dome project unveiled") == "Steel Dome project unveiled"
+    assert gl.fix("Devlet Bahçeli konuştu", "State Garden spoke") == "Devlet Bahçeli spoke"
+    assert gl.fix("Işıkhan asgari ücret için toplandı", "Lighthan met on minimum fee") == "Işıkhan met on minimum wage"
+    assert gl.fix("İletişim Başkanı açıklama yaptı", "Contact President made a statement") == "Head of Communications made a statement"
+    assert gl.fix("Özel'den kurultay açıklaması", "Statement from Private on congress") == "Statement from Özel on congress"
+    assert gl.fix("Özel Çevre Koruma Bölgesi", "Private environmental protection zone") == "Private environmental protection zone"
+    assert gl.fix("Yargıtay ve Danıştay kararları", "Judgment and Daniztay decisions") == "Court of Cassation (Yargıtay) and Council of State (Danıştay) decisions"
+    assert gl.fix("Belediyeye kayyum ve terörsüz Türkiye", "Trustee or boiling for unbiased Turkey") == "Trustee or trustee for terror-free Türkiye"
+    assert gl.fix("Gazze'de soykırım ve 500 bin lira ceza", "Robbered in Gazze and 500 thousand pounds fine") == "Genocide in Gaza and 500 thousand lira fine"
 
 
 def test_the_glossary_says_which_words_it_corrected():
@@ -216,9 +235,24 @@ def test_cleaners():
     assert extract.clean_title("T.C. İçişleri Bakanlığı - GÖÇBİL Duyurusu") == "GÖÇBİL Duyurusu"
     assert extract.clean_title("Belgrad'da patlama İhlas Haber Ajansı") == "Belgrad'da patlama"
     assert extract.clean_title("Haber başlığı - ensonhaber.com") == "Haber başlığı"
+    assert extract.clean_title("Economy update - Latest News") == "Economy update"
+    assert extract.clean_title("Maç sonucu | Futbol Haberleri") == "Maç sonucu"
+    assert extract.clean_title("Bölgeden gelişme | Yerel Haberler") == "Bölgeden gelişme"
+    assert extract.clean_title("Önemli anlar | VİDEO İZLE") == "Önemli anlar"
+    assert extract.clean_title("Regional summit | Middle East News") == "Regional summit"
     assert extract.clean_lead("Devamı için tıklayınız.") == ""
     assert extract.clean_lead("Son dakika haberleri: Önemli açıklama.. Devamı için tıklayınız.") == "Önemli açıklama."
     assert extract.clean_lead("Son Dakika Türkiye Gündem Haberleri - Özet | Anadolu Ajansı") == "Özet"
+    assert extract.clean_lead("| WATCH VIDEO - Summit begins in Ankara - Yeni Safak English") == "Summit begins in Ankara"
+
+
+def test_turkuvaz_article_url_patterns():
+    om = {o.id: o for o in config.load_outlets()}
+    assert om["sabah"].article.match("https://www.sabah.com.tr/video/yasam/ornek-video-haberi")
+    assert om["sabah"].article.match("https://www.sabah.com.tr/trend/galeri/2026/12/14/ornek-galeri")
+    assert om["ahaber"].article.match("https://www.ahaber.com.tr/spor/besiktas/2026/12/14/mac-sonucu")
+    assert om["takvim"].article.match("https://www.takvim.com.tr/spor/fenerbahce/2026/12/14/mac-ozeti")
+    assert om["takvim"].article.match("https://www.takvim.com.tr/video/guncel/ornek-video")
 
 
 def test_fill_keeps_regex_braces():

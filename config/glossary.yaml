@@ -15,8 +15,12 @@ entries:
   - {tr: '\bTSK\b', wrong: ['TSK', 'TAF'], en: 'Turkish Armed Forces'}
   - {tr: '\bDMM\b', wrong: ['DMM'], en: 'Center for Combating Disinformation'}
   - {tr: '\bTCMB\b', wrong: ['TCMB', 'CBRT'], en: 'Central Bank of Türkiye'}
+  - {tr: '\bYargıtay', wrong: ['Judgment', 'Judgement'], en: 'Court of Cassation (Yargıtay)'}
+  - {tr: '\bDanıştay', wrong: ['Daniztay', 'Danistay'], en: 'Council of State (Danıştay)'}
   - {tr: '\bKKTC\b', wrong: ['KKTC'], en: 'TRNC'}
   - {tr: '\bGKRY\b', wrong: ['GKRY'], en: 'Greek Cypriot Administration'}
+  - {tr: 'AK Parti Sözcüsü', wrong: ['AK Party Dictionary'], en: 'AK Party Spokesperson'}
+  - {tr: '\bSözcü(?:sü)?\b', wrong: ['Dictionary'], en: 'Spokesperson'}
   - {tr: '\bAK Parti\b', wrong: ['White Party', 'white party', 'EC Party'], en: 'AK Party'}
   - {tr: '\bCHP\b', wrong: ['CHP'], en: 'CHP (main opposition)'}
   - {tr: '\bFETÖ\b', wrong: ['FETO', 'Feto', 'FETÖ'], en: 'FETO'}
@@ -27,16 +31,28 @@ entries:
   - {tr: 'Mavi Vatan', wrong: ['Blue Country', 'Blue homeland', 'blue homeland'], en: 'Blue Homeland'}
   - {tr: 'Türkiye Yüzyılı', wrong: ['Turkey Century', 'Century of Turkey'], en: 'Century of Türkiye'}
   - {tr: 'İletişim Başkanlığı', wrong: ['Communication Presidency', 'Communications Presidency', 'Presidency of Communication'], en: 'Directorate of Communications'}
+  - {tr: 'İletişim Başkanı', wrong: ['Contact President', 'Communication President', 'Communications President'], en: 'Head of Communications'}
+  - {tr: '(?i)\bkayyum', wrong: ['boiling', 'Boiling'], en: 'trustee'}
+  - {tr: '(?i)terörsüz\s+türkiye', wrong: ['unbiased Turkey', 'unbiased Türkiye'], en: 'terror-free Türkiye'}
+  - {tr: '(?i)\bsoykırımcı', not: '(?i)\bsoygun|\bhırsız', wrong: ['robber', 'Robber', 'robbery', 'Robbery'], en: 'genocidal'}
+  - {tr: '(?i)\bsoykırım', not: '(?i)\bsoygun|\bhırsız', wrong: ['robbered', 'Robbered', 'robbery', 'Robbery', 'robber', 'Robber'], en: 'genocide'}
+  - {tr: '(?i)\blira', not: '(?i)\bsterlin|\bpound', wrong: ['pounds', 'pound'], en: 'lira'}
+  - {tr: '(?i)asgari ücret', wrong: ['minimum fee', 'Minimum fee'], en: 'minimum wage'}
 
   # Key names
   - {tr: '\bErdoğan', wrong: ['Erdogan'], en: 'Erdoğan'}
   - {tr: '\bKurtulmuş', wrong: ['Kurted', 'Kurtulmus'], en: 'Kurtulmuş'}
   - {tr: '\bHakan Fidan', wrong: ['Hakan Sapling'], en: 'Hakan Fidan'}
+  - {tr: '\b(?:Hakan|Bakan|Dışişleri Bakanı)\s+Fidan\b|\bFidan(?:[\x27’](?:dan|ın|a|ı)|,|:)', wrong: ['Sapling', 'sapling'], en: 'Fidan'}
+  - {tr: '\b(?:Ömer|Sözcüsü|Bakan)\s+Çelik\b|\bÇelik(?:[\x27’](?:ten|in|e|i)|,|:)', not: '(?i)demir[\s-]çelik|çelik\s+kubbe|paslanmaz', wrong: ['Steel', 'steel'], en: 'Çelik'}
+  - {tr: '\bIşıkhan', wrong: ['Lighthan'], en: 'Işıkhan'}
   - {tr: '\bÖzgür Özel', wrong: ['Free Private', 'free private'], en: 'Özgür Özel'}
-  - {tr: '\bDevlet Bahçeli', wrong: ['State Bahçeli', 'State Bahceli'], en: 'Devlet Bahçeli'}
+  - {tr: '(?:\b(?:Özgür|Başkanı|lideri|CHP(?:\x27\w+)?)\s+Özel\b|\bÖzel(?:[\x27’](?:e|de|den|in|i|le|li)|[-:]))', wrong: ['Private', 'private'], en: 'Özel'}
+  - {tr: '\bDevlet Bahçeli', wrong: ['State Bahçeli', 'State Bahceli', 'State Garden'], en: 'Devlet Bahçeli'}
   - {tr: '\bBakan Çiftçi', wrong: ['Minister Farmer'], en: 'Minister Çiftçi'}
   - {tr: '\bMustafa Çiftçi', wrong: ['Mustafa Farmer'], en: 'Mustafa Çiftçi'}
-  - {tr: '\bİmamoğlu', wrong: ['Imamoglu'], en: 'İmamoğlu'}
+  - {tr: '(?:Bakan|Mustafa)\s+Çiftçi|^Çiftçi\b', wrong: ['Farmer'], en: 'Çiftçi'}
+  - {tr: '\bİmamoğlu', wrong: ['Imamoglu', 'Imamoğlu'], en: 'İmamoğlu'}
   - {tr: '\bMiçotakis', wrong: ['Micotakis', 'Mitsotakis'], en: 'Mitsotakis'}
   - {tr: '\bArakçi|\bErakçi', wrong: ['Arakchi', 'Erakchi', 'Arakci', 'Erakçi', 'Arakçi'], en: 'Araghchi'}
 

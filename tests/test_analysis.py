@@ -11,8 +11,11 @@ from eurus import analysis
     ("Bakan Fidan açıkladı: Ege'de haklarımızı koruyacağız", "tr", ("Fidan", "person", "says")),
     ("Erdoğan'dan Yunanistan'a tepki", "tr", ("Erdoğan", "person", "judges")),
     ("MSB uyardı: Sınır güvenliği kırmızı çizgimiz", "tr", ("Milli Savunma Bakanlığı", "inst", "warns")),
+    ("Türkiye'den Yunanistan'a tepki", "tr", ("Türkiye", "inst", "judges")),
+    ("Meteoroloji'den kuvvetli yağış uyarısı", "tr", ("Meteoroloji", "inst", "warns")),
     ("Fidan says Türkiye ready to defend Aegean rights", "en", ("Fidan", "person", "says")),
     ("Maritime security talks continue — İbrahim Kalın", "en", ("Kalın", "person", "quotes")),
+    ("Fox News: New sanctions package weighed in Washington", "en", ("Fox News", "media", "quotes")),
 ])
 def test_voices_found_in_headlines(title, lang, expected):
     v = analysis.voice(title, lang)
@@ -24,10 +27,14 @@ def test_voices_found_in_headlines(title, lang, expected):
 
 @pytest.mark.parametrize("title,lang", [
     ("Son dakika: İstanbul'da trafik yoğunluğu artıyor", "tr"),
+    ("SON DAKİKA HABERİ: Bölgede hareketlilik sürüyor", "tr"),
+    ("No: 244, 14 Aralık 2026, Basın Açıklaması", "tr"),
     ("Video: Anadolu'da bahar görüntüleri", "tr"),
     ("Araştırma: Gazze'de gazeteciler zor durumda", "tr"),
     ("Breaking: Heavy rain hits western coast", "en"),
     ("Morning Briefing: Global markets open mixed", "en"),
+    ("Economy opens strong - Latest News", "en"),
+    ("No: 244, 14 December 2026, Press Release", "en"),
 ])
 def test_headlines_without_a_speaker(title, lang):
     assert analysis.voice(title, lang) is None

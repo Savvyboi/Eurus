@@ -117,20 +117,24 @@ Takvim Akşam Star Habertürk Haber7 TGRT AlJazeera Xinhua
 
 COLON_STOP = {normalize(w, "tr") for w in """
 video foto galeri canlı analiz yorum anket özet dikkat flaş özel güncel takvim hava durumu piyasa borsa
-ekonomi spor magazin kültür sanat yaşam tarih portre röportaj dosya araştırma rapor
+ekonomi spor magazin kültür sanat yaşam tarih portre röportaj dosya araştırma rapor no acil
 live update updates watch video photos poll exclusive breaking analysis opinion op-ed explainer quiz factbox briefing
-""".split()} | {"son dakika", "sıcak gelişme", "özel haber", "son gelişme", "in brief", "in-brief",
-                  "morning briefing", "daily briefing"}
+""".split()} | {"son dakika", "son dakika haberi", "son dakika haberleri", "flaş haber", "sıcak gelişme",
+                  "özel haber", "son gelişme", "in brief", "in-brief", "morning briefing", "daily briefing",
+                  "latest news", "breaking news", "world news", "local news", "middle east news", "america news",
+                  "turkish news"}
 
 INST_TR = {normalize(x, "tr") for x in """
 külliye beştepe saray tbmm meclis msb mit tsk yök rtük tcmb dmm akp chp mhp bbp iyip dem
 ankara istanbul washington brüksel atina lefkoşa moskova tahran şam bağdat kahire kiev londra paris berlin
 nato ab bm abd kktc gkry israil yunanistan rusya ukrayna suriye irak iran azerbaycan ermenistan
 pentagon kremlin dışişleri içişleri hükümet bakanlık cumhurbaşkanlığı
+türkiye meteoroloji afad tüik tuik sgk yargıtay danıştay aym ysk bddk spk epdk emniyet jandarma
+hizbullah hamas husiler
 """.split()} | {
     "dışişleri bakanlığı", "içişleri bakanlığı", "milli savunma bakanlığı", "iletisim baskanligi",
     "iletişim başkanlığı", "merkez bankası", "ak parti", "beyaz saray", "avrupa birliği",
-    "birleşmiş milletler", "genelkurmay başkanlığı",
+    "birleşmiş milletler", "genelkurmay başkanlığı", "devrim muhafızları", "iran devrim muhafızları",
 }
 INST_ALIAS_TR = {
     "msb": "Milli Savunma Bakanlığı", "milli savunma bakanlığı": "Milli Savunma Bakanlığı",
