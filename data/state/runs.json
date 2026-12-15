@@ -2402,5 +2402,358 @@
    }
   },
   "seconds": 280
+ },
+ {
+  "at": "2026-12-15T16:52:46Z",
+  "lexicon": "d811a602",
+  "mode": "poll",
+  "outlets": {
+   "aa": {
+    "aborted": "",
+    "errors": [],
+    "new": 72,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 76,
+    "rolled_over": [
+     "https://www.aa.com.tr/tr/rss/default?cat=dunya",
+     "https://www.aa.com.tr/tr/rss/default?cat=ekonomi",
+     "https://www.aa.com.tr/tr/rss/default?cat=guncel"
+    ],
+    "seconds": 106.7,
+    "stats": {
+     "stored": 72,
+     "to_fetch": 72
+    },
+    "translated": 72
+   },
+   "aa-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 49,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 52,
+    "rolled_over": [
+     "https://www.aa.com.tr/en/rss/default?cat=live",
+     "https://www.aa.com.tr/en/rss/default?cat=world"
+    ],
+    "seconds": 75.2,
+    "stats": {
+     "known": 16,
+     "stored": 49,
+     "to_fetch": 49
+    },
+    "translated": 0
+   },
+   "cnnturk": {
+    "aborted": "",
+    "errors": [],
+    "new": 94,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 98,
+    "rewritten": 2,
+    "rolled_over": [
+     "https://www.cnnturk.com/feed/rss/all/news"
+    ],
+    "seconds": 85.0,
+    "stats": {
+     "known": 31,
+     "stored": 94,
+     "to_fetch": 94
+    },
+    "translated": 94
+   },
+   "dailysabah": {
+    "aborted": "",
+    "errors": [],
+    "new": 44,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 45,
+    "rolled_over": [
+     "https://www.dailysabah.com/rssFeed/1"
+    ],
+    "seconds": 90.2,
+    "stats": {
+     "stored": 44,
+     "to_fetch": 44
+    },
+    "translated": 0
+   },
+   "ensonhaber": {
+    "aborted": "",
+    "errors": [
+     "rss: https://www.ensonhaber.com/rss/ensonhaber.xml: 403"
+    ],
+    "new": 0,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 3,
+    "seconds": 17.1,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "haber7": {
+    "aborted": "",
+    "errors": [],
+    "new": 91,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 1,
+    "rolled_over": [
+     "https://i12.haber7.net/sondakika/newsstand/latest.xml"
+    ],
+    "seconds": 14.4,
+    "stats": {
+     "not_article": 5,
+     "stored": 91,
+     "to_fetch": 91
+    },
+    "translated": 91
+   },
+   "hurriyet": {
+    "aborted": "",
+    "errors": [],
+    "new": 121,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 125,
+    "rolled_over": [
+     "https://www.hurriyet.com.tr/rss/gundem"
+    ],
+    "seconds": 113.4,
+    "stats": {
+     "known": 15,
+     "stored": 121,
+     "to_fetch": 121
+    },
+    "translated": 121
+   },
+   "icisleri": {
+    "aborted": "",
+    "errors": [],
+    "new": 1,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 3,
+    "seconds": 16.1,
+    "stats": {
+     "known": 3,
+     "stored": 1,
+     "to_fetch": 1
+    },
+    "translated": 1
+   },
+   "iha": {
+    "aborted": "",
+    "errors": [],
+    "new": 44,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 46,
+    "seconds": 84.6,
+    "stats": {
+     "stored": 44,
+     "to_fetch": 44
+    },
+    "translated": 44
+   },
+   "iletisim": {
+    "aborted": "",
+    "errors": [],
+    "new": 4,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 6,
+    "seconds": 15.8,
+    "stats": {
+     "known": 5,
+     "stored": 4,
+     "to_fetch": 4
+    },
+    "translated": 4
+   },
+   "iletisim-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 5,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 7,
+    "seconds": 10.4,
+    "stats": {
+     "known": 4,
+     "stored": 5,
+     "to_fetch": 5
+    },
+    "translated": 0
+   },
+   "mfa": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 1,
+    "seconds": 2.0,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "mfa-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 1,
+    "seconds": 2.6,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "milliyet": {
+    "aborted": "",
+    "errors": [],
+    "new": 52,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 57,
+    "rolled_over": [
+     "https://www.milliyet.com.tr/rss/rssnew/ekonomirss.xml",
+     "https://www.milliyet.com.tr/rss/rssnew/gundemrss.xml",
+     "https://www.milliyet.com.tr/rss/rssnew/sondakikarss.xml"
+    ],
+    "seconds": 48.4,
+    "stats": {
+     "known": 8,
+     "stored": 52,
+     "to_fetch": 52
+    },
+    "translated": 52
+   },
+   "tccb": {
+    "aborted": "",
+    "errors": [],
+    "new": 6,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 8,
+    "seconds": 18.6,
+    "stats": {
+     "known": 2,
+     "stored": 6,
+     "to_fetch": 6
+    },
+    "translated": 6
+   },
+   "tccb-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 5,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 7,
+    "seconds": 11.9,
+    "stats": {
+     "known": 2,
+     "stored": 5,
+     "to_fetch": 5
+    },
+    "translated": 0
+   },
+   "trtworld": {
+    "aborted": "",
+    "errors": [],
+    "new": 36,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 37,
+    "seconds": 27.2,
+    "stats": {
+     "known": 46,
+     "not_article": 3,
+     "stored": 36,
+     "to_fetch": 36
+    },
+    "translated": 0
+   },
+   "ulketv": {
+    "aborted": "",
+    "errors": [],
+    "new": 19,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 20,
+    "seconds": 18.5,
+    "stats": {
+     "known": 1,
+     "not_article": 1,
+     "stored": 19,
+     "to_fetch": 19
+    },
+    "translated": 19
+   },
+   "yeniasir": {
+    "aborted": "",
+    "errors": [],
+    "new": 48,
+    "range": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "requests": 49,
+    "seconds": 113.3,
+    "stats": {
+     "known": 2,
+     "stored": 48,
+     "to_fetch": 48
+    },
+    "translated": 48
+   }
+  },
+  "seconds": 113
  }
 ]
