@@ -5266,5 +5266,337 @@
    }
   },
   "seconds": 46
+ },
+ {
+  "at": "2026-12-17T06:30:27Z",
+  "lexicon": "d811a602",
+  "mode": "poll",
+  "outlets": {
+   "aa": {
+    "aborted": "",
+    "errors": [],
+    "new": 13,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 17,
+    "seconds": 26.6,
+    "stats": {
+     "known": 57,
+     "stored": 13,
+     "to_fetch": 13
+    },
+    "translated": 13
+   },
+   "aa-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 14,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 17,
+    "seconds": 25.3,
+    "stats": {
+     "known": 54,
+     "stored": 14,
+     "to_fetch": 14
+    },
+    "translated": 0
+   },
+   "cnnturk": {
+    "aborted": "",
+    "errors": [],
+    "new": 19,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 23,
+    "seconds": 17.0,
+    "stats": {
+     "known": 102,
+     "stored": 19,
+     "to_fetch": 19
+    },
+    "translated": 19
+   },
+   "dailysabah": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 1,
+    "seconds": 2.3,
+    "stats": {
+     "known": 45,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "ensonhaber": {
+    "aborted": "",
+    "errors": [
+     "rss: https://www.ensonhaber.com/rss/ensonhaber.xml: 403"
+    ],
+    "new": 0,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 3,
+    "seconds": 16.6,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "haber7": {
+    "aborted": "",
+    "errors": [],
+    "new": 23,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 1,
+    "seconds": 3.2,
+    "stats": {
+     "known": 70,
+     "not_article": 1,
+     "stored": 23,
+     "to_fetch": 23
+    },
+    "translated": 23
+   },
+   "hurriyet": {
+    "aborted": "",
+    "errors": [],
+    "new": 35,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 39,
+    "seconds": 29.0,
+    "stats": {
+     "known": 97,
+     "stored": 35,
+     "to_fetch": 35
+    },
+    "translated": 35
+   },
+   "icisleri": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 2,
+    "seconds": 3.2,
+    "stats": {
+     "known": 6,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "iha": {
+    "aborted": "",
+    "errors": [],
+    "new": 5,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 7,
+    "seconds": 11.1,
+    "stats": {
+     "known": 10,
+     "stored": 5,
+     "to_fetch": 5
+    },
+    "translated": 5
+   },
+   "iletisim": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 2,
+    "seconds": 4.0,
+    "stats": {
+     "known": 9,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "iletisim-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 2,
+    "seconds": 3.0,
+    "stats": {
+     "known": 9,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "mfa": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 2,
+    "seconds": 3.2,
+    "stats": {
+     "known": 2,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "mfa-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 2,
+    "seconds": 3.8,
+    "stats": {
+     "known": 2,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "milliyet": {
+    "aborted": "",
+    "errors": [],
+    "new": 20,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 25,
+    "rolled_over": [
+     "https://www.milliyet.com.tr/rss/rssnew/ekonomirss.xml",
+     "https://www.milliyet.com.tr/rss/rssnew/gundemrss.xml",
+     "https://www.milliyet.com.tr/rss/rssnew/sondakikarss.xml"
+    ],
+    "seconds": 18.9,
+    "stats": {
+     "known": 40,
+     "stored": 20,
+     "to_fetch": 20
+    },
+    "translated": 20
+   },
+   "tccb": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 2,
+    "seconds": 3.7,
+    "stats": {
+     "known": 1,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "tccb-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 2,
+    "seconds": 4.4,
+    "stats": {
+     "known": 1,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "trtworld": {
+    "aborted": "",
+    "errors": [],
+    "new": 6,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 7,
+    "seconds": 5.6,
+    "stats": {
+     "known": 55,
+     "not_article": 1,
+     "stored": 6,
+     "to_fetch": 6
+    },
+    "translated": 0
+   },
+   "ulketv": {
+    "aborted": "",
+    "errors": [],
+    "new": 4,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 5,
+    "seconds": 5.0,
+    "stats": {
+     "known": 16,
+     "not_article": 1,
+     "stored": 4,
+     "to_fetch": 4
+    },
+    "translated": 4
+   },
+   "yeniasir": {
+    "aborted": "",
+    "errors": [],
+    "new": 28,
+    "range": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "requests": 29,
+    "rewritten": 1,
+    "seconds": 59.9,
+    "stats": {
+     "known": 22,
+     "stored": 28,
+     "to_fetch": 28
+    },
+    "translated": 28
+   }
+  },
+  "seconds": 60
  }
 ]
