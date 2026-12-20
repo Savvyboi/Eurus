@@ -12811,5 +12811,337 @@
    }
   },
   "seconds": 696
+ },
+ {
+  "at": "2026-12-20T08:22:36Z",
+  "lexicon": "d811a602",
+  "mode": "poll",
+  "outlets": {
+   "aa": {
+    "aborted": "",
+    "errors": [],
+    "new": 23,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 27,
+    "seconds": 29.9,
+    "stats": {
+     "known": 48,
+     "stored": 23,
+     "to_fetch": 23
+    },
+    "translated": 23
+   },
+   "aa-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 8,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 11,
+    "seconds": 16.8,
+    "stats": {
+     "known": 36,
+     "stored": 8,
+     "to_fetch": 8
+    },
+    "translated": 0
+   },
+   "cnnturk": {
+    "aborted": "",
+    "errors": [],
+    "new": 33,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 37,
+    "rewritten": 1,
+    "seconds": 28.1,
+    "stats": {
+     "known": 76,
+     "stored": 33,
+     "to_fetch": 33
+    },
+    "translated": 33
+   },
+   "dailysabah": {
+    "aborted": "",
+    "errors": [
+     "rss: https://www.dailysabah.com/rssFeed/1: 403"
+    ],
+    "new": 0,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 3,
+    "seconds": 17.8,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "ensonhaber": {
+    "aborted": "",
+    "errors": [
+     "rss: https://www.ensonhaber.com/rss/ensonhaber.xml: 403"
+    ],
+    "new": 0,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 3,
+    "seconds": 16.6,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "haber7": {
+    "aborted": "",
+    "errors": [],
+    "new": 35,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 1,
+    "seconds": 4.3,
+    "stats": {
+     "known": 58,
+     "not_article": 3,
+     "stored": 35,
+     "to_fetch": 35
+    },
+    "translated": 35
+   },
+   "hurriyet": {
+    "aborted": "",
+    "errors": [],
+    "new": 16,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 20,
+    "rewritten": 2,
+    "seconds": 15.5,
+    "stats": {
+     "known": 105,
+     "stored": 16,
+     "to_fetch": 16
+    },
+    "translated": 16
+   },
+   "icisleri": {
+    "aborted": "",
+    "errors": [],
+    "new": 1,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 3,
+    "seconds": 4.4,
+    "stats": {
+     "known": 2,
+     "stored": 1,
+     "to_fetch": 1
+    },
+    "translated": 1
+   },
+   "iha": {
+    "aborted": "",
+    "errors": [
+     "html_list: https://www.iha.com.tr/tum-haberler: 403"
+    ],
+    "new": 0,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 1,
+    "seconds": 1.6,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "iletisim": {
+    "aborted": "",
+    "errors": [],
+    "new": 1,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 3,
+    "seconds": 5.6,
+    "stats": {
+     "known": 8,
+     "stored": 1,
+     "to_fetch": 1
+    },
+    "translated": 1
+   },
+   "iletisim-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 2,
+    "seconds": 3.9,
+    "stats": {
+     "known": 9,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "mfa": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 2,
+    "seconds": 4.3,
+    "stats": {
+     "known": 1,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "mfa-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 2,
+    "seconds": 3.1,
+    "stats": {
+     "known": 1,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "milliyet": {
+    "aborted": "",
+    "errors": [],
+    "new": 10,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 15,
+    "seconds": 11.6,
+    "stats": {
+     "known": 36,
+     "stored": 10,
+     "to_fetch": 10
+    },
+    "translated": 10
+   },
+   "tccb": {
+    "aborted": "no connection to www.tccb.gov.tr",
+    "errors": [
+     "html_list: https://www.tccb.gov.tr/haberler/: ConnectTimeout: HTTPSConnectionPool(host='www.tccb.gov.tr', port=443): Max retries exceeded with url: /haberler/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.tccb.gov.tr', port=443) at 0x7f22a8a5f380>, 'Connection to www.tccb.gov.tr timed out. (connect timeout=15)'))"
+    ],
+    "new": 0,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 1,
+    "seconds": 200.9,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "tccb-en": {
+    "aborted": "no connection to www.tccb.gov.tr",
+    "errors": [
+     "html_list: https://www.tccb.gov.tr/en/news/: ConnectTimeout: HTTPSConnectionPool(host='www.tccb.gov.tr', port=443): Max retries exceeded with url: /en/news/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.tccb.gov.tr', port=443) at 0x7f22a8a5eba0>, 'Connection to www.tccb.gov.tr timed out. (connect timeout=15)'))"
+    ],
+    "new": 0,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 1,
+    "seconds": 200.2,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "trtworld": {
+    "aborted": "",
+    "errors": [],
+    "new": 4,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 5,
+    "seconds": 3.6,
+    "stats": {
+     "known": 33,
+     "not_article": 2,
+     "stored": 4,
+     "to_fetch": 4
+    },
+    "translated": 0
+   },
+   "ulketv": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 1,
+    "seconds": 1.3,
+    "stats": {
+     "known": 20,
+     "not_article": 1,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "yeniasir": {
+    "aborted": "",
+    "errors": [],
+    "new": 7,
+    "range": [
+     "2026-12-19",
+     "2026-12-20"
+    ],
+    "requests": 8,
+    "seconds": 16.9,
+    "stats": {
+     "known": 43,
+     "stored": 7,
+     "to_fetch": 7
+    },
+    "translated": 7
+   }
+  },
+  "seconds": 201
  }
 ]
