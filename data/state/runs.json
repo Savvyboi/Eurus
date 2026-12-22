@@ -17609,5 +17609,342 @@
    }
   },
   "seconds": 74
+ },
+ {
+  "at": "2026-12-22T23:21:15Z",
+  "lexicon": "d811a602",
+  "mode": "poll",
+  "outlets": {
+   "aa": {
+    "aborted": "",
+    "errors": [],
+    "new": 34,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 38,
+    "rolled_over": [
+     "https://www.aa.com.tr/tr/rss/default?cat=guncel"
+    ],
+    "seconds": 56.6,
+    "stats": {
+     "known": 42,
+     "stored": 34,
+     "to_fetch": 34
+    },
+    "translated": 34
+   },
+   "aa-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 33,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 36,
+    "rolled_over": [
+     "https://www.aa.com.tr/en/rss/default?cat=live"
+    ],
+    "seconds": 52.7,
+    "stats": {
+     "known": 31,
+     "stored": 33,
+     "to_fetch": 33
+    },
+    "translated": 0
+   },
+   "cnnturk": {
+    "aborted": "",
+    "errors": [],
+    "new": 40,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 44,
+    "rewritten": 2,
+    "seconds": 33.9,
+    "stats": {
+     "known": 86,
+     "stored": 40,
+     "to_fetch": 40
+    },
+    "translated": 40
+   },
+   "dailysabah": {
+    "aborted": "",
+    "errors": [],
+    "new": 10,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 11,
+    "seconds": 22.2,
+    "stats": {
+     "known": 31,
+     "stored": 10,
+     "to_fetch": 10
+    },
+    "translated": 0
+   },
+   "ensonhaber": {
+    "aborted": "",
+    "errors": [
+     "rss: https://www.ensonhaber.com/rss/ensonhaber.xml: 403"
+    ],
+    "new": 0,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 3,
+    "seconds": 16.7,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "haber7": {
+    "aborted": "",
+    "errors": [],
+    "new": 51,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 1,
+    "seconds": 7.2,
+    "stats": {
+     "known": 48,
+     "stored": 51,
+     "to_fetch": 51
+    },
+    "translated": 51
+   },
+   "hurriyet": {
+    "aborted": "",
+    "errors": [],
+    "new": 25,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 29,
+    "seconds": 21.9,
+    "stats": {
+     "known": 103,
+     "stored": 25,
+     "to_fetch": 25
+    },
+    "translated": 25
+   },
+   "icisleri": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 2,
+    "seconds": 6.7,
+    "stats": {
+     "known": 2,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "iha": {
+    "aborted": "",
+    "errors": [],
+    "new": 24,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 26,
+    "seconds": 41.2,
+    "stats": {
+     "stored": 24,
+     "to_fetch": 24
+    },
+    "translated": 24
+   },
+   "iletisim": {
+    "aborted": "",
+    "errors": [],
+    "new": 2,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 4,
+    "seconds": 7.8,
+    "stats": {
+     "known": 7,
+     "stored": 2,
+     "to_fetch": 2
+    },
+    "translated": 2
+   },
+   "iletisim-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 2,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 4,
+    "seconds": 6.6,
+    "stats": {
+     "known": 7,
+     "stored": 2,
+     "to_fetch": 2
+    },
+    "translated": 0
+   },
+   "mfa": {
+    "aborted": "",
+    "errors": [],
+    "new": 1,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 3,
+    "seconds": 7.2,
+    "stats": {
+     "known": 1,
+     "stored": 1,
+     "to_fetch": 1
+    },
+    "translated": 1
+   },
+   "mfa-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 1,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 3,
+    "seconds": 5.2,
+    "stats": {
+     "known": 1,
+     "stored": 1,
+     "to_fetch": 1
+    },
+    "translated": 0
+   },
+   "milliyet": {
+    "aborted": "",
+    "errors": [],
+    "new": 8,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 13,
+    "seconds": 10.3,
+    "stats": {
+     "known": 33,
+     "stored": 8,
+     "to_fetch": 8
+    },
+    "translated": 8
+   },
+   "tccb": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 2,
+    "seconds": 7.0,
+    "stats": {
+     "known": 2,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "tccb-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 1,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 3,
+    "seconds": 6.1,
+    "stats": {
+     "known": 1,
+     "stored": 1,
+     "to_fetch": 1
+    },
+    "translated": 0
+   },
+   "trtworld": {
+    "aborted": "",
+    "errors": [],
+    "new": 5,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 6,
+    "seconds": 4.3,
+    "stats": {
+     "known": 43,
+     "not_article": 1,
+     "stored": 5,
+     "to_fetch": 5
+    },
+    "translated": 0
+   },
+   "ulketv": {
+    "aborted": "",
+    "errors": [],
+    "new": 4,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 5,
+    "seconds": 7.2,
+    "stats": {
+     "known": 16,
+     "stored": 4,
+     "to_fetch": 4
+    },
+    "translated": 4
+   },
+   "yeniasir": {
+    "aborted": "",
+    "errors": [],
+    "new": 7,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 8,
+    "rewritten": 2,
+    "seconds": 16.8,
+    "stats": {
+     "known": 43,
+     "stored": 7,
+     "to_fetch": 7
+    },
+    "translated": 7
+   }
+  },
+  "seconds": 57
  }
 ]
