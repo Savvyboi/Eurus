@@ -19338,5 +19338,346 @@
    }
   },
   "seconds": 73
+ },
+ {
+  "at": "2026-12-23T17:38:01Z",
+  "lexicon": "d811a602",
+  "mode": "poll",
+  "outlets": {
+   "aa": {
+    "aborted": "",
+    "errors": [],
+    "new": 49,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 53,
+    "rolled_over": [
+     "https://www.aa.com.tr/tr/rss/default?cat=guncel"
+    ],
+    "seconds": 71.7,
+    "stats": {
+     "known": 24,
+     "stored": 49,
+     "to_fetch": 49
+    },
+    "translated": 49
+   },
+   "aa-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 39,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 42,
+    "rolled_over": [
+     "https://www.aa.com.tr/en/rss/default?cat=live"
+    ],
+    "seconds": 60.2,
+    "stats": {
+     "known": 31,
+     "stored": 39,
+     "to_fetch": 39
+    },
+    "translated": 0
+   },
+   "cnnturk": {
+    "aborted": "",
+    "errors": [],
+    "new": 58,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 62,
+    "rewritten": 4,
+    "seconds": 46.7,
+    "stats": {
+     "known": 66,
+     "stored": 58,
+     "to_fetch": 58
+    },
+    "translated": 58
+   },
+   "dailysabah": {
+    "aborted": "",
+    "errors": [],
+    "new": 32,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 33,
+    "seconds": 66.3,
+    "stats": {
+     "known": 13,
+     "stored": 32,
+     "to_fetch": 32
+    },
+    "translated": 0
+   },
+   "ensonhaber": {
+    "aborted": "",
+    "errors": [
+     "rss: https://www.ensonhaber.com/rss/ensonhaber.xml: 403"
+    ],
+    "new": 0,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 3,
+    "seconds": 16.6,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "haber7": {
+    "aborted": "",
+    "errors": [],
+    "new": 100,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 1,
+    "rolled_over": [
+     "https://i12.haber7.net/sondakika/newsstand/latest.xml"
+    ],
+    "seconds": 7.6,
+    "stats": {
+     "stored": 100,
+     "to_fetch": 100
+    },
+    "translated": 100
+   },
+   "hurriyet": {
+    "aborted": "",
+    "errors": [],
+    "new": 52,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 56,
+    "rewritten": 1,
+    "seconds": 41.9,
+    "stats": {
+     "known": 90,
+     "stored": 52,
+     "to_fetch": 52
+    },
+    "translated": 52
+   },
+   "icisleri": {
+    "aborted": "",
+    "errors": [],
+    "new": 1,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 3,
+    "seconds": 7.9,
+    "stats": {
+     "known": 2,
+     "stored": 1,
+     "to_fetch": 1
+    },
+    "translated": 1
+   },
+   "iha": {
+    "aborted": "",
+    "errors": [
+     "html_list: https://www.iha.com.tr/tum-haberler: 403"
+    ],
+    "new": 0,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 1,
+    "seconds": 1.6,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "iletisim": {
+    "aborted": "no connection to www.iletisim.gov.tr",
+    "errors": [
+     "html_list: https://www.iletisim.gov.tr/turkce/haberler: ConnectTimeout: HTTPSConnectionPool(host='www.iletisim.gov.tr', port=443): Max retries exceeded with url: /turkce/haberler (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.iletisim.gov.tr', port=443) at 0x7fbec4237320>, 'Connection to www.iletisim.gov.tr timed out. (connect timeout=15)'))"
+    ],
+    "new": 0,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 1,
+    "seconds": 139.2,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "iletisim-en": {
+    "aborted": "no connection to www.iletisim.gov.tr",
+    "errors": [
+     "html_list: https://www.iletisim.gov.tr/english/haberler: ConnectTimeout: HTTPSConnectionPool(host='www.iletisim.gov.tr', port=443): Max retries exceeded with url: /english/haberler (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.iletisim.gov.tr', port=443) at 0x7fbec4237980>, 'Connection to www.iletisim.gov.tr timed out. (connect timeout=15)'))"
+    ],
+    "new": 0,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 1,
+    "seconds": 138.5,
+    "stats": {
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "mfa": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 2,
+    "seconds": 7.7,
+    "stats": {
+     "known": 2,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "mfa-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 0,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 2,
+    "seconds": 3.8,
+    "stats": {
+     "known": 2,
+     "to_fetch": 0
+    },
+    "translated": 0
+   },
+   "milliyet": {
+    "aborted": "",
+    "errors": [],
+    "new": 16,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 21,
+    "seconds": 16.0,
+    "stats": {
+     "known": 44,
+     "stored": 16,
+     "to_fetch": 16
+    },
+    "translated": 16
+   },
+   "tccb": {
+    "aborted": "",
+    "errors": [],
+    "new": 2,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 4,
+    "seconds": 8.8,
+    "stats": {
+     "known": 2,
+     "stored": 2,
+     "to_fetch": 2
+    },
+    "translated": 2
+   },
+   "tccb-en": {
+    "aborted": "",
+    "errors": [],
+    "new": 2,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 4,
+    "seconds": 7.4,
+    "stats": {
+     "known": 2,
+     "stored": 2,
+     "to_fetch": 2
+    },
+    "translated": 0
+   },
+   "trtworld": {
+    "aborted": "",
+    "errors": [],
+    "new": 18,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 19,
+    "seconds": 14.0,
+    "stats": {
+     "known": 69,
+     "not_article": 2,
+     "stored": 18,
+     "to_fetch": 18
+    },
+    "translated": 0
+   },
+   "ulketv": {
+    "aborted": "",
+    "errors": [],
+    "new": 15,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 16,
+    "rewritten": 1,
+    "seconds": 13.6,
+    "stats": {
+     "known": 5,
+     "stored": 15,
+     "to_fetch": 15
+    },
+    "translated": 15
+   },
+   "yeniasir": {
+    "aborted": "",
+    "errors": [],
+    "new": 30,
+    "range": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "requests": 31,
+    "seconds": 64.1,
+    "stats": {
+     "known": 20,
+     "stored": 30,
+     "to_fetch": 30
+    },
+    "translated": 30
+   }
+  },
+  "seconds": 139
  }
 ]
