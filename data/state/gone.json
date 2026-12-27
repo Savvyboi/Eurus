@@ -1,4 +1,11 @@
 {
+ "cnnturk": {
+  "https://www.cnnturk.com/advertorial/creality-yapay-zeka-ve-3d-baskiyi-istanbulda-siniflara-tasiyor-3511663": {
+   "at": "2026-12-27T07:30:11Z",
+   "d": "2026-12-24",
+   "s": 404
+  }
+ },
  "iha": {
   "https://www.iha.com.tr/ankara-haberleri/cumhurbaskani-erdogan-made-in-eu-tasarinin-mevcut-haliyle-yasalasmasi-halinde-turkiye-de-mukabelede-bulunmak-zorunda-1000017268": {
    "at": "2026-12-26T07:31:23Z",
@@ -7,9 +14,9 @@
   }
  },
  "ulketv": {
-  "https://www.ulketv.com/akaryakitta-tabela-degisiyor-iste-olasi-yeni-fiyat-tablosu": {
-   "at": "2026-12-26T07:30:15Z",
-   "d": "2026-12-20",
+  "https://www.ulketv.com/yukselen-turkiye-zirveleri-basladi-turkiyenin-enerji-vizyonu-konusuluyor": {
+   "at": "2026-12-27T07:29:25Z",
+   "d": "2026-12-24",
    "s": 404
   }
  }
