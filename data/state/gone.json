@@ -1,8 +1,13 @@
 {
- "ahaber": {
-  "https://www.ahaber.com.tr/gundem/2026/12/28/esini-sokak-ortasinda-katletti-o-anlarin-goruntuleri-ortaya-cikti": {
-   "at": "2026-12-31T08:20:12Z",
-   "d": "2026-12-28",
+ "ulketv": {
+  "https://www.ulketv.com/ahmet-turkun-kizi-mizgin-turk-hayatini-kaybetti": {
+   "at": "2027-01-02T08:05:05Z",
+   "d": "2026-12-30",
+   "s": 404
+  },
+  "https://www.ulketv.com/herkes-sussa-biz-susmayiz-7den-70e-gazze-icin-tek-yurek": {
+   "at": "2027-01-02T08:05:26Z",
+   "d": "2027-01-01",
    "s": 404
   }
  }
